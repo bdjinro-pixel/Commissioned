@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<!-- 오.승.열.제.작 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="오.승.열.제.작">
+<title>2027 일반고 위탁교육 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg-side:#fefefe; --text:#37352f; --muted:#787774; --line:#e9e9e7;
+  --hover:#efefed; --code:#f1f1ef;
+  --gray-bg:#f1f1ef; --brown-bg:#f4eeee; --orange-bg:#fbecdd; --yellow-bg:#fbf3db;
+  --green-bg:#edf3ec; --blue-bg:#e7f3f8; --purple-bg:#f6f3f9; --pink-bg:#faf1f5; --red-bg:#fdebec;
+  --blue:#337ea9; --green:#448361; --red:#d44c47; --orange:#d9730d; --purple:#9065b0; --yellow:#cb912f;
+  --tag-blue:#d3e5ef; --tag-green:#dbeddb; --tag-red:#ffe2dd; --tag-orange:#fadec9; --tag-purple:#e8deee; --tag-yellow:#fdecc8; --tag-gray:#e3e2e0;
+  --side-w:260px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191919; --bg-side:#1a1a1a; --text:#d4d4d4; --muted:#9b9b9b; --line:#2f2f2f; --hover:#2c2c2c; --code:#2a2a2a;
+    --gray-bg:#252525; --brown-bg:#2e2724; --orange-bg:#36291f; --yellow-bg:#372e20; --green-bg:#242b26;
+    --blue-bg:#1f282d; --purple-bg:#2a2430; --pink-bg:#2e2328; --red-bg:#332523;
+    --blue:#529cca; --green:#4dab9a; --red:#ff7369; --orange:#ffa344; --purple:#9a6dd7; --yellow:#ffdc49;
+    --tag-blue:#28456c; --tag-green:#2b593f; --tag-red:#6e3630; --tag-orange:#854c1d; --tag-purple:#492f64; --tag-yellow:#89632a; --tag-gray:#373737;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191919; --bg-side:#1a1a1a; --text:#d4d4d4; --muted:#9b9b9b; --line:#2f2f2f; --hover:#2c2c2c; --code:#2a2a2a;
+  --gray-bg:#252525; --brown-bg:#2e2724; --orange-bg:#36291f; --yellow-bg:#372e20; --green-bg:#242b26;
+  --blue-bg:#1f282d; --purple-bg:#2a2430; --pink-bg:#2e2328; --red-bg:#332523;
+  --blue:#529cca; --green:#4dab9a; --red:#ff7369; --orange:#ffa344; --purple:#9a6dd7; --yellow:#ffdc49;
+  --tag-blue:#28456c; --tag-green:#2b593f; --tag-red:#6e3630; --tag-orange:#854c1d; --tag-purple:#492f64; --tag-yellow:#89632a; --tag-gray:#373737;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:2px}
+a:hover{color:var(--blue)}
+
+/* ===== Layout ===== */
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:var(--side-w);flex-shrink:0;background:var(--bg-side);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:14px 8px 40px;font-size:14px;
+}
+.ws{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;font-weight:600;margin-bottom:10px}
+.ws-ico{width:22px;height:22px;border-radius:4px;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700}
+.side-label{font-size:12px;color:var(--muted);font-weight:600;padding:12px 10px 4px}
+.side-link{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:6px;color:var(--muted);text-decoration:none;line-height:1.5}
+.side-link:hover{background:var(--hover);color:var(--text)}
+.side-link.active{background:var(--hover);color:var(--text);font-weight:600}
+.side-link .e{width:20px;text-align:center;flex-shrink:0}
+
+.main{flex:1;min-width:0}
+.topbar{
+  position:sticky;top:0;z-index:20;height:46px;background:var(--bg);display:flex;align-items:center;
+  justify-content:space-between;padding:0 14px;font-size:14px;border-bottom:1px solid transparent;
+}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.crumb{display:flex;align-items:center;gap:6px;color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap}
+.crumb span:last-child{color:var(--text);overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:4px;flex-shrink:0}
+.icon-btn{background:none;border:none;color:var(--muted);font:inherit;font-size:14px;padding:4px 8px;border-radius:6px;cursor:pointer}
+.icon-btn:hover{background:var(--hover);color:var(--text)}
+.menu-btn{display:none}
+
+.cover{height:200px;background:
+  radial-gradient(circle at 18% 30%,rgba(255,255,255,.35) 0 60px,transparent 61px),
+  radial-gradient(circle at 82% 70%,rgba(255,255,255,.25) 0 90px,transparent 91px),
+  linear-gradient(120deg,#5b8def 0%,#7b6cf0 45%,#4cc3a5 100%);}
+.page{max-width:900px;margin:0 auto;padding:0 56px 120px}
+.page-icon{font-size:72px;line-height:1;margin-top:56px;margin-bottom:10px;position:relative}
+h1.title{font-size:40px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:6px 0 14px}
+
+.props{margin:8px 0 22px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.prop{display:flex;gap:10px;padding:5px 0;font-size:14px;align-items:flex-start}
+.prop-k{width:140px;flex-shrink:0;color:var(--muted);display:flex;gap:6px}
+.prop-v{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+
+h2{font-size:28px;font-weight:700;line-height:1.3;margin:52px 0 6px;padding-top:4px}
+h3{font-size:21px;font-weight:600;line-height:1.35;margin:30px 0 4px}
+h4{font-size:17px;font-weight:600;margin:20px 0 4px}
+p{margin:4px 0 8px}
+.muted{color:var(--muted)}
+.divider{border:none;border-top:1px solid var(--line);margin:28px 0}
+ul.bl,ol.nl{padding-left:26px;margin:4px 0 10px}
+ul.bl li,ol.nl li{margin:3px 0;padding-left:2px}
+mark{background:var(--yellow-bg);color:inherit;padding:0 2px;border-radius:3px}
+code{background:var(--code);color:var(--red);padding:1px 5px;border-radius:4px;font-size:.88em}
+.b-blue{color:var(--blue);font-weight:600}.b-red{color:var(--red);font-weight:600}.b-green{color:var(--green);font-weight:600}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;padding:0 7px;border-radius:4px;font-size:13px;line-height:22px;white-space:nowrap}
+.t-blue{background:var(--tag-blue)}.t-green{background:var(--tag-green)}.t-red{background:var(--tag-red)}
+.t-orange{background:var(--tag-orange)}.t-purple{background:var(--tag-purple)}.t-yellow{background:var(--tag-yellow)}.t-gray{background:var(--tag-gray)}
+
+/* callout */
+.callout{display:flex;gap:12px;padding:16px 18px;border-radius:6px;margin:12px 0;background:var(--gray-bg)}
+.callout .ci{font-size:21px;line-height:1.4;flex-shrink:0}
+.callout .cb{flex:1;min-width:0}
+.callout .cb p:last-child,.callout .cb ul:last-child{margin-bottom:0}
+.c-blue{background:var(--blue-bg)}.c-yellow{background:var(--yellow-bg)}.c-red{background:var(--red-bg)}
+.c-green{background:var(--green-bg)}.c-purple{background:var(--purple-bg)}.c-orange{background:var(--orange-bg)}
+
+/* quote */
+blockquote{border-left:3px solid var(--text);padding:2px 0 2px 16px;margin:12px 0;font-size:17px}
+
+/* toggle */
+details.tg{margin:3px 0}
+details.tg>summary{list-style:none;cursor:pointer;display:flex;gap:6px;align-items:flex-start;padding:3px 4px;border-radius:5px;font-weight:500}
+details.tg>summary::-webkit-details-marker{display:none}
+details.tg>summary:hover{background:var(--hover)}
+details.tg>summary::before{content:"▶";font-size:10px;line-height:27px;width:16px;flex-shrink:0;color:var(--muted);transition:transform .15s}
+details.tg[open]>summary::before{transform:rotate(90deg)}
+details.tg>.tc{padding:2px 0 8px 26px}
+
+/* columns */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}
+.card h4{margin-top:0;display:flex;gap:8px;align-items:center}
+.card p,.card li{font-size:15px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:14px 0}
+.g-item{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.g-cover{height:64px;display:grid;place-items:center;font-size:30px}
+.g-body{padding:10px 12px 12px}
+.g-title{font-weight:600;font-size:15px;margin-bottom:6px}
+.g-body .tag{margin:2px 3px 0 0}
+
+/* table */
+.tbl-wrap{overflow-x:auto;margin:12px 0;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table.db{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+table.db th{color:var(--muted);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);white-space:nowrap}
+table.db td{padding:9px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}
+table.db th:last-child,table.db td:last-child{border-right:none}
+table.db td:first-child{font-weight:600}
+
+/* timeline / steps */
+.steps{margin:14px 0;position:relative}
+.step{display:flex;gap:14px;position:relative;padding-bottom:16px}
+.step:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:0;width:2px;background:var(--line)}
+.step-n{width:32px;height:32px;border-radius:50%;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0;border:1px solid var(--line)}
+.step-b{flex:1;min-width:0;padding-top:3px}
+.step-t{font-weight:600;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.step-d{color:var(--muted);font-size:15px;margin-top:2px}
+
+/* todo */
+.todo{display:flex;gap:10px;align-items:flex-start;padding:3px 4px;border-radius:5px;cursor:pointer;user-select:none}
+.todo:hover{background:var(--hover)}
+.todo .box{width:17px;height:17px;border:1.5px solid var(--muted);border-radius:3px;flex-shrink:0;margin-top:5px;display:grid;place-items:center;font-size:12px;color:#fff}
+.todo.done .box{background:var(--blue);border-color:var(--blue)}
+.todo.done .box::after{content:"✓"}
+.todo.done .tx{color:var(--muted);text-decoration:line-through}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 10px}
+.progress>i{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}
+
+/* pros/cons */
+.pc-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pc-item:last-child{border-bottom:none}
+.pc-ico{flex-shrink:0;font-size:18px;line-height:1.5}
+.pc-item strong{display:block}
+.pc-item span{color:var(--muted);font-size:15px}
+
+.src li{font-size:14px;color:var(--muted)}
+.foot{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+
+/* institution db */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 6px;position:sticky;top:46px;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:none;border:none;border-right:1px solid var(--line);color:var(--muted);font:inherit;font-size:14px;padding:5px 12px;cursor:pointer}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--hover);color:var(--text);font-weight:600}
+.filters select,.filters input{font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 10px;min-width:0}
+.filters input{flex:1;min-width:180px}
+.result-info{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.inst-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inst{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.inst-h{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.inst-n{font-weight:600;font-size:16px;line-height:1.45}
+.tt{flex-shrink:0;white-space:nowrap;font-size:13px;font-weight:600;padding:1px 8px;border-radius:12px;line-height:22px}
+.tt-g{background:var(--tag-green)}.tt-y{background:var(--tag-yellow)}.tt-r{background:var(--tag-red)}
+.inst-meta{display:flex;flex-wrap:wrap;gap:4px}
+.inst-a{font-size:13px;color:var(--muted);line-height:1.5}
+.inst-t{font-size:13px}
+.inst-t a{color:var(--blue);text-decoration:none}
+.inst-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lbtn{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--text);background:var(--bg)}
+.lbtn:hover{background:var(--hover);color:var(--text)}
+.lbtn.map{border-color:#03c75a;color:#03a24a}
+.lbtn.map:hover{background:rgba(3,199,90,.08);color:#03a24a}
+.inst details.tg>summary{font-size:14px;color:var(--muted)}
+.inst details.tg>.tc{padding-left:22px}
+.course{font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.course:last-child{border-bottom:none}
+.course .cap{color:var(--muted);font-size:12px;white-space:nowrap}
+.more-btn{display:block;margin:14px auto 0;font:inherit;font-size:14px;padding:7px 22px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer}
+.more-btn:hover{background:var(--hover)}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inst-list{grid-template-columns:1fr}
+  .filters{position:static}
+  .filters select{flex:1}
+  .filters input{flex-basis:100%}
+}
+
+
+/* role tabs & misc */
+.role-jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.role-jump a{font-size:13px;text-decoration:none;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.role-jump a:hover{background:var(--hover)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:12px 0 6px;flex-wrap:wrap}
+.tabs button{background:none;border:none;border-bottom:2px solid transparent;font:inherit;font-size:15px;padding:8px 14px;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tabs button.on{color:var(--text);border-bottom-color:var(--text);font-weight:600}
+.tab-panel{display:none}.tab-panel.on{display:block}
+.c-gray{background:var(--gray-bg)}
+.reg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:12px 0}
+.rg{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.rg b{display:block;font-size:16px}.rg span{font-size:13px;color:var(--muted)}
+.cd{font-size:11px;padding:0 5px;border-radius:4px;background:var(--tag-yellow);margin-left:4px;white-space:nowrap}
+.ad{font-size:11px;padding:0 5px;border-radius:4px;background:var(--tag-green);margin-left:4px;white-space:nowrap}
+.nt{font-size:11px;padding:0 5px;border-radius:4px;background:var(--tag-purple);margin-left:4px;white-space:nowrap}
+@media print{.tab-panel{display:block!important}.tabs{display:none}}
+
+
+/* 2026-2027 비교 */
+.yearbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 2px}
+.yearbar .lbl{font-size:13px;color:var(--muted)}
+.yr{display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+.yr .y6{padding:1px 8px;border-radius:4px;background:var(--gray-bg);color:var(--muted)}
+.yr .y7{padding:1px 8px;border-radius:4px;background:var(--tag-blue);font-weight:600}
+.yr .ar{color:var(--muted)}
+.inst.s-gone{opacity:.78}
+.inst.s-gone .y7{background:var(--tag-red)}
+.inst.s-new .y6{text-decoration:line-through}
+.on{font-size:12px;font-weight:400;color:var(--muted)}
+.stat.s7{border-color:var(--blue)}.stat.s7 b{color:var(--blue)}
+.cmp .up{color:var(--green);font-weight:600}.cmp .dn{color:var(--red);font-weight:600}.cmp .eq{color:var(--muted)}
+.cmp tr.tot td{font-weight:700;background:var(--gray-bg)}
+
+.overlay{display:none}
+
+/* ===== Responsive ===== */
+@media (max-width:1080px){
+  .sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 0 rgba(0,0,0,0)}
+  .sidebar.open{transform:none;box-shadow:4px 0 24px rgba(0,0,0,.18)}
+  .overlay.show{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.25)}
+  .menu-btn{display:inline-block}
+}
+@media (max-width:720px){
+  .page{padding:0 16px 90px}
+  .cover{height:130px}
+  .page-icon{font-size:56px;margin-top:28px}
+  h1.title{font-size:28px}
+  h2{font-size:23px;margin-top:40px}
+  h3{font-size:19px}
+  .cols,.cols.c3{grid-template-columns:1fr}
+  .prop{flex-direction:column;gap:2px}
+  .prop-k{width:auto}
+  .callout{padding:14px}
+  .hide-m{display:none}
+}
+@media print{
+  .sidebar,.topbar,.overlay{display:none!important}
+  details.tg>.tc{display:block}
+  .page{max-width:none;padding:0 20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== Sidebar ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="ws"><span>일반고 직업교육 위탁과정 안내</span></div>
+  <div class="side-label">자료집 목차</div>
+  <a class="side-link" href="#s1"><span class="e">📌</span>한눈에 보기</a>
+  <a class="side-link" href="#s2"><span class="e">🏫</span>위탁교육이란?</a>
+  <a class="side-link" href="#s3"><span class="e">🗺️</span>전국 운영 현황</a>
+  <a class="side-link" href="#s4"><span class="e">🧰</span>전국 훈련기관·과정 목록</a>
+  <a class="side-link" href="#s5"><span class="e">📝</span>선발 방법 및 과정</a>
+  <a class="side-link" href="#s6"><span class="e">📅</span>연간 일정</a>
+  <a class="side-link" href="#role"><span class="e">👥</span>대상별 상세 안내</a>
+  <a class="side-link" href="#s7"><span class="e">👍</span>장점</a>
+  <a class="side-link" href="#s8"><span class="e">⚠️</span>단점·유의점</a>
+  <a class="side-link" href="#s9"><span class="e">🎓</span>졸업 후 진로</a>
+  <a class="side-link" href="#s10"><span class="e">🧭</span>나에게 맞을까?</a>
+  <a class="side-link" href="#s11"><span class="e">✅</span>지원 전 체크리스트</a>
+  <a class="side-link" href="#s12"><span class="e">❓</span>자주 묻는 질문</a>
+  <a class="side-link" href="#s13"><span class="e">🔗</span>참고 사이트</a>
+</aside>
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== Main ===== -->
+<main class="main">
+  <div class="topbar" id="topbar">
+    <div class="crumb">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="목차 열기">☰</button>
+      <span>🏫 2027 일반고 위탁교육 안내</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn hide-m" onclick="window.print()">인쇄</button>
+    </div>
+  </div>
+
+  <article class="page">
+    <div class="page-icon">🏫</div>
+    <h1 class="title">2027학년도 일반고 위탁교육 종합 안내 자료집</h1>
+
+    <div class="callout c-yellow">
+      <div class="ci">💡</div>
+      <div class="cb">
+        <p><strong>이 자료는 고2 학생, 학부모님, 선생님이 일반고 직업교육 위탁과정을 함께 이해하고 결정할 수 있도록 만든 종합 안내서입니다.</strong></p>
+        <p>모집 일정·과정·인원은 해마다, 기관마다 달라집니다. 실제 지원 전에는 반드시 <strong>담임 선생님·진로 담당 선생님과 상담</strong>하고, 교육청 공문과 각 기관 모집요강을 함께 확인해 주세요.</p>
+        <div class="role-jump"><a href="#role" data-role="st">🎒 학생 안내 바로가기</a><a href="#role" data-role="pa">👪 학부모 안내 바로가기</a><a href="#role" data-role="te">🧑‍🏫 선생님 안내 바로가기</a></div>
+      </div>
+    </div>
+
+    <!-- ===== 1 ===== -->
+    <h2 id="s1">📌 한눈에 보기</h2>
+    <div class="cols c3">
+      <div class="card"><h4>🎒 무엇을?</h4><p>고3 1년 동안 소속 일반고 대신 <strong>직업훈련기관·위탁학교</strong>에서 전공 실무를 배웁니다.</p></div>
+      <div class="card"><h4>🎓 졸업은?</h4><p>학적은 <strong>원래 다니던 학교</strong>에 그대로 있고, 졸업장도 소속 일반고에서 받습니다.</p></div>
+      <div class="card"><h4>💰 비용은?</h4><p>교육비 <strong>전액 무료</strong>. 일반고 특화과정은 출석 80% 이상이면 <strong>훈련장려금 월 20만 원</strong>.</p></div>
+    </div>
+    <blockquote>"대학 진학만이 유일한 길은 아니다. 하지만 위탁교육도 <strong>뚜렷한 목표가 있을 때</strong> 가장 큰 힘이 된다."</blockquote>
+
+    <!-- ===== 2 ===== -->
+    <h2 id="s2">🏫 일반고 위탁교육이란?</h2>
+    <p>일반고 직업교육 위탁과정은 <strong>일반고에 진학한 뒤 진로가 바뀌어 직업교육을 희망하는 3학년 학생</strong>이 1년 동안 고용노동부 지원 훈련기관·교육청 지정 기관 등에서 <mark>실무 중심 직업교육</mark>을 받는 제도입니다. 적성과 흥미에 맞는 직업교육 기회를 주고, 졸업 후 성실한 직업인으로 사회생활을 시작할 수 있도록 돕는 것이 목적입니다.</p>
+    <p class="muted">근거: 교육부 고시 「초·중등학교 교육과정」 — 학교는 직업교육 관련 학과를 설치·운영하거나 직업 위탁 과정을 운영할 수 있으며, 구체적인 사항은 시·도 교육감이 정하는 지침에 따릅니다.</p>
+
+    <h3>1유형: 고3 학생 대상 일반고 특화과정 핵심 정리</h3>
+    <div class="tbl-wrap">
+      <table class="db">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>지원 대상</td><td>다음 학교에 재학 중인 <strong>고3(마지막 학년) 학생</strong> 중 직업교육 희망자(연령 무관)<br>① 일반고 ② 자율고 ③ 대안교육 특성화고 ④ 대안학교 ⑤ 학력인정시설(일반고 형태) · 부설 방송통신고 포함<br><strong>2027년 안내(고용노동부 2026. 12. 17. 기준):</strong> 취업을 희망하는 2027학년도 일반계고 3학년(현재 고2) · <strong>자사고, 특목고, 외고, 각종학교 포함</strong><br><span class="muted">※ 종합고는 보통과만 가능(특성화과 불가) · 특성화고·마이스터고 학생은 지원 불가</span></td></tr>
+          <tr><td>교육 장소</td><td>고용노동부 지원 훈련기관(직업전문학교·실용전문학교 등), 한국폴리텍대학, 교육청 지정 기관</td></tr>
+          <tr><td>교육 기간</td><td>3월 시작(3월 이전 시작 불가) → 12월 말~다음 해 2월 사이 종료 · 대부분 <strong>3~12월, 약 10개월</strong></td></tr>
+          <tr><td>교육 시간</td><td>연 1,152~1,300시간(권장 1,232시간 = 전공 1,040시간 + 창의적 체험활동 192시간)<br>하루 최대 8시간, <strong>18시 이전 종료(야간 훈련 없음)</strong> · 간호조무사는 1,520시간 가능</td></tr>
+          <tr><td>소속학교 등교</td><td><strong>매월 셋째 주 월요일</strong>은 소속학교에 등교(위탁기관 출석으로 인정)</td></tr>
+          <tr><td>학적·졸업</td><td>소속 학교에 학적 유지 → 소속 학교 졸업장 + 직업교육 이수 경력 인정</td></tr>
+          <tr><td>비용</td><td>훈련비 <strong>전액 지원(자비부담 없음)</strong> · 기숙사비 지원(주 4일 숙식도 지원)</td></tr>
+          <tr><td>훈련장려금</td><td>국민내일배움카드 운영규정에 따라 <strong>월 최대 20만 원</strong>(단위기간 출석률 80% 이상)</td></tr>
+          <tr><td>수료 기준</td><td>훈련과정 <strong>전체 출석률 80% 이상</strong> + 고등학교 수업일수 기준 충족</td></tr>
+          <tr><td>필요 절차</td><td>학교 선발 → <strong>학교장 승인</strong> + 학부모 동의 → 고3이 되는 해 <strong>1월 1일 이후</strong> 국민내일배움카드 발급 → 학교장 승인서·개인훈련계획서를 고용센터에 제출<br><span class="muted">※ 비진학 동의서 불필요 · 생계급여 수급 가정 학생도 학교장 승인 시 참여 가능</span></td></tr>
+          <tr><td>출결·성적</td><td>위탁기관의 출결·성적·세부능력 및 특기사항이 소속 학교 학교생활기록부에 그대로 반영</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>운영 유형 (2026학년도 기준)</h3>
+    <div class="tbl-wrap">
+      <table class="db">
+        <thead><tr><th>주관</th><th>운영 형태</th><th>과정 수</th><th>교육비</th></tr></thead>
+        <tbody>
+          <tr><td>시·도교육청</td><td>교육청 지정 위탁학교·특성화고 부설 과정<br><span class="muted">지역별로 운영 여부·과정이 다름</span></td><td>지역별 상이</td><td><span class="tag t-green">무료</span></td></tr>
+          <tr><td>고용노동부</td><td>일반고 특화훈련 과정<br><span class="muted">전국 고용센터 관할 훈련기관 · 국민내일배움카드 사용</span></td><td>472과정<br><span class="muted">(1유형 465 + 2유형 신기술 7)</span></td><td><span class="tag t-green">무료</span></td></tr>
+          <tr><td>한국폴리텍대학</td><td>일반계고 위탁과정<br><span class="muted">전국 11개 캠퍼스 · 별도반 · 기숙사 있음</span></td><td>11과정<br><span class="muted">(195명)</span></td><td><span class="tag t-green">무료</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">※ 표는 2026학년도 운영 기준입니다. 시·도교육청별 운영 유형은 소속 교육청 공문으로 확인하세요.</p>
+
+    <!-- ===== 3 ===== -->
+    <h2 id="s3">🗺️ 전국 운영 현황</h2>
+    <p>2026년 운영 고용노동부 일반고 특화훈련은 <strong>전국 16개 시·도, 203개 기관, 472개 과정</strong>입니다. 수도권(서울·경기·인천)과 광주에 과정이 많고, 2027년 운영 예정 목록(2026. 12. 17. 기준)은 1·2유형 <strong>422개 과정</strong>으로, 아래 목록에서 지역별 변화를 비교할 수 있습니다. 지역에 따라 선택지가 적을 수 있어 <strong>기숙사가 있는 기관이나 폴리텍대학</strong>도 함께 살펴보는 것이 좋습니다.</p>
+    <div class="reg-grid"><div class="rg"><b>서울</b><span>28곳 · 65과정</span></div><div class="rg"><b>경기</b><span>59곳 · 143과정</span></div><div class="rg"><b>인천</b><span>17곳 · 67과정</span></div><div class="rg"><b>강원</b><span>6곳 · 8과정</span></div><div class="rg"><b>충북</b><span>4곳 · 4과정</span></div><div class="rg"><b>충남</b><span>9곳 · 15과정</span></div><div class="rg"><b>세종</b><span>2곳 · 2과정</span></div><div class="rg"><b>전북</b><span>11곳 · 24과정</span></div><div class="rg"><b>전남</b><span>5곳 · 9과정</span></div><div class="rg"><b>광주</b><span>15곳 · 58과정</span></div><div class="rg"><b>경북</b><span>8곳 · 12과정</span></div><div class="rg"><b>경남</b><span>20곳 · 30과정</span></div><div class="rg"><b>대구</b><span>4곳 · 12과정</span></div><div class="rg"><b>울산</b><span>6곳 · 9과정</span></div><div class="rg"><b>부산</b><span>7곳 · 10과정</span></div><div class="rg"><b>제주</b><span>2곳 · 4과정</span></div></div>
+    <div class="callout c-gray">
+      <div class="ci">🏛️</div>
+      <div class="cb">
+        <p><strong>시·도교육청 자체 위탁과정도 확인하세요.</strong> 예를 들어 서울은 교육청이 운영하는 위탁학교 6개교(산업정보학교·문화예술정보학교)가 있고, 지역에 따라 특성화고 부설 과정을 운영하기도 합니다. 소속 교육청 공문과 진로 담당 선생님 안내를 함께 확인하세요.</p>
+      </div>
+    </div>
+
+    <!-- ===== 4 ===== -->
+    <h2 id="s4">🧰 전국 교육 분야·과정 및 훈련기관 목록</h2>
+    <div class="callout c-blue">
+      <div class="ci">📂</div>
+      <div class="cb">
+        <p><strong>2026년 운영 기관(올해)과 2027년 운영 예정 기관(내년)을 한 목록에서 비교</strong>할 수 있도록 정리했습니다. 대상은 <strong>전국</strong> 1유형·2유형(신기술) 과정 <span class="muted">(학교 밖 청소년 대상 3유형 4과정은 제외)</span>입니다.</p>
+        <ul class="bl">
+          <li><strong>2026년:</strong> 고용노동부 「2026년 일반고 특화훈련 전체 과정 목록」(2026. 1. 21. 기준)</li>
+          <li><strong>2027년:</strong> 고용노동부 「2027년 일반고 특화훈련 최종 선정 과정 목록」(<strong>2026. 12. 17. 기준</strong>, 전국 426과정 = 본심사 361 + 이의심사 65)</li>
+        </ul>
+        <p>같은 훈련기관ID로 두 해를 맞춰 보니 <span class="tag t-green">계속 운영</span> 151곳, <span class="tag t-blue">2027 신규</span> 43곳, <span class="tag t-red">2027 미운영</span> 52곳입니다. 2027년 고3이 되는 현재 고2 학생은 <strong>2027년 운영 예정 목록</strong>을 기준으로 살펴보세요.</p>
+        <p><strong>📢 유의:</strong> 위탁과정은 <strong>고용노동부 선정 목록에 포함된 기관의 훈련과정만 가능</strong>합니다. 과정이 추가되면 교육청 공문으로 다시 안내되므로, 기관의 "승인 예정" 안내 등 <strong>확정되지 않은 정보로 지원을 결정하지 않도록</strong> 주의하세요.</p>
+        <p class="muted">2027년 과정 가운데 <span class="cd">조건부</span> 표시는 조건부 적합 선정(보완 결과에 따라 바뀔 수 있음), <span class="ad">추가 선정</span> 표시는 이의심사로 추가된 과정입니다. 개설 여부와 정원은 기관에 꼭 확인하세요.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <details class="tg" open><summary>📊 지역별 2026 ↔ 2027 비교</summary><div class="tc">
+<div class="tbl-wrap"><table class="db cmp"><thead><tr><th>지역</th><th>2026년 운영</th><th>2027년 운영 예정</th><th>과정 증감</th></tr></thead><tbody><tr><td>서울</td><td>28곳 · 65과정</td><td>20곳 · 44과정</td><td><span class="dn">-21</span></td></tr><tr><td>경기</td><td>59곳 · 143과정</td><td>54곳 · 128과정</td><td><span class="dn">-15</span></td></tr><tr><td>인천</td><td>17곳 · 67과정</td><td>16곳 · 53과정</td><td><span class="dn">-14</span></td></tr><tr><td>강원</td><td>6곳 · 8과정</td><td>6곳 · 7과정</td><td><span class="dn">-1</span></td></tr><tr><td>충북</td><td>4곳 · 4과정</td><td>3곳 · 4과정</td><td><span class="eq">0</span></td></tr><tr><td>충남</td><td>9곳 · 15과정</td><td>8곳 · 14과정</td><td><span class="dn">-1</span></td></tr><tr><td>세종</td><td>2곳 · 2과정</td><td>2곳 · 2과정</td><td><span class="eq">0</span></td></tr><tr><td>전북</td><td>11곳 · 24과정</td><td>13곳 · 24과정</td><td><span class="eq">0</span></td></tr><tr><td>전남</td><td>5곳 · 9과정</td><td>5곳 · 8과정</td><td><span class="dn">-1</span></td></tr><tr><td>광주</td><td>15곳 · 58과정</td><td>13곳 · 45과정</td><td><span class="dn">-13</span></td></tr><tr><td>경북</td><td>8곳 · 12과정</td><td>8곳 · 13과정</td><td><span class="up">+1</span></td></tr><tr><td>경남</td><td>20곳 · 30과정</td><td>22곳 · 38과정</td><td><span class="up">+8</span></td></tr><tr><td>대구</td><td>4곳 · 12과정</td><td>5곳 · 13과정</td><td><span class="up">+1</span></td></tr><tr><td>울산</td><td>6곳 · 9과정</td><td>4곳 · 5과정</td><td><span class="dn">-4</span></td></tr><tr><td>부산</td><td>7곳 · 10과정</td><td>12곳 · 21과정</td><td><span class="up">+11</span></td></tr><tr><td>제주</td><td>2곳 · 4과정</td><td>3곳 · 3과정</td><td><span class="dn">-1</span></td></tr><tr class="tot"><td>합계</td><td>203곳 · 472과정</td><td>194곳 · 422과정</td><td><span class="dn">-50</span></td></tr></tbody></table></div>
+    </div></details>
+    <div class="db-wrap">
+    <div class="filters">
+      <div class="seg" id="segYear"><button data-y="all">비교(2026+2027)</button><button class="on" data-y="2027">2027 운영 예정</button><button data-y="2026">2026 운영</button></div>
+      <select id="selStat" aria-label="운영 변화"><option value="">모든 기관</option><option value="both">계속 운영</option><option value="new">2027 신규</option><option value="gone">2027 미운영</option></select>
+      <select id="selRegion" aria-label="지역 선택"><option value="">전국 전체</option></select>
+      <select id="selField" aria-label="분야 선택"><option value="">모든 분야</option></select>
+      <input id="q" type="search" placeholder="기관명·과정명·지역 검색" aria-label="검색">
+    </div>
+    <div class="result-info" id="resInfo"></div>
+    <div class="inst-list" id="instList"></div>
+    <button class="more-btn" id="moreBtn">더 보기</button>
+    </div>
+
+    <h3 id="poly">🏭 한국폴리텍대학 일반계고 위탁과정 (2026학년도)</h3>
+    <p>일반계고 3학년 진급 대상자 중 <strong>과정 수료 후 취업을 원하는 학생</strong>을 모집합니다. 전국 11개 과정, 총 195명, 모든 과정이 <strong>별도반·기숙사 있음</strong>입니다.</p>
+    <div class="tbl-wrap">
+      <table class="db">
+        <thead><tr><th>캠퍼스</th><th>학과</th><th>직종</th><th>모집</th><th>연락처</th><th>링크</th></tr></thead>
+        <tbody><tr><td>강릉</td><td>호텔관광</td><td>국제관광마케팅</td><td>15명</td><td><a href="tel:0336106111">033-610-6111</a></td><td><a href="https://www.kopo.ac.kr/gangneung" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>대전</td><td>반도체장비제어</td><td>스마트팩토리운용</td><td>15명</td><td><a href="tel:0426700510">042-670-0510</a></td><td><a href="https://www.kopo.ac.kr/daejeon" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>청주</td><td>메카트로닉스</td><td>산업용로봇모빌리티</td><td>20명</td><td><a href="tel:0432797406">043-279-7406</a></td><td><a href="https://www.kopo.ac.kr/cheongju" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>충주</td><td>전기제어</td><td>전기시스템제어</td><td>20명</td><td><a href="tel:0438504201">043-850-4201</a></td><td><a href="https://www.kopo.ac.kr/chungju" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>광주</td><td>스마트팩토리</td><td>스마트팩토리</td><td>20명</td><td><a href="tel:0625197013">062-519-7013</a></td><td><a href="https://www.kopo.ac.kr/gwangju" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>익산</td><td>자동화시스템</td><td>자동화시스템제어</td><td>15명</td><td><a href="tel:0638303025">063-830-3025</a></td><td><a href="https://www.kopo.ac.kr/iksan" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>영남융합기술</td><td>패션디자인</td><td>패션디자인</td><td>15명</td><td><a href="tel:0539801137">053-980-1137</a></td><td><a href="https://www.kopo.ac.kr/yct" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>창원</td><td>AI융합전자</td><td>AI융합전자</td><td>20명</td><td><a href="tel:0552601158">055-260-1158</a></td><td><a href="https://www.kopo.ac.kr/changwon" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>창원</td><td>금형가공시스템</td><td>사출금형</td><td>20명</td><td><a href="tel:0552601158">055-260-1158</a></td><td><a href="https://www.kopo.ac.kr/changwon" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>부산</td><td>소프트웨어융합</td><td>사물인터넷</td><td>15명</td><td><a href="tel:0513307730">051-330-7730</a></td><td><a href="https://www.kopo.ac.kr/busan" target="_blank" rel="noopener">홈페이지</a></td></tr><tr><td>울산</td><td>자동화시스템</td><td>스마트자동화</td><td>20명</td><td><a href="tel:0522901512">052-290-1512</a></td><td><a href="https://www.kopo.ac.kr/ulsan" target="_blank" rel="noopener">홈페이지</a></td></tr></tbody>
+      </table>
+    </div>
+    <ul class="bl">
+      <li><strong>원서 접수(2026학년도 공통 일정):</strong> 2025. 11. 1.(토) ~ 2026. 2. 27.(금) · 캠퍼스별 전형 일정은 홈페이지 확인</li>
+      <li><strong>지원 방법:</strong> 온라인·방문·우편 접수(우편은 마감일 우체국 소인분까지 유효)</li>
+      <li><strong>제출 서류:</strong> 입학원서(온라인 접수 시 생략), 입학서약서(동의서), 학교장 추천서, 고등학교 학교생활기록부</li>
+      <li><strong>대표 문의:</strong> 한국폴리텍대학 032-650-6672 · <a href="https://www.kopo.ac.kr/" target="_blank" rel="noopener">kopo.ac.kr</a></li>
+    </ul>
+    
+
+    <!-- ===== 5 ===== -->
+    <h2 id="s5">📝 선발 방법 및 과정</h2>
+    <h3>선발 절차 (교육청 운영 절차 기준)</h3>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-b"><div class="step-t">사전 조사 <span class="tag t-gray">고2 2학기</span></div><div class="step-d">학교가 직업과정 희망 학생을 조사합니다.</div></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-b"><div class="step-t">학생 상담 <span class="tag t-gray">담임·진로 담당 교사</span></div><div class="step-d">위탁교육이 진로에 맞는지, 희망 직종이 무엇인지 상담합니다.</div></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-b"><div class="step-t">위탁교육기관 선정</div><div class="step-d">학생 희망 직종에 따라 학교 「직업교육과정 추진위원회」 심의를 거쳐 기관을 선정합니다.</div></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-b"><div class="step-t">위탁교육 설명회 <span class="tag t-gray">학교 자율</span></div><div class="step-d">가정통신문 안내 후 학생·학부모 대상 설명회를 엽니다.</div></div></div>
+      <div class="step"><div class="step-n">5</div><div class="step-b"><div class="step-t">위탁교육기관 사전 탐방 <span class="tag t-red">필수</span></div><div class="step-d">학부모 또는 교사가 학생과 함께 기관을 미리 방문합니다. 학부모 동행이 어려우면 담당 교사와 동행합니다.</div></div></div>
+      <div class="step"><div class="step-n">6</div><div class="step-b"><div class="step-t">원서 작성·제출 <span class="tag t-blue">학부모 동의서</span></div><div class="step-d">학부모 동의서와 함께 희망 기관에 원서를 제출합니다.</div></div></div>
+      <div class="step"><div class="step-n">7</div><div class="step-b"><div class="step-t">면접 <span class="tag t-orange">핵심 단계</span></div><div class="step-d">기관별 면접에 응시합니다. 면접일은 <strong>출석인정결석</strong>으로 처리됩니다.</div></div></div>
+      <div class="step"><div class="step-n">8</div><div class="step-b"><div class="step-t">최종 선발·계약</div><div class="step-d">합격자 발표 후 학교장이 기관과 교육·훈련 계약서를 작성하고, 기관의 교육계획을 검토합니다.</div></div></div>
+      <div class="step"><div class="step-n">9</div><div class="step-b"><div class="step-t">국민내일배움카드 발급 <span class="tag t-gray">고3 되는 해 1월 1일 이후</span></div><div class="step-d">학교장 승인서와 개인훈련계획서를 고용센터에 제출하고, HRD-Net 등록 후 수강할 수 있습니다.</div></div></div>
+      <div class="step"><div class="step-n">10</div><div class="step-b"><div class="step-t">입교 및 교육 시작 <span class="tag t-green">3월</span></div><div class="step-d">3월 말까지는 학교 심의·학교장 승인으로 과정 변경이나 학교 복귀가 가능합니다.</div></div></div>
+    </div>
+
+    <h3>주요 선발 기준</h3>
+    <div class="tbl-wrap">
+      <table class="db">
+        <thead><tr><th>평가 요소</th><th>보는 내용</th><th>준비 팁</th></tr></thead>
+        <tbody>
+          <tr><td>출결 (성실성)</td><td>고1~고2 결석·지각·조퇴 기록</td><td>지금부터 출결 관리가 가장 중요합니다</td></tr>
+          <tr><td>진로 의지</td><td>지원 동기, 분야에 대한 관심과 이해</td><td>기관 설명회·탐방 경험을 구체적으로 정리</td></tr>
+          <tr><td>수료 의지</td><td>1년 과정을 끝까지 마칠 수 있는지</td><td>통학 계획, 가정의 지원 여부를 미리 확인</td></tr>
+          <tr><td>생활 태도</td><td>학교생활기록부의 행동특성·생활 기록</td><td>담임 선생님과 상담 내용 공유</td></tr>
+          <tr><td>정원</td><td>과정별 정원이 정해져 있음</td><td>정원 초과 시 선발 절차(면접 등)로 결정</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>제출 서류 (기관별 상이)</h3>
+    <ul class="bl">
+      <li>입학(훈련) 지원서 · 자기소개서(일부 기관)</li>
+      <li>학교생활기록부 · 재학증명서</li>
+      <li>학교장 추천서(승인서) · 학부모 동의서</li>
+      <li>증명사진 · 신분증 사본 · 통장 사본(훈련장려금 수령용, 추후 제출 가능)</li>
+    </ul>
+
+    <div class="callout c-blue">
+      <div class="ci">🎤</div>
+      <div class="cb">
+        <p><strong>면접에서 자주 나오는 질문</strong></p>
+        <ul class="bl">
+          <li>이 학과(과정)에 지원한 이유는 무엇인가요?</li>
+          <li>수료 후 취업과 진학 중 어떤 계획을 가지고 있나요?</li>
+          <li>1년 동안 지각·결석 없이 다닐 수 있는 통학 계획이 있나요?</li>
+          <li>이 분야에 관심을 갖게 된 계기나 관련 경험이 있나요?</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== 6 ===== -->
+    <h2 id="s6">📅 연간 일정 (고2 → 고3)</h2>
+    <div class="tbl-wrap">
+      <table class="db">
+        <thead><tr><th>시기</th><th>학생·학부모</th><th>학교(선생님)</th></tr></thead>
+        <tbody>
+          <tr><td>고2 1학기</td><td>진로 탐색, 출결 관리, 관심 분야 정하기</td><td>진로 상담</td></tr>
+          <tr><td>고2 2학기<br><span class="tag t-blue">9~12월</span></td><td>사전 조사 응답, 설명회 참석, 기관 사전 탐방</td><td>희망 학생 조사, 기관 정보 수집(소재지·과정·자격증 취득률·취업률 등), 추진위원회 심의</td></tr>
+          <tr><td>고2 11월~2월</td><td>원서 제출(학부모 동의서) → 면접 → 합격 확인</td><td>학교장 추천, 면접일 출석인정결석 처리, 계약서 작성</td></tr>
+          <tr><td>고3 되는 해<br><span class="tag t-yellow">1월 1일 이후</span></td><td>국민내일배움카드 발급, 학교장 승인서·개인훈련계획서 고용센터 제출</td><td>학교장 승인서 발급, 운영 계획서 수립</td></tr>
+          <tr><td>고3 3월</td><td>위탁기관 입교 · 3월 말까지 과정 변경·복귀 가능</td><td>3월 말까지 변경 희망자 심의, 운영 현황 보고</td></tr>
+          <tr><td>매월<br><span class="tag t-purple">셋째 주 월요일</span></td><td>소속 학교 등교(위탁기관 출석 인정)</td><td>위탁학생 상담·자체 교육 프로그램 운영</td></tr>
+          <tr><td>고3 3~12월</td><td>실무교육·자격증 취득, 성실한 출결</td><td>학기별 1회 이상 기관 방문 점검, 월별 출결·학기말 성적 처리</td></tr>
+          <tr><td>종료 1개월 전</td><td>고용24(워크넷) 구직 등록, 취업 지원 받기</td><td>취업·진학 상담</td></tr>
+          <tr><td>겨울방학 이후</td><td>취업·현장실습 가능(그 전에는 원칙적으로 불가)</td><td>취업 증빙 서류 확인</td></tr>
+          <tr><td>12월 말~2월</td><td>과정 종료·수료(전체 출석률 80% 이상)</td><td>학교생활기록부 마감·졸업 처리</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ===== 역할별 ===== -->
+    <h2 id="role">👥 대상별 상세 안내</h2>
+    <p class="muted">학생·학부모·선생님에게 꼭 필요한 내용을 나눠 정리했습니다. 탭을 눌러 확인하세요.</p>
+    <div class="tabs" id="roleTabs">
+      <button class="on" data-t="st">🎒 학생</button><button data-t="pa">👪 학부모</button><button data-t="te">🧑‍🏫 선생님</button>
+    </div>
+
+    <div class="tab-panel on" id="tp-st">
+      <h3>🎒 학생이 꼭 알아야 할 규칙</h3>
+      <div class="cols">
+        <div class="card"><h4>✅ 수료와 장려금</h4><ul class="bl">
+          <li><strong>수료:</strong> 전체 출석률 80% 이상</li>
+          <li><strong>훈련장려금:</strong> 단위기간(월) 출석률 80% 이상일 때 월 최대 20만 원</li>
+          <li>수료해도 <strong>고등학교 수업일수 기준</strong>(수업일수의 2/3 이상 출석)을 지켜야 졸업할 수 있습니다</li>
+        </ul></div>
+        <div class="card"><h4>🏫 소속 학교 등교일</h4><ul class="bl">
+          <li><strong>매월 셋째 주 월요일</strong>(달력에서 세 번째로 오는 월요일)은 소속 학교로 등교합니다</li>
+          <li>예: 3월 2일이 첫째 월요일이면 3월 16일이 등교일</li>
+          <li>그날이 공휴일이거나 위탁기관 방학이면 등교하지 않습니다</li>
+        </ul></div>
+        <div class="card"><h4>⏰ 하루 생활</h4><ul class="bl">
+          <li>하루 최대 8시간, <strong>18시 이전 종료</strong>(야간 수업 없음)</li>
+          <li>성인과 섞이지 않는 <strong>고등학생 단일반</strong>으로 운영</li>
+          <li>일반 직장인처럼 쓰는 <strong>휴가는 없습니다</strong></li>
+        </ul></div>
+        <div class="card"><h4>🔁 변경과 포기</h4><ul class="bl">
+          <li>과정 변경·학교 복귀는 <strong>3월 말까지만</strong> 가능(학교 심의·학교장 승인)</li>
+          <li>카드 발급 후 다른 기관으로 옮기면 <strong>교육비 지원이 안 될 수 있음</strong></li>
+          <li>중도 포기하면 소속 학교로 돌아오며, <strong>재신청은 불가</strong>합니다</li>
+        </ul></div>
+      </div>
+      <h3>📋 결석했을 때 어떻게 처리될까?</h3>
+      <div class="tbl-wrap">
+        <table class="db">
+          <thead><tr><th>구분</th><th>해당 사유</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>출석 인정</td><td>직종 관련 자격시험 응시, 징병검사, 선거 등 공민권 행사, 기능경기대회 선수 참가, 질병·입원(전체 훈련일수의 10% 한도), 경조사(예: 조부모상 3일)</td><td><span class="tag t-green">출석</span></td></tr>
+            <tr><td>공결</td><td>소속 학교가 공문으로 요청한 학사일정(졸업앨범 촬영, 신체검사, 학사일정에 따른 현장체험학습 등)</td><td><span class="tag t-yellow">수료율 계산 시 출석 · 장려금 계산 시 결석</span></td></tr>
+            <tr><td>인정 안 됨</td><td>가족여행 등 학사일정 외 체험학습, 수능 응시, 교사 상담 등</td><td><span class="tag t-red">결석</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>💼 취업과 진로</h3>
+      <ul class="bl">
+        <li>취업·현장실습은 <strong>소속 학교 겨울방학 이후</strong>가 원칙입니다(그 전에 취업하면 출석이 인정되지 않아 불이익). 간호조무사처럼 현장실습이 포함된 과정은 예외입니다.</li>
+        <li>취업 결정 전 반드시 <strong>소속 학교와 상담</strong>하세요.</li>
+        <li>훈련 종료 1개월 전부터 <strong>고용24(워크넷) 구직 등록</strong>으로 일자리 알선을 받을 수 있습니다.</li>
+        <li>고3은 <strong>국민취업지원제도</strong>에 참여할 수 없고, 졸업하는 해 1월 1일부터 가능합니다.</li>
+        <li>과정에 따라 국가기술자격증(기능사 이상) 또는 민간자격증 취득을 준비합니다.</li>
+      </ul>
+    </div>
+
+    <div class="tab-panel" id="tp-pa">
+      <h3>👪 학부모님께 드리는 안내</h3>
+      <div class="cols">
+        <div class="card"><h4>✍️ 꼭 필요한 절차</h4><ul class="bl">
+          <li>원서 제출 시 <strong>학부모 동의서</strong>가 반드시 필요합니다</li>
+          <li>기관 선정 전 <strong>학부모(또는 교사)의 사전 기관 탐방</strong>이 필수입니다</li>
+          <li>훈련장려금 수령용 <strong>학생 명의 통장</strong>을 준비해 주세요</li>
+        </ul></div>
+        <div class="card"><h4>💰 비용과 지원</h4><ul class="bl">
+          <li>고용노동부 특화과정·폴리텍·교육청 과정은 <strong>교육비 무료</strong></li>
+          <li>훈련장려금 월 최대 20만 원(출석률 80% 이상)</li>
+          <li>기숙사비 지원(주 4일 숙식도 지원), 급식은 기관별로 확인</li>
+          <li><strong>생계급여 수급 가정</strong>도 학교장 승인 시 참여 가능</li>
+          
+        </ul></div>
+        <div class="card"><h4>🛡️ 안전과 생활</h4><ul class="bl">
+          <li>기관은 <strong>안전 매뉴얼</strong>을 갖추고 정기 안전교육을 해야 합니다</li>
+          <li>학교 담당 교사가 학기별 1회 이상 기관을 방문해 점검합니다</li>
+          <li>학교폭력 사안은 기관장 → 소속 학교장 신고, 학교 절차에 따라 처리됩니다</li>
+          <li>2일 이상 결석하면 기관이 학교에 바로 알리고 상담합니다</li>
+        </ul></div>
+        <div class="card"><h4>🏠 가정에서 챙길 점</h4><ul class="bl">
+          <li>매일 등교 확인, 결석 시 기관과 담임 선생님께 바로 연락</li>
+          <li>통학 경로와 시간을 함께 점검</li>
+          <li>3월 말 이후에는 과정 변경이 어렵다는 점을 미리 이야기 나누기</li>
+          <li>겨울방학 이전 취업 제안은 학교와 먼저 상담</li>
+        </ul></div>
+      </div>
+      <div class="callout c-green">
+        <div class="ci">🔍</div>
+        <div class="cb">
+          <p><strong>기관 탐방 때 물어보면 좋은 질문</strong></p>
+          <ul class="bl">
+            <li>최근 3년간 수료생의 국가기술자격 취득률과 취업 실적은 어떤가요?</li>
+            <li>고등학생만 따로 반을 편성하나요? 한 반 인원은 몇 명인가요?</li>
+            <li>재료비 등 추가로 드는 비용이 있나요?</li>
+            <li>실습실·장비와 강사 자격은 어떤가요? 안전교육은 어떻게 하나요?</li>
+            <li>급식·기숙사는 어떻게 운영하나요? 주변 환경은 안전한가요?</li>
+            <li>수료 후 취업 지도와 추수 지도는 어떻게 이루어지나요?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tp-te">
+      <h3>🧑‍🏫 선생님(업무 담당자)을 위한 안내</h3>
+      <ul class="bl"><li>대부분의 교육청은 <strong>공공·고용노동부 지원 훈련기관 위탁을 우선</strong>하도록 안내합니다.</li>
+        <li>학교별 <strong>「직업교육과정 추진위원회」</strong>(3~7인, 교감·교무부장·진로진학상담부장 등)가 운영 여부와 기관 선정을 심의합니다. 별도 위원회가 없으면 학교교육과정위원회로 추진할 수 있습니다.</li>
+        <li>학교장은 기관과 <strong>교육·훈련 계약서</strong>를 작성해 각 1통씩 보관합니다.</li>
+      </ul>
+
+      <details class="tg" open><summary>📌 위탁교육기관 선정 체크리스트</summary><div class="tc">
+        <div class="tbl-wrap"><table class="db"><thead><tr><th>점검 내용</th><th>기준</th></tr></thead><tbody>
+          <tr><td>성적처리 가능 여부</td><td>나이스 전문교과Ⅱ 교과목과 기관 개설 교과목 일치</td></tr>
+          <tr><td>교육과정·교육시간</td><td>전문교과 1,040시간 이상 + 창의적 체험활동 192시간</td></tr>
+          <tr><td>시설·강사</td><td>강의실·실습시설 적정, 유자격 강사 확보</td></tr>
+          <tr><td>안전</td><td>안전 매뉴얼 보유, 주기적 안전교육 실시</td></tr>
+          <tr><td>반 편성·비용</td><td>위탁학생 별도 반 편성, 재료비 등 추가 비용 여부</td></tr>
+          <tr><td>주변 환경</td><td>유해환경 유무</td></tr>
+          <tr><td>성과</td><td>최근 3년 수료자 국가기술자격 취득률·취업 실적, 추수 지도 적극성</td></tr>
+          <tr><td>일정</td><td>성적·비교과 송부일이 학교생활기록부 마감 시기와 맞는지</td></tr>
+        </tbody></table></div>
+      </div></details>
+
+      <details class="tg" open><summary>📅 매월 셋째 주 월요일 운영</summary><div class="tc"><ul class="bl">
+        <li>'월력상 셋째로 오는 월요일' 기준 · 위탁기관은 이날 전공 수업을 편성하지 않습니다</li>
+        <li>위탁학생이 <strong>원반 수업에 섞이지 않도록</strong> 별도 창의적 체험활동(자율·동아리·진로·봉사)과 상담을 운영합니다</li>
+        <li>담당 교사가 지도할 수 있도록 월요일 시간표 편성을 배려하고, 반드시 지도교사를 배정합니다</li>
+        <li>공휴일이면 등교하지 않음 · 개교기념일·재량휴업일이면 기관에 <strong>공문으로 미리 통보</strong>해 출석 인정</li>
+      </ul></div></details>
+
+      <details class="tg" open><summary>🗂️ 출결·성적 처리</summary><div class="tc"><ul class="bl">
+        <li>기관은 월별 출결(결석·지각·조퇴 구분)을 <strong>익월 3일 이내</strong> 학교에 통보 → 담임교사가 소속 학교 출결과 합산해 나이스 입력</li>
+        <li>위탁학생 수업일수는 소속 학교 수업일수 + 위탁기관 수업일수를 합산하므로 다른 학생과 다를 수 있음(수료 기준: 수업일수 2/3 이상 출석)</li>
+        <li>기관의 학기말 성적과 과목별 세부능력 및 특기사항을 <strong>그대로 인정해 반영</strong> · 기관 평가는 학기별 2회, 성적표는 학기말 공문 송부</li>
+        <li>나이스에 같은 과목이 없으면 유사 과목 코드로 등록하거나, 전문교과Ⅱ와 일치하는 과목으로 교체를 요구</li>
+        <li>성취도 산출 여부·P(이수) 처리는 시·도 학업성적관리 시행지침과 학교 학업성적관리규정에 따름</li>
+        <li>기관이 2월까지 운영되면 졸업식 이후라도 기관 자료를 입력한 뒤 학교생활기록부를 마감하고, 졸업일자는 소속 학교 졸업일로 처리</li>
+        <li>기관 일정이 소속 학교보다 먼저 끝나면 남은 기간은 소속 학교로 출석</li>
+        <li>급식비는 소속 학교 등교일을 뺀 <strong>위탁기관 수업일만</strong> 청구에 반영</li>
+      </ul></div></details>
+
+      <details class="tg" open><summary>🚨 결석·중도탈락·학교폭력 대응</summary><div class="tc"><ul class="bl">
+        <li>2일 이상 결석 시 기관이 즉시 학교에 통보 → 사유 파악, 학부모 상담으로 별도 지도</li>
+        <li><strong>장기결석(연속 10일 이상)·중도탈락:</strong> 소속 교육청 지침에 따라 정기·수시 보고</li>
+              <li><strong>운영 보고:</strong> 운영 현황·운영 결과 보고는 교육청 공문 일정에 따름</li>
+        <li><strong>복교 절차:</strong> 담임 상담 → 학교 담당자 사안 확인 → 학교장 복교 결정 → 학생·학부모 안내 → 기관에서 직업(위탁)교육 포기 확인서 작성 → 담임 상담 및 내부결재</li>
+        <li>2차 지필평가 이후 복교 시 위탁기관의 성적 산출일 이후로 복교일을 협의</li>
+        <li><strong>학교폭력:</strong> 기관장이 소속 학교장에게 신고 → 전담기구 조사(다른 학교 학생이면 공동 구성 가능) → 가해학생이 7~9호 조치를 받으면 학교가 기관에 '직업위탁교육 포기 확인서'를 공문으로 요청</li>
+      </ul></div></details>
+
+      <details class="tg" open><summary>💼 취업·현장실습·추수지도</summary><div class="tc"><ul class="bl">
+        <li>취업·현장실습은 <strong>소속 학교 겨울방학 이후</strong> 원칙(간호조무사 등 승인된 현장실습 과정은 예외)</li>
+        <li>기관은 현장실습·취업 시 기관명·장소·시작일·근로시간 등을 학교에 반드시 통보</li>
+        <li>취업 시 표준근로계약서, 재직증명서, 4대 사회보험 가입자 확인서 등 증빙 확인</li>
+        <li>학생 안전을 위해 직무분야별 안전교육 자료 학습과 「안전교육 확인학습」 점검 후 위탁교육 실시</li>
+      </ul></div></details>
+
+      <details class="tg" open><summary>☎️ 문의처</summary><div class="tc"><ul class="bl">
+        <li>위탁과정 운영 계획·일반사항: 소속 교육청(교육지원청) 진로교육 담당자</li>
+              <li>나이스 위탁과정 입력: 나이스지원센터 1599-2578</li>
+              <li>훈련과정 검색: 고용24(HRD-Net) '일반고 특화' 검색</li>
+      </ul></div></details>
+    </div>
+
+    <!-- ===== 7 ===== -->
+    <h2 id="s7">👍 장점</h2>
+    <div class="card">
+      <div class="pc-item"><div class="pc-ico">💸</div><div><strong>교육비 전액 무료 + 훈련장려금</strong><span>훈련비 자비부담 없음, 월 출석률 80% 이상 시 월 최대 20만 원, 기숙사비 지원</span></div></div>
+      <div class="pc-item"><div class="pc-ico">📜</div><div><strong>국가기술자격증 취득</strong><span>실습 중심 수업과 자격증 대비 특강으로 기능사 등 자격 취득 기회. 일부 과정은 필기 면제 혜택</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🎓</div><div><strong>소속 학교 졸업장 그대로</strong><span>학적이 유지되어 졸업장은 원래 학교에서 받고, 직업교육 이수 경력도 인정</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🏭</div><div><strong>조기 취업 연계</strong><span>기관의 기업 매칭·취업 지원, 수료 후 바로 현장 진출 가능. 취업맞춤특기병 연계 안내를 하는 기관도 있음</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🧭</div><div><strong>진로를 직접 몸으로 확인</strong><span>대학 전공 선택 전에 실제 직무를 경험해 보고 적성을 판단할 수 있음</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🔁</div><div><strong>새로운 환경에서 재출발</strong><span>교과 중심 수업에 흥미를 잃은 학생도 실습 중심 수업으로 성취감과 자신감을 회복하는 경우가 많음</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🏫</div><div><strong>관련 전공 진학의 발판</strong><span>전문대·관련 학과 진학 시 실무 경험과 자격증이 강점. 고졸 취업 후 재직자 전형 등 '선취업 후진학' 경로로도 연결</span></div></div>
+    </div>
+
+    <!-- ===== 8 ===== -->
+    <h2 id="s8">⚠️ 단점·유의점</h2>
+    <div class="card">
+      <div class="pc-item"><div class="pc-ico">📉</div><div><strong>수능·학생부 위주 대입 준비가 어려움</strong><span>고3 교과 수업을 위탁기관에서 받지 않으므로 수능 대비, 학생부종합전형용 교과·세특 활동이 사실상 어렵습니다</span></div></div>
+      <div class="pc-item"><div class="pc-ico">👋</div><div><strong>원래 학교와의 분리</strong><span>소속 학교에는 매월 셋째 주 월요일에만 등교하므로 친구·담임과 떨어지고 학교 행사 참여가 줄어듭니다</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🚌</div><div><strong>통학 부담</strong><span>위탁기관이 집에서 멀 수 있고, 1년 내내 지각·결석 없이 다녀야 장려금과 수료가 보장됩니다</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🔒</div><div><strong>변경·재도전이 어려움</strong><span>과정 변경은 3월 말까지만 가능하고, 중도 포기하면 소속 학교로 복귀하며 위탁과정 재신청은 불가합니다. 출석률 80% 미만이면 수료하지 못합니다</span></div></div>
+      <div class="pc-item"><div class="pc-ico">⏳</div><div><strong>짧은 선택 시간</strong><span>모집이 고2 2학기에 집중되어 충분히 고민하지 않고 결정하기 쉽습니다. 서둘러 고르면 학과 미스매치가 생깁니다</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🧾</div><div><strong>특성화고 특별전형 지원 자격은 대학마다 다름</strong><span>위탁교육 이수만으로 '특성화고교 졸업자 특별전형' 지원이 자동 보장되지 않습니다. 동일계열 기준·지원자격을 대학 모집요강에서 반드시 확인하세요</span></div></div>
+      <div class="pc-item"><div class="pc-ico">🏷️</div><div><strong>기관 간 질 차이</strong><span>기관마다 시설·강사·취업 연계 수준이 다르고, 홍보 문구의 취업률은 산출 기준이 제각각입니다</span></div></div>
+    </div>
+
+    <div class="callout c-purple">
+      <div class="ci">🧾</div>
+      <div class="cb">
+        <p><strong>현 고2는 2028학년도 대입 대상입니다.</strong> 2028학년도부터 특성화고 졸업자 특별전형의 동일계열 기준이 '기준학과' 방식에서 <strong>이수 교과군(24학점 이상)</strong> 방식으로 바뀝니다. 위탁교육 이수자에게 어떻게 적용되는지는 대학별 모집요강에서 확인해야 하므로, 진학까지 고려하는 학생은 반드시 진로진학 선생님과 상담하세요.</p>
+      </div>
+    </div>
+
+    <!-- ===== 9 ===== -->
+    <h2 id="s9">🎓 수료 후 진로 경로</h2>
+    <div class="cols">
+      <div class="card">
+        <h4>🏢 취업</h4>
+        <ul class="bl">
+          <li>기관 협약 기업·관련 업체 취업</li>
+          <li>자격증 기반 기능직·서비스직 진출</li>
+          <li>공공기관·공기업 고졸 채용 도전</li>
+          <li>취업맞춤특기병 등 병역 연계(남학생)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>🏫 진학</h4>
+        <ul class="bl">
+          <li>전문대·관련 학과 수시 지원(일반전형 등)</li>
+          <li>대학별 지원자격 충족 시 특성화고 관련 전형</li>
+          <li>취업 후 재직자 전형·계약학과(선취업 후진학)</li>
+          <li>폴리텍대학 등 직업교육 기관 진학</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== 10 ===== -->
+    <h2 id="s10">🧭 위탁교육, 나에게 맞을까?</h2>
+    <div class="cols">
+      <div class="callout c-green" style="margin:0">
+        <div class="ci">🙆</div>
+        <div class="cb">
+          <p><strong>이런 학생에게 추천해요</strong></p>
+          <ul class="bl">
+            <li>하고 싶은 직업·분야가 비교적 뚜렷하다</li>
+            <li>졸업 후 바로 취업하고 싶다</li>
+            <li>이론보다 손으로 만들고 익히는 게 즐겁다</li>
+            <li>관련 자격증을 따서 전공을 이어 가고 싶다</li>
+            <li>출결 관리를 성실하게 할 자신이 있다</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout c-red" style="margin:0">
+        <div class="ci">🙅</div>
+        <div class="cb">
+          <p><strong>이런 경우는 다시 고민해요</strong></p>
+          <ul class="bl">
+            <li>정시(수능)나 학생부종합전형으로 4년제 진학을 원한다</li>
+            <li>"학교가 싫어서"가 지원 이유의 전부다</li>
+            <li>분야를 아직 정하지 못했다</li>
+            <li>친구 따라 같은 과정을 고르려 한다</li>
+            <li>장거리 통학을 1년 동안 버티기 어렵다</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 11 ===== -->
+    <h2 id="s11">✅ 지원 전 체크리스트</h2>
+    <p class="muted">항목을 눌러 체크해 보세요. (새로고침하면 초기화됩니다)</p>
+    <div class="progress"><i id="bar"></i></div>
+    <div id="todos">
+      <div class="todo"><div class="box"></div><div class="tx">희망 분야와 직업을 구체적으로 정했다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">담임·진로진학상담 선생님과 상담했다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">보호자와 충분히 상의하고 동의를 받았다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">희망 기관의 설명회·방문·체험에 참여했다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">통학 경로와 시간(편도 기준)을 직접 확인했다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">과정에서 취득 가능한 자격증을 확인했다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">수료 후 취업·진학 계획을 세웠다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">희망 대학 모집요강에서 지원 가능 전형을 확인했다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">모집 일정·제출 서류·접수 방법을 확인했다</div></div>
+      <div class="todo"><div class="box"></div><div class="tx">중도 포기 시 처리 방법을 미리 알아 두었다</div></div>
+    </div>
+
+    <!-- ===== 12 ===== -->
+    <h2 id="s12">❓ 자주 묻는 질문</h2>
+    <details class="tg" open><summary>Q. 위탁교육을 받으면 졸업장은 어디서 받나요?</summary><div class="tc"><p>학적이 원래 다니던 일반고에 그대로 있기 때문에 <strong>소속 일반고 졸업장</strong>을 받습니다. 졸업식도 소속 학교에서 함께할 수 있습니다.</p></div></details>
+    <details class="tg" open><summary>Q. 위탁교육을 받아도 대학에 갈 수 있나요?</summary><div class="tc"><p>가능합니다. 다만 수능·학생부 중심 전형은 준비가 어렵기 때문에 <strong>전문대·관련 학과 진학</strong>이나 <strong>선취업 후진학</strong> 경로가 현실적입니다. 특성화고 관련 특별전형 지원 가능 여부는 대학마다 다르니 모집요강을 꼭 확인하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 비용이 정말 하나도 안 드나요?</summary><div class="tc"><p>교육비(훈련비·교재비·실습비)는 무료입니다. 다만 교통비, 개인 실습복·도구 일부 등 개인 비용이 생길 수 있습니다. 기관에 따라 무료 급식이나 기숙사를 제공하는 곳도 있으니 미리 확인하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 훈련장려금은 누구나 받나요?</summary><div class="tc"><p>고용노동부 일반고 특화훈련 과정은 <strong>월 출석률 80% 이상</strong>일 때 월 20만 원이 지급됩니다. 결석이 많으면 받을 수 없고, 교육청 운영 위탁학교는 지원 방식이 다를 수 있습니다.</p></div></details>
+    <details class="tg" open><summary>Q. 국민내일배움카드는 언제, 어떻게 만드나요?</summary><div class="tc"><p><strong>고3이 되는 해 1월 1일 이후</strong>(방학 중 포함)에 발급합니다. 학교장 승인을 받은 뒤 <strong>학교장 승인서와 개인훈련계획서</strong>를 고용센터에 제출하면, 고용센터가 HRD-Net에 등록한 뒤부터 수강할 수 있습니다. 비진학 동의서는 필요 없습니다.</p></div></details>
+    <details class="tg" open><summary>Q. 다니다가 적성에 안 맞으면 원래 학교로 돌아갈 수 있나요?</summary><div class="tc"><p><strong>3월 말까지</strong>는 학교 「직업교육과정 추진위원회」 심의와 학교장 승인으로 과정을 바꾸거나 학교로 돌아올 수 있습니다. 다만 카드 발급 후 기관을 옮기면 교육비 지원이 안 될 수 있습니다. 그 이후 전과는 원칙적으로 불가하며, 중도 포기하면 소속 학교로 복귀하고 <strong>다시 신청할 수 없습니다</strong>.</p></div></details>
+    <details class="tg" open><summary>Q. 내신 성적은 어떻게 되나요?</summary><div class="tc"><p>위탁기관에서 이수한 과목의 평가 결과가 학교생활기록부에 기록됩니다. 대학이 이 성적을 어떻게 반영하는지는 전형마다 다르므로 진학을 고려한다면 진로진학 선생님과 상의하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 모집 시기를 놓쳤는데 방법이 없나요?</summary><div class="tc"><p>정원이 남은 학과는 추가 모집을 하기도 하고, 폴리텍대학처럼 2월 말까지 원서를 받는 곳도 있습니다. 다만 위탁과정 신청은 <strong>최대 3월 말까지만</strong> 가능합니다. 담임 선생님이나 학교 진로 담당 선생님에 바로 문의하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 여러 기관이나 학과에 동시에 지원할 수 있나요?</summary><div class="tc"><p>교육청 운영 위탁학교는 보통 <strong>한 곳만 지원</strong>할 수 있고, 특화훈련 기관도 합격 후 한 곳과만 위탁계약을 맺습니다. 기관마다 규정이 다르니 원서 접수 전에 꼭 확인하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 등교 시간과 하루 수업은 어떻게 되나요?</summary><div class="tc"><p>하루 <strong>최대 8시간</strong>, <strong>18시 이전에 끝나며</strong> 야간 수업은 없습니다. 이론보다 실습 비중이 높고, 성인과 섞이지 않는 고등학생 단일반으로 운영됩니다. 정확한 시간표와 방학은 기관마다 다르므로 설명회에서 확인하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 출결 관리는 누가 하나요?</summary><div class="tc"><p>위탁기관이 매일 출결을 관리하고 그 결과를 소속 학교에 알립니다. 위탁기관의 결석·지각은 그대로 <strong>학교생활기록부 출결</strong>에 반영되고, 특화훈련 과정은 훈련장려금 지급에도 영향을 줍니다.</p></div></details>
+    <details class="tg" open><summary>Q. 소속 학교 행사에는 참여할 수 있나요?</summary><div class="tc"><p><strong>매월 셋째 주 월요일</strong>은 소속 학교에 등교합니다(위탁기관 출석으로 인정). 졸업앨범 촬영, 신체검사, 학사일정에 따른 현장체험학습 등은 학교가 공문으로 요청하면 <strong>공결</strong>로 처리됩니다.</p></div></details>
+    <details class="tg" open><summary>Q. 성적이 낮아도 지원할 수 있나요?</summary><div class="tc"><p>위탁교육 선발은 성적보다 <strong>출결(성실성)과 진로 의지, 수료 의지</strong>를 더 중요하게 봅니다. 다만 인기 학과는 경쟁이 있어 면접 준비가 필요합니다.</p></div></details>
+    <details class="tg" open><summary>Q. 위탁교육을 받으면서 수능을 볼 수 있나요?</summary><div class="tc"><p>응시는 가능합니다. 하지만 고3 교과 수업을 받지 않기 때문에 수능 공부는 <strong>개인적으로 준비</strong>해야 하며 현실적으로 쉽지 않습니다. 수능 중심 진학이 목표라면 위탁교육을 신중하게 결정하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 졸업 후 취업은 기관이 책임지나요?</summary><div class="tc"><p>많은 기관이 기업 매칭과 취업 상담을 지원하지만 <strong>취업이 보장되지는 않습니다</strong>. 기관이 홍보하는 취업률의 산출 기준(취업 인정 범위, 조사 시점)을 꼭 확인하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 남학생은 병역과 연계할 수 있나요?</summary><div class="tc"><p>일부 기관은 병무청의 <strong>취업맞춤특기병</strong> 제도 설명회와 연계 지원을 합니다. 지원 자격과 모집 분야는 병무청 공고를 확인하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 통학 시간은 어느 정도가 적당한가요?</summary><div class="tc"><p>1년 동안 매일 다녀야 하므로 <strong>편도 1시간 안팎</strong>이 현실적입니다. 통학이 길면 지각·결석이 늘어 수료와 훈련장려금에 영향을 줄 수 있습니다. 이 자료의 네이버 지도 버튼으로 위치를 미리 확인하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 교통비나 급식 지원도 있나요?</summary><div class="tc"><p>교통비는 별도 지원이 없는 경우가 많고, 훈련장려금(월 최대 20만 원)으로 충당하는 학생이 많습니다. <strong>기숙사비는 지원</strong>되며(주 4일 숙식도 지원), 급식은 기관에 따라 무료 제공하거나 협약 식당을 이용하므로 기관마다 꼭 확인하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 2026년 목록에 있는 과정이 2027년에도 그대로 열리나요?</summary><div class="tc"><p>보장되지 않습니다. 일반고 특화훈련은 <strong>해마다 심사를 거쳐 새로 선정</strong>됩니다. 이 자료의 목록 기준으로 2026년 472개 과정이 2027년(2026. 12. 17. 기준)에는 422개 과정으로 바뀌었고, 2026년에 운영한 기관 중 52곳은 2027년 선정 목록에 없습니다. 목록의 <strong>‘비교’ 보기와 ‘2027 미운영’ 필터</strong>로 확인하세요. 위탁은 <strong>선정 목록에 있는 과정만</strong> 가능합니다.</p></div></details>
+    <details class="tg" open><summary>Q. 기관을 고를 때 무엇을 비교해야 하나요?</summary><div class="tc"><ul class="bl"><li>통학 거리와 시간</li><li>취득 가능한 자격증 종류와 합격 실적</li><li>실습 시설·장비 수준</li><li>취업 연계 기업과 수료생 진로</li><li>급식·기숙사 등 생활 지원</li></ul></div></details>
+    <details class="tg" open><summary>Q. 자격증을 못 따면 수료하지 못하나요?</summary><div class="tc"><p>수료 기준은 <strong>전체 출석률 80% 이상</strong>으로, 자격증 취득과는 별개입니다. 다만 과정마다 국가기술자격증 또는 민간자격증 취득을 준비하므로 적극적으로 도전하는 것이 좋습니다.</p></div></details>
+    <details class="tg" open><summary>Q. 위탁교육 중 아르바이트를 해도 되나요?</summary><div class="tc"><p>재학생 신분이므로 학교 규정을 따라야 하고, 수업·실습이 평일 낮에 진행되어 일정 조정이 어렵습니다. 수업에 지장이 없는 범위인지 담임 선생님과 먼저 상의하세요.</p></div></details>
+    <details class="tg" open><summary>Q. 위탁교육 중 현장실습이나 취업을 먼저 할 수 있나요?</summary><div class="tc"><p>취업과 현장실습은 <strong>소속 학교 겨울방학 이후</strong>가 원칙입니다. 그 전에 취업하면 학교 출석이 인정되지 않아 불이익이 생길 수 있으니 반드시 학교와 먼저 상담하세요. 간호조무사처럼 현장실습이 포함된 과정은 예외입니다.</p></div></details>
+    <details class="tg" open><summary>Q. 학교 밖 청소년이나 졸업생도 참여할 수 있나요?</summary><div class="tc"><p>이 자료의 1유형은 <strong>일반고 재학생(고3 진급 예정자)</strong> 대상입니다. 학교 밖 청소년 대상 과정(3유형)은 별도로 운영되며, 졸업생은 국민내일배움카드로 일반 직업훈련 과정을 이용할 수 있습니다.</p></div></details>
+    <details class="tg" open><summary>Q. 학부모님은 무엇을 준비해야 하나요?</summary><div class="tc"><p>보호자 동의서 작성, 기관 설명회 동행, 통학 방법 점검, 훈련장려금 수령 계좌 준비 등을 함께 챙겨 주세요. 자녀의 진로 의지를 충분히 대화로 확인하는 것이 가장 중요합니다.</p></div></details>
+    <details class="tg" open><summary>Q. 상담은 어디로 신청하나요?</summary><div class="tc"><p>담임 선생님 또는 <strong>학교 진로 담당 선생님</strong>로 문의하세요. 희망 분야와 통학 가능 지역을 미리 정리해 오면 상담이 훨씬 수월합니다.</p></div></details>
+
+    <details class="tg" open><summary>Q. 위탁과정의 목적은 무엇인가요?</summary><div class="tc"><p>일반고 학생에게 직업교육 기회를 주어 직업 기초능력과 직무 능력을 기르고, 졸업 후 진학·취업 선택의 폭을 넓히는 것이 목적입니다.</p></div></details>
+    <details class="tg" open><summary>Q. 특성화고나 종합고 학생도 받을 수 있나요?</summary><div class="tc"><p>특성화고(직업교육 목적)와 마이스터고 학생은 받을 수 없습니다. 종합고는 <strong>보통과(일반학과) 학생만</strong> 가능하고 특성화과는 불가합니다. 자율고, 대안교육 특성화고, 대안학교, 일반고 형태의 학력인정시설 고3 학생은 참여할 수 있습니다.</p></div></details>
+    <details class="tg" open><summary>Q. 일반고 교과 수업과 병행할 수 있나요?</summary><div class="tc"><p>위탁과정 자체가 정규 수업으로 인정되므로 <strong>병행은 불가</strong>합니다. 출결과 성적도 위탁기관과 학교가 연계해 처리합니다.</p></div></details>
+    <details class="tg" open><summary>Q. 위탁기관 수업일수가 190일보다 적으면 졸업에 문제가 없나요?</summary><div class="tc"><p>위탁학생은 소속 학교 수업일수와 위탁기관 수업일수를 <strong>합산</strong>하므로 다른 학생과 수업일수가 다를 수 있습니다. 학년 수료 기준은 수업일수의 <strong>2/3 이상 출석</strong>입니다.</p></div></details>
+    <details class="tg" open><summary>Q. 위탁 중에도 가족여행 체험학습을 쓸 수 있나요?</summary><div class="tc"><p>가족여행 등 <strong>학사일정 외 체험학습은 출석으로 인정되지 않습니다</strong>. 학교 학사일정(졸업앨범 촬영 등)으로 학교가 공문을 보낸 경우에만 공결 처리됩니다.</p></div></details>
+    <details class="tg" open><summary>Q. 경조사로 결석하면 어떻게 되나요?</summary><div class="tc"><p>국민내일배움카드 운영규정에 따라 처리됩니다. 예를 들어 조부모상은 <strong>3일간 출석인정</strong>입니다. 질병·입원은 전체 훈련일수의 10%까지만 출석으로 인정됩니다.</p></div></details>
+    <details class="tg" open><summary>Q. 위탁기관 방학 중에 셋째 주 월요일이 겹치면 학교에 가나요?</summary><div class="tc"><p>가지 않습니다. 위탁기관 수업계획에 따라 수업이 있으면 기관에 가고, 수업이 없으면 <strong>기관·학교 모두 등교하지 않습니다</strong>.</p></div></details>
+    <details class="tg" open><summary>Q. 고3 5월에 위탁교육을 신청할 수 있나요?</summary><div class="tc"><p>불가능합니다. 위탁과정 신청은 <strong>최대 3월 말까지</strong>만 가능하며, 이 경우에도 위탁기관과 학교 간 협조가 필요합니다.</p></div></details>
+    <details class="tg" open><summary>Q. 위탁 학생 생활지도는 누가 하나요?</summary><div class="tc"><p>기본 생활지도는 위탁기관이 맡고, 소속 학교의 <strong>위탁교육 담당 선생님</strong>과 담임 선생님이 함께 관리합니다. 담당 선생님은 학기별 1회 이상 기관을 방문해 점검합니다.</p></div></details>
+    <details class="tg" open><summary>Q. 일반 직업훈련 과정(특화과정이 아닌 과정)을 들어도 되나요?</summary><div class="tc"><p>고3은 학사일정 중 <strong>일반고 특화과정</strong>을 듣는 것이 원칙입니다. 특화과정 모집이 끝난 4월 이후, 학교장 승인을 받은 경우에만 예외적으로 일반과정 참여가 허용됩니다. 학사일정 이후 야간·주말 일반과정은 학교장 승인이 필요 없습니다.</p></div></details>
+    <details class="tg" open><summary>Q. 신기술(2유형) 과정은 무엇인가요?</summary><div class="tc"><p>AI·디지털 등 신기술 분야 직무를 가르치는 고3 일반고 특화과정입니다. 2026년에는 전국 7개 과정이 운영되며, 고용노동부와 직업능력심사평가원이 주기적으로 모니터링합니다.</p></div></details>
+
+    <!-- ===== 13 ===== -->
+    <h2 id="s13">🔗 참고 사이트</h2>
+    <div class="cols c3">
+      <div class="card"><h4>🏛️ 교육청</h4><ul class="bl"><li>소속 시·도교육청 / 교육지원청</li><li>학교 진로 담당 선생님</li></ul></div>
+      <div class="card"><h4>🔎 훈련과정 검색</h4><ul class="bl"><li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24 (구 HRD-Net)</a></li><li>'일반고 특화' 검색</li><li><a href="https://www.kopo.ac.kr/" target="_blank" rel="noopener">한국폴리텍대학</a></li></ul></div>
+      <div class="card"><h4>📚 대입 정보</h4><ul class="bl"><li>대학어디가</li><li>각 대학 입학처 모집요강</li></ul></div>
+    </div>
+
+    <details class="tg"><summary>자료 출처</summary>
+      <div class="tc">
+        <ul class="bl src">
+          <li>2026학년도 일반고등학교 직업교육 위탁과정 운영 계획 및 Q&amp;A(시·도교육청)</li>
+          <li>고용노동부 — 2026년 일반고 특화훈련 전체 과정 목록(2026. 1. 21. 기준)</li>
+          <li>고용노동부 — 2027년 일반고 특화훈련 최종 선정 과정 목록(2026. 12. 17. 기준, 426과정: 적합 202, 조건부 224)</li>
+          <li>한국폴리텍대학 — 2026학년도 일반계고 위탁과정 모집현황</li>
+          <li><a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1307906_1114.html" target="_blank" rel="noopener">복지로(정책브리핑) — 일반고 3학년 특화훈련 운영 (2025.3.)</a></li>
+          <li><a href="https://biz.sbs.co.kr/amp/article/20000255981" target="_blank" rel="noopener">SBS Biz — 2028학년도 대입전형 기본사항, 특성화고 특별전형 기준 변경 (2025.8.)</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="foot">진로진학 자료실 · 2027학년도 일반고 위탁교육 안내 · 세부 사항은 교육청 공문과 기관 모집요강을 우선합니다.</div>
+  </article>
+</main>
+</div>
+
+<script>
+(function(){
+  // 체크리스트 (메모리 상태만 사용)
+  var todos=document.querySelectorAll('#todos .todo'),bar=document.getElementById('bar');
+  function upd(){var d=document.querySelectorAll('#todos .todo.done').length;bar.style.width=(d/todos.length*100)+'%';}
+  todos.forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('done');upd();});});
+
+
+  // ===== 훈련기관 목록 (2026 ↔ 2027 비교) =====
+  var INST=[{"n":"수인뷰티아카데미학원","r":"서울","g":"강남구","a":"서울특별시 강남구 삼성로 605 4층","t":"02-546-0150","h":"","q":"서울특별시 강남구 삼성로 605","c6":[],"c7":[["미용","[일반고] 미용사(일반&네일)자격증 취득",15,"c"],["미용","[일반고] 미용사(네일&메이크업)자격증 취득과정",10,""]],"s":"new"},{"n":"시사쿡요리아카데미학원","r":"서울","g":"강남구","a":"서울특별시 강남구 테헤란로4길 28 14층 (역삼동) 시사쿡요리아카데미학원","t":"02-570-4452","h":"","q":"서울특별시 강남구 테헤란로4길 28","c6":[["제과제빵바리스타","일반고특화 제과제빵기능사+SCA국제바리스타자격증취득과정(바리스타스킬 Lv.1)",10,""],["음식서비스","일반고특화 한식양식조리기능사 취득 및 글로벌쉐프 양성과정",18,""]],"c7":[["제과제빵바리스타","일반고 베이커리파티시에과정(제과제빵기능사)",14,"c"],["음식서비스","일반고 호텔조리마스터과정(한식양식조리기능사)",15,""]],"s":"both"},{"n":"한솔요리아카데미 강동","r":"서울","g":"강동구","a":"서울특별시 강동구 천호대로 995 1층일부,4층일부,5층일부,6층","t":"02-472-8400","h":"https://www.hscook.com","q":"서울특별시 강동구 천호대로 995","c6":[["음식서비스","(일반고)K-스타셰프 양성과정(한식·양식 조리기능사)",20,""],["제과제빵바리스타","(일반고)베이킹 & 카페 마스터 과정 (제과제빵기능사, 바리스타 2급)",16,""],["음식서비스","(일반고)한식·양식·중식 조리기능사 마스터 과정",20,""],["음식서비스","(일반고)한식·양식 조리기능사+커피바리스타 1·2급 취득과정",10,""],["제과제빵바리스타","(일반고)베이커리 & 커피 자격증 취득과정 (제과제빵기능사, 바리스타2급)",15,""]],"c7":[["음식서비스","(일반고) 한·양·중 조리기능사 미래 셰프 과정",20,""],["음식서비스","(일반고) 한·양·일 조리기능사 영셰프 과정",20,""],["제과제빵바리스타","(일반고) 제과·제빵기능사·카페바리스타 올인원 취득과정 (제과제빵기능사 · 바리스타2급)",15,""],["제과제빵바리스타","(일반고) 파티시에·바리스타 자격취득 양성과정 (제과제빵기능사·바리스타2급)",16,""],["제과제빵바리스타","(일반고)제과·제빵기능사·바리스타2급 마스터 과정",16,""]],"s":"both"},{"n":"(재단법인)서울호서직업전문학교","r":"서울","g":"강서구","a":"서울특별시 강서구 강서로 420 서울호서직업전문학교","t":"02-3660-0201","h":"https://www.shoseo.ac.kr","q":"서울특별시 강서구 강서로 420","c6":[["애견미용","[일반고] 반려견 스타일리스트3급 자격취득 및 반려동물관리사 양성 A",30,""],["애견미용","[일반고] 반려견 스타일리스트3급 자격취득 및 반려동물관리사 양성 B",30,""],["제과제빵바리스타","[일반고] 제빵&제과&바리스타 자격취득 및 베이킹실무자 양성",30,""],["제과제빵바리스타","[일반고] 제과&제빵&바리스타 자격취득 및 파티시에 양성",30,""],["제과제빵바리스타","[일반고] 제빵&제과&바리스타 자격취득 및 디저트실무자 양성",20,""],["제과제빵바리스타","[일반고] 바리스타2급&조주기능사 취득 및 디저트실무자 양성",30,""],["미용","[일반고] 헤어&메이크업 자격취득 및 미용사 양성 A",30,""],["미용","[일반고] 메이크업&네일아트 자격취득 및 방송분장사 양성",24,""],["음식서비스","[일반고] 양식&한식 자격취득 및 실무자 양성",20,""],["음식서비스","[일반고] 한식&양식 자격취득 및 실무자 양성",20,""],["음식서비스","[일반고] 한식&중식 자격취득 및 실무자 양성",30,""],["미용","[일반고] 헤어&메이크업 자격취득 및 미용사 양성 B",30,""]],"c7":[["애견미용","[일반고] 반려견 스타일리스트3급 자격취득 및 반려동물관리사 양성 A",30,"c"],["BIM(건설정보모델링)","[일반고] 3D 건축설계 및 전산응용건축제도기능사 취득 (3ds Max)",20,"c"],["미용","[일반고] 헤어&메이크업 자격취득 및 미용사 양성 A",30,""],["음식서비스","[일반고] 한식&양식 자격취득 및 실무자 양성",20,"a"]],"s":"both"},{"n":"서울호서예술실용전문학교","r":"서울","g":"강서구","a":"서울특별시 강서구 강서로 505","t":"02-2063-1402","h":"https://www.koreaart.ac.kr","q":"서울특별시 강서구 강서로 505","c6":[["멀티미디어","[일반고] 멀티미디어콘텐츠제작 및 컴퓨터그래픽기능사 취득 A",24,""]],"c7":[],"s":"gone"},{"n":"한국에어텍항공직업전문학교","r":"서울","g":"강서구","a":"서울특별시 강서구 남부순환로7길 39(공항동, 나희아카데미) 전체","t":"02-2662-9797","h":"","q":"서울특별시 강서구 남부순환로7길 39","c6":[["항공기정비","[일반고]과정평가형 항공산업기사 자격증 A",24,""]],"c7":[["항공기정비","[일반고특화]항공전기.전자정비기능사 자격증 A",24,"a"]],"s":"both"},{"n":"한솔요리커피제과제빵아카데미 발산","r":"서울","g":"강서구","a":"서울특별시 강서구 공항대로 271 (마곡동 이천이프라자) 8층","t":"02-6738-4200","h":"https://www.hscook.com","q":"서울특별시 강서구 공항대로 271","c6":[],"c7":[["제과제빵바리스타","[일반고] 베이커리 전문가 양성과정(제과‧제빵기능사 취득)",15,"c"],["음식서비스","[일반고] 글로벌 셰프 양성과정(한식‧양식‧일식조리기능사 취득)",17,"a"]],"s":"new"},{"n":"(주)나눔디지털디자인학원","r":"서울","g":"구로구","a":"서울특별시 구로구 디지털로26길 5 402-1호 나눔디지털디자인학원","t":"02-865-9777","h":"https://nanumdi.com","q":"서울특별시 구로구 디지털로26길 5","c6":[["스마트웹&콘텐츠개발","[일반고특화]웹&앱 프론트엔드 개발(웹디자인개발기능사 자격취득) 및 생성형 AI 활용 영상&콘텐츠 제작 전문가 양성",20,""]],"c7":[],"s":"gone"},{"n":"서울현대직업전문학교","r":"서울","g":"구로구","a":"서울특별시 구로구 구로중앙로39길 20-8 (구로동 서울현대교육재단) .","t":"02-2638-0700","h":"https://www.hyundai.or.kr","q":"서울특별시 구로구 구로중앙로39길 20-8","c6":[["음식서비스","(일반고)한식,양식 조리기능사 자격취득 및 일식실무 양성과정",25,""],["제과제빵바리스타","(일반고) 과정평가형 제빵산업기사, 제과기능사, 제빵기능사 자격증 취득  및 취업과정",25,""],["음식서비스","[일반고]과정평가형 한식조리산업기사, 양식조리기능사취득 및 한식실무 양성과정",25,""],["제과제빵바리스타","(일반고) 제과기능사, 제빵기능사, 바리스타2급 자격증 취득 및 취업과정",24,""],["제과제빵바리스타","(일반고) 커피바리스타, 제과기능사, 제빵기능사 자격증 취득 및 취업과정",24,""]],"c7":[["음식서비스","(일반고특화) 과정평가형 한식조리산업기사 & 호텔조리 실무",25,"c"],["음식서비스","(일반고특화) 과정평가형 양식조리산업기사 & 호텔조리 실무",25,"c"],["제과제빵바리스타","(일반고특화) 과정평가형 제빵산업기사 & 디저트 실무",25,"c"],["제과제빵바리스타","(일반고특화)커피바리스타 제과기능사 제빵기능사 자격증 취득 및 취업과정 A",24,""]],"s":"both"},{"n":"엘뷰티이용미용학원","r":"서울","g":"노원구","a":"서울특별시 노원구 공릉로 187 4층 일부(공릉동, 건설빌딩)","t":"02-971-6402","h":"","q":"서울특별시 노원구 공릉로 187","c6":[["미용","[일반고특화]미용사(일반)&이용사 자격증 취득 및 초급실무자 양성",20,""]],"c7":[["미용","[일반고특화]미용사(일반)&이용사 자격증 취득 및 초급실무자 양성",20,"a"]],"s":"both"},{"n":"은곡직업전문학교","r":"서울","g":"노원구","a":"서울특별시 노원구 동일로 1351 2층(상계동)","t":"02-952-1163","h":"","q":"서울특별시 노원구 동일로 1351","c6":[["제과제빵바리스타","[일반고특화] 커피&칵테일&와인 식음료서비스양성(바리스타2급,조주기능사)",10,""],["제과제빵바리스타","[일반고특화] 식음료서비스양성(바리스타2급,조주기능사)",10,""]],"c7":[],"s":"gone"},{"n":"크리스챤쇼보미용학원","r":"서울","g":"노원구","a":"서울특별시 노원구 상계로 77 (상계동 다나플라자) 3층 일부 , 5층 일부","t":"02-932-2079","h":"","q":"서울특별시 노원구 상계로 77","c6":[["미용","[일반고특화] 메이크업 및 헤어미용 국가자격증 취득과정",25,""],["미용","[일반고특화] 헤어미용 및 네일아트 국가자격증 취득과정",15,""]],"c7":[],"s":"gone"},{"n":"한솔요리커피제과제빵아카데미","r":"서울","g":"노원구","a":"서울특별시 노원구 상계동 동일로 1413(남성빌딩) 7,8층","t":"02-3391-5252","h":"https://www.hscook.com","q":"서울특별시 노원구 상계동 동일로 1413","c6":[["음식서비스","[일반고] 조리기능사(한식,양식,중식) 통합 취득과정 및 실무",24,""]],"c7":[["음식서비스","[일반고] 한식·양식·중식 조리기능사 자격 취득 및 외식 실무 양성과정",24,""],["제과제빵바리스타","[일반고] 제과제빵기능사·바리스타1·2급 취득 및 베이킹&카페 실무자 양성과정",20,""]],"s":"both"},{"n":"(주)나레스트 청량리 미용학원","r":"서울","g":"동대문구","a":"서울특별시 동대문구 홍릉로 28 (청량리동 성일빌딩) 3층 일부","t":"02-957-0915","h":"","q":"서울특별시 동대문구 홍릉로 28","c6":[["미용","일반고_[과정평가]미용사(메이크업), 미용사(헤어)국가자격증",22,""],["미용","일반고_[과정평가]미용사(네일), 미용사(헤어)국가자격증",20,""],["미용","일반고_[과정평가]미용사(피부), 미용사(메이크업)국가자격증",20,""],["미용","일반고_미용사(네일), 미용사(메이크업)국가자격증",20,""]],"c7":[["미용","일반고_미용사(헤어/네일)자격증 취득_A",22,"c"],["미용","일반고_미용사(헤어)/이용사 자격증 취득_A",24,""],["미용","일반고_미용사(헤어)/이용사 자격증 취득_B",22,""],["미용","일반고_미용사(헤어/네일)자격증 취득_B",18,""]],"s":"both"},{"n":"서울항공직업전문학교","r":"서울","g":"동대문구","a":"서울특별시 동대문구 용두동 왕산로 60-1 지하 2층 일부(201,202,204,205호,재료·공구실)","t":"02-944-8653","h":"https://junior.kac.sc.kr","q":"서울특별시 동대문구 용두동 왕산로 60-1","c6":[["항공기정비","[일반고특화] 항공기정비기능사 취득 및 초급자 양성과정A",25,""]],"c7":[],"s":"gone"},{"n":"고려간호조무사학원","r":"서울","g":"마포구","a":"서울특별시 마포구 서강로 133 (노고산동) 3층 및 6층 일부","t":"02-336-0808","h":"","q":"서울특별시 마포구 서강로 133","c6":[["간호조무","[일반고] 간호조무사국가자격증취득과정",34,""]],"c7":[],"s":"gone"},{"n":"그린컴퓨터아카데미 신촌","r":"서울","g":"마포구","a":"서울특별시 마포구 신촌로 104 (노고산동) 4층, 5층","t":"02-715-2111","h":"https://www.greenart.co.kr","q":"서울특별시 마포구 신촌로 104","c6":[["출판기획편집","[일반고][출판]편집,시각,광고,마케팅 디자인 전자출판기능사&컴퓨터그래픽스기능사 자격 취득 취업과정 A",20,""],["출판기획편집","[일반고][출판]편집,시각,광고,마케팅 디자인 전자출판기능사&컴퓨터그래픽스기능사 자격 취득 취업과정 B",20,""]],"c7":[],"s":"gone"},{"n":"라사라패션직업전문학교(본교)","r":"서울","g":"마포구","a":"서울특별시 마포구 와우산로 138 (창전동) 2～9층(3층 303호(220㎡), 4층 403호(220㎡), 5층 제외)","t":"02-3672-0012","h":"","q":"서울특별시 마포구 와우산로 138","c6":[["스마트의류","[일반고특화]스마트 패션디자인 크리에이팅A",25,""],["스마트의류","[일반고특화]스마트 패션디자인 크리에이팅B",25,""]],"c7":[["스마트의류","[일반고특화]스마트 패션디자인 크리에이팅A",25,""]],"s":"both"},{"n":"서울패션직업전문학교","r":"서울","g":"마포구","a":"서울특별시 마포구 상수동 독막로20길 37(SFC빌딩) 서울패션직업전문학교","t":"02-755-3754","h":"https://sfc.ac.kr","q":"서울특별시 마포구 상수동 독막로20길 37","c6":[["스마트의류","[일반고특화] 패션 디지털디자이너 양성과정(여성복기능사+GTQ 2종)",18,""]],"c7":[],"s":"gone"},{"n":"에스비에스(SBS)아카데미게임학원","r":"서울","g":"서초구","a":"서울특별시 서초구 서초동 강남대로69길 8(케이아이타워(K I타워)) 8층 우측(동쪽), 9층 전체(서초동)","t":"02-539-3180","h":"https://www.sbsgame.com","q":"서울특별시 서초구 서초동 강남대로69길 8","c6":[["게임콘텐츠제작","[일반고] 게임프로그래밍 전문가 양성과정 (정보처리기능사)",20,""]],"c7":[["게임콘텐츠제작","[일반고] 게임그래픽 디자이너 양성과정 (컴퓨터그래픽기능사)",20,"c"]],"s":"both"},{"n":"한솔요리제과제빵바리스타아카데미","r":"서울","g":"서초구","a":"서울특별시 서초구 강남대로 405(서초동, 통영빌딩) 14층","t":"02-3482-5200","h":"https://www.hscook.com","q":"서울특별시 서초구 강남대로 405","c6":[["음식서비스","(일반고특화)호텔쉐프양성 및 한식양식 자격증 취득과정 (실무요리반)",18,""]],"c7":[["음식서비스","(일반고특화)호텔셰프양성 및 한식양식중식일식 자격증 취득반",18,"a"],["제과제빵바리스타","(일반고특화)호텔파티시에양성 및 제과제빵기능사 취득반",15,"a"]],"s":"both"},{"n":"국제미용예술직업전문학교","r":"서울","g":"송파구","a":"서울특별시 송파구 송파대로 398 (송파동) (2층,4층,5층,6층)","t":"02-416-9121","h":"","q":"서울특별시 송파구 송파대로 398","c6":[["미용","[일반고 특화]미용사(일반) 및 메이크업 자격증 취득과정",20,""],["미용","[일반고 특화]메이크업 및 미용사(일반) 자격증 취득과정",20,""]],"c7":[["미용","[일반고 특화]미용사(일반) 및 메이크업 자격증 취득과정",20,"a"]],"s":"both"},{"n":"서울현대실용전문학교","r":"서울","g":"영등포구","a":"서울특별시 영등포구 양평로12길 13 (당산동6가) 본관","t":"02-2675-6204","h":"https://khrd.org","q":"서울특별시 영등포구 양평로12길 13","c6":[["제과제빵바리스타","[일반고]제과제빵기능사 자격취득 및 파티쉐 전문인 양성과정",20,""]],"c7":[],"s":"gone"},{"n":"서울현대실용전문학교","r":"서울","g":"영등포구","a":"서울특별시 영등포구 양평로12길 13 본관 지층,1층,5층,6층,7층,8층","t":"02-2675-1931","h":"https://khrd.org","q":"서울특별시 영등포구 양평로12길 13","c6":[["미용","[일반고]K-뷰티디자이너 양성과정(헤어&메이크업 및 아트마스크)",20,""],["내선전기","[일반고]전기기능사 양성과정",20,""],["내선전기","[일반고]스마트 전기자동제어 및 전기기능사 양성과정",20,""]],"c7":[["내선전기","[일반고]스마트 전기자동제어 및 기능사(전기/승강기) 양성과정",20,"c"]],"on":"한국능력개발직업전문학교","s":"both"},{"n":"아세아항공직업전문학교","r":"서울","g":"영등포구","a":"서울특별시 영등포구 당산동3가 당산로32길 16 아세아항공직업전문학교 4층","t":"02-714-1021","h":"https://www.asea.or.kr","q":"서울특별시 영등포구 당산동3가 당산로32길 16","c6":[["항공기정비","[일반고특화] 항공정비(항공정비기능사취득)초급 양성자과정A",30,""],["항공기정비","[일반고특화] 항공정비(항공정비기능사취득)초급 양성자과정B",30,""],["항공기정비","[일반고특화] 항공정비(항공정비기능사취득)초급 양성자과정C",30,""],["항공기정비","[일반고특화] 항공정비(항공정비기능사취득)초급 양성자과정D",30,""],["항공기정비","[일반고특화] 항공정비(항공정비기능사취득)초급 양성자과정E",24,""]],"c7":[["항공기정비","[일반고특화]항공기정비(항공정비기능사 취득) 초급 양성자과정A",30,""],["항공기정비","[일반고특화]항공기정비(항공정비기능사 취득) 초급 양성자과정B",30,""],["항공기정비","[일반고특화]항공기정비(항공정비기능사 취득) 초급 양성자과정C",30,""]],"s":"both"},{"n":"에스케이비아카데미서경미용학원","r":"서울","g":"은평구","a":"서울특별시 은평구 통일로 697(녹번동, 남영빌딩) 2층,3층 일부","t":"02-353-9133","h":"","q":"서울특별시 은평구 통일로 697","c6":[["미용","[일반고] 미용사 헤어 및 메이크업 국가 기술 자격증 취득 과정",12,""]],"c7":[["미용","[일반고] 미용사 헤어 및 메이크업 국가 기술 자격증 취득 과정",12,"ca"]],"s":"both"},{"n":"하이미디어아카데미인재개발원","r":"서울","g":"종로구","a":"서울특별시 종로구 인사동길 12 7층, 15층","t":"02-723-0008","h":"https://www.himedia.co.kr","q":"서울특별시 종로구 인사동길 12","c6":[["스마트웹&콘텐츠개발","[일반고] 생성형 AI활용 웹&앱 실무 및 웹디자인개발기능사 취득 과정",22,""]],"c7":[],"s":"gone"},{"n":"한국패션실용전문학교","r":"서울","g":"종로구","a":"서울특별시 종로구 이화장길 70-8 2층~5층(501,502,503)","t":"02-742-2253","h":"http://www.hfit.ac.kr","q":"서울특별시 종로구 이화장길 70-8","c6":[["스마트의류","[일반고특화] 3D CLO기반 디지털 패션디자이너 양성과정(여성복기능사)_A",15,""],["스마트의류","[일반고 신기술 특화] 생성형AI를 활용한 디지털 패션디자이너 양성 과정",15,"n"]],"c7":[["스마트의류","[일반고] 3D CLO와 생성형 AI를 활용한 디지털 패션디자인 A",15,"c"],["스마트의류","[일반고] 3D CLO와 생성형 AI를 활용한 디지털 패션디자인_B",15,"c"],["스마트의류","[일반고 신기술 특화] AI·디지털 패션 융합인재 양성과정",15,"nc"]],"s":"both"},{"n":"한솔요리커피바리스타제과제빵아카데미","r":"서울","g":"종로구","a":"서울특별시 종로구 삼일대로 395 (종로2가 종로빌딩) 8층,9층","t":"02-722-0194","h":"https://www.hscook.com","q":"서울특별시 종로구 삼일대로 395","c6":[["음식서비스","[일반고] 글로벌 셰프 양성과정(한식,양식,중식조리기능사 취득)",20,""],["제과제빵바리스타","[일반고] 제과제빵기능사 및 바리스타 자격증 취득 및 실무과정",16,""]],"c7":[["음식서비스","[일반고] 글로벌 셰프 양성과정(한식 양식 중식조리기능사 취득)",22,""],["제과제빵바리스타","[일반고] 제과제빵기능사 및 바리스타 자격증 취득 및 실무과정",16,""]],"s":"both"},{"n":"중화직업전문학원","r":"서울","g":"중랑구","a":"서울특별시 중랑구 동일로 832(중화동, 삼오빌딩) 3층","t":"02-491-9992","h":"","q":"서울특별시 중랑구 동일로 832","c6":[["제과제빵바리스타","(일반고 특화) 커피바리스타와 제과제빵기능사 양성과정",16,""],["음식서비스","(일반고 특화) 한식, 양식, 중식조리기능사 양성과정",16,""]],"c7":[["음식서비스","(일반고 특화) 글로벌 쉐프 양성과정",10,"a"],["제과제빵바리스타","(일반고 특화) 제과제빵과 카페 브런치",12,"ca"]],"s":"both"},{"n":"드림직업능력교육원","r":"경기","g":"고양시","a":"경기도 고양시 덕양구 삼송로 8 한일골드타워 5층 에듀셰프요리교육원","t":"031-926-3730","h":"","q":"경기도 고양시 덕양구 삼송로 8","c6":[["음식서비스","(일반고) 셰프양성과정 (한식, 양식, 중식조리기능사 자격취득)",27,""]],"c7":[],"s":"gone"},{"n":"마두간호학원","r":"경기","g":"고양시","a":"경기도 고양시 일산동구 장백로 194 (장항동 위너스21) 503,504호","t":"031-905-3733","h":"","q":"경기도 고양시 일산동구 장백로 194","c6":[["간호조무","[일반고]간호조무사 자격 취득과정",30,""]],"c7":[],"s":"gone"},{"n":"비컴뷰티미용학원","r":"경기","g":"고양시","a":"경기도 고양시 일산동구 중앙로1275번길 60-14 (장항동 고일프라자) 2층 일부, 3층 일부","t":"031-902-1688","h":"","q":"경기도 고양시 일산동구 중앙로1275번길 60-14","c6":[["미용","[일반고특화] 메이크업&헤어 국가자격취득 및 뷰티아티스트 양성 과정",22,""],["미용","[일반고특화] 헤어&메이크업 국가자격취득 및 뷰티아티스트 양성 과정",22,""]],"c7":[["미용","[일반고특화] 헤어&메이크업 국가자격취득 및 뷰티아티스트 양성 과정",22,"a"]],"s":"both"},{"n":"아이씨에이일반고특화컴퓨터학원","r":"경기","g":"고양시","a":"경기도 고양시 일산동구 중앙로 1068 (백석동 리더스프라자) 2층일부(201호)","t":"031-905-6712","h":"","q":"경기도 고양시 일산동구 중앙로 1068","c6":[["출판기획편집","[일반고] 출판편집디자이너 양성 및 컴퓨터그래픽기능사 취득 A",30,""],["출판기획편집","[일반고] 출판편집디자이너 양성 및 컴퓨터그래픽기능사 취득 B",30,""]],"c7":[["출판기획편집","[일반고] 출판편집디자이너 양성 및 컴퓨터그래픽기능사 취득 A",30,""],["출판기획편집","[일반고] 출판편집디자이너 양성 및 컴퓨터그래픽기능사 취득 B",30,""]],"s":"both"},{"n":"이젠컴퓨터학원","r":"경기","g":"고양시","a":"경기도 고양시 일산동구 중앙로 1193 (장항동 마두법조빌딩) 702호, 901호, 902호","t":"031-994-8111","h":"https://www.ezenac.co.kr","q":"경기도 고양시 일산동구 중앙로 1193","c6":[["멀티미디어","(일반고)멀티미디어(영상콘텐츠,그래픽디자인,웹콘텐츠UIUX)_컴퓨터그래픽기능사,GTQ",20,""],["디지털디자인","(일반고)광고시각디자인 & 디지털웹디자인_컴퓨터그래픽기능사,GTQ",20,""],["스마트웹&콘텐츠개발","[일반고]스마트웹콘텐츠 & 유튜브영상디자인_웹디자인개발기능사,GTQ",20,""]],"c7":[],"s":"gone"},{"n":"일산에이스애견미용학원","r":"경기","g":"고양시","a":"경기도 고양시 일산동구 장백로 200 (장항동 유국타워) 301호 일부 302호 일부","t":"031-904-1116","h":"","q":"경기도 고양시 일산동구 장백로 200","c6":[["애견미용","[일반고특화] 반려견스타일리스트 3급(애견미용사) 자격증 취득 및 양성과정",25,""]],"c7":[],"s":"gone"},{"n":"한국항공대학교 항공기술교육원","r":"경기","g":"고양시","a":"경기도 고양시 덕양구 화전동 항공대학로 76-9(한국항공대학교) 항공우주센터 205호","t":"02-300-0209","h":"https://www.kau.ac.kr","q":"경기도 고양시 덕양구 화전동 항공대학로 76-9","c6":[["항공기정비","[일반고특화] 항공정비사양성 기초훈련(항공기정비기능사 취득)과정 A",25,""],["항공기정비","[일반고특화] 항공정비사양성 기초훈련(항공기정비기능사 취득)과정 B",25,""]],"c7":[["항공기정비","[일반고특화] 항공정비사양성 기초훈련(항공기정비기능사 취득)과정 A",25,"c"],["항공기정비","[일반고특화] 항공정비사양성 기초훈련(항공기정비기능사 취득)과정 B",25,"c"]],"s":"both"},{"n":"한솔요리커피바리스타제과제빵학원","r":"경기","g":"고양시","a":"경기도 고양시 일산동구 정발산로 43-20 (장항동 센트럴프라자) 803,804,812호","t":"031-811-4500","h":"https://www.hscook.com","q":"경기도 고양시 일산동구 정발산로 43-20","c6":[["음식서비스","[일반고] 호텔조리사양성과정(한식양식중식 자격취득)",11,""],["제과제빵바리스타","[일반고] 파티쉐 양성과정(제과제빵기능사, 바리스타 자격취득)",11,""]],"c7":[["음식서비스","[일반고]호텔조리 셰프 양성과정 (한식·양식·중식 자격취득 )",17,""],["제과제빵바리스타","[일반고]파티시에 양성과정 (제과제빵기능사·바리스타 자격취득)",10,""]],"s":"both"},{"n":"그린직업전문학교주식회사","r":"경기","g":"광주시","a":"경기도 광주시 염소골길 28-11 (목동) 그린직업전문학교주식회사","t":"031-797-5004","h":"","q":"경기도 광주시 염소골길 28-11","c6":[["자동차정비(섀시·엔진·장치)","[일반고특화] 자동차정비기능사 취득 및 실무양성과정",20,""],["조경","[일반고특화] 조경기능사+굴착기운전기능사 취득 및 실무양성과정",20,""]],"c7":[["자동차정비(섀시·엔진·장치)","[일반고](과정평가형) 자동차정비산업기사 취득과정",20,"c"],["자동차정비(섀시·엔진·장치)","[일반고]자동차정비기능사 취득 및 실무양성과정",20,""],["조경","[일반고]조경기능사/굴착기운전기능사 취득 및 실무양성과정",20,""]],"s":"both"},{"n":"경기미래직업전문학교 구리점","r":"경기","g":"구리시","a":"경기도 구리시 건원대로34번길 17 (인창동 금영빌딩) 5층","t":"031-555-8688","h":"http://ggacademy.kr","q":"경기도 구리시 건원대로34번길 17","c6":[["음식서비스","[일반고] 호텔셰프 양성 및 한식·양식 조리기능사 취득과정",16,""],["제과제빵바리스타","[일반고] 바리스타 및 파티시에 양성과정 (제과·제빵기능사 취득)",18,""],["음식서비스","[일반고] 한식·양식조리기능사 취득 및 영셰프 양성과정",16,""]],"c7":[["음식서비스","[일반고] 조리기능사(한식·양식·중식·일식)취득 및 브런치 실무 양성과정",16,"a"],["제과제빵바리스타","[일반고] 제과·제빵기능사 및 바리스타(2급·1급) 자격취득과정",18,"a"]],"s":"both"},{"n":"(주)한국항공기술직업전문학교","r":"경기","g":"김포시","a":"경기도 김포시 고촌읍 김포대로 328 2층","t":"031-981-7450","h":"","q":"경기도 김포시 고촌읍 김포대로 328","c6":[],"c7":[["항공기정비","[일반고 특화] 항공정비기능사 자격취득 과정 A",30,""]],"s":"new"},{"n":"KD아카데미컴퓨터학원 김포점","r":"경기","g":"김포시","a":"경기도 김포시 김포한강4로 125 (장기동 월드타워) 802호~803호, 1001호~1003호","t":"031-998-7599","h":"","q":"경기도 김포시 김포한강4로 125","c6":[],"c7":[["디지털컨버전스","[일반고] AI 기반 프론트엔드 UI/UX 웹개발 & 미디어 영상 콘텐츠 제작(웹디자인기능사)",30,"c"]],"s":"new"},{"n":"김포중앙요리제과학원","r":"경기","g":"김포시","a":"경기도 김포시 김포한강4로 119 (장기동 승문프라자) 8층 801호,802호,803호 11층 1103호","t":"031-988-4752","h":"","q":"경기도 김포시 김포한강4로 119","c6":[["음식서비스","[일반고]전문 조리사 양성 및 (한식,양식)자격증과정",14,""],["제과제빵바리스타","[일반고] 제과 제빵기능사 & 카페바리스타 양성과정",15,""]],"c7":[["음식서비스","[일반고] 전문조리사 양성 및 한식 양식 기능사 자격증 과정",14,"ca"],["제과제빵바리스타","[일반고] 전문파티세 양성 및 제과 제빵 기능사 & 바리스타2급 자격증과정",15,"ca"]],"s":"both"},{"n":"주식회사 에르모소뷰티직업전문학교","r":"경기","g":"김포시","a":"경기도 김포시 사우중로74번길 29 (사우동 시그마프라자) 4층,5층","t":"031-988-2510","h":"","q":"경기도 김포시 사우중로74번길 29","c6":[],"c7":[["미용","스마트혼합 일반고특화 메이크업 및 헤어자격증 과정",20,"ca"]],"s":"new"},{"n":"BBS미용예술학원","r":"경기","g":"남양주시","a":"경기도 남양주시 경춘로 464 (다산동 갈산빌딩) 3층 일부, 4층 일부","t":"031-551-6788","h":"","q":"경기도 남양주시 경춘로 464","c6":[["미용","[일반고특화]미용사(일반, 메이크업)자격증취득 실무양성과정",24,""]],"c7":[["미용","[일반고특화]미용사(일반/메이크업)자격취득 및 실무과정",24,"c"],["미용","[일반고특화]미용사(일반/메이크업)자격취득 및 실무양성과정",24,"c"]],"s":"both"},{"n":"다산요리제과제빵학원","r":"경기","g":"남양주시","a":"경기도 남양주시 경춘로 1299 가남빌딩4층401호","t":"031-559-5253","h":"","q":"경기도 남양주시 경춘로 1299","c6":[["음식서비스","(일반고) 외식조리사 양성과정(한식,양식 조리 기능사 취득)",10,""]],"c7":[["음식서비스","(일반고) 외식조리사 양성과정 (한식 양식조리 기능사 취득)",12,"a"],["제과제빵바리스타","(일반고) 파티셰 양성과정(제과 제빵기능사 자격취득)",12,"a"]],"s":"both"},{"n":"스타셰프실용전문학교","r":"경기","g":"동두천시","a":"경기도 동두천시 지행로 63 7층","t":"031-863-0600","h":"","q":"경기도 동두천시 지행로 63","c6":[],"c7":[["음식서비스","[일반고] 글로벌 스타셰프 양성과정(한식/양식/중식)",21,"ca"]],"s":"new"},{"n":"(주)우리인재개발원","r":"경기","g":"부천시","a":"경기도 부천시 원미구 부천로29번길 7(심곡동, 부천메디컬프라자) 12층, 4층일부 / 경기도 부천시 역곡로2번길7, 6층(역곡별관) / (14642) 경기 부천 부일로 505번길 7, 2층(부천별관)","t":"032-665-5522","h":"","q":"경기도 부천시 원미구 부천로29번길 7","c6":[["네트워크운영관리","[일반고][스마트혼합]AI를 활용한 네트워크운영관리(정보기기운용기능사, 네트워크관리사2급 취득)",20,""],["스마트웹&콘텐츠개발","[일반고][스마트혼합]AI를 활용한 스마트웹콘텐츠개발(웹디자인개발기능사, GTQ 취득)",30,""],["AI 활용 소프트웨어 개발 및 응용","[일반고신기술] RPA+ChatGPT+ComputerVision를 활용한 AI응용서비스개발자 과정",20,"n"]],"c7":[["AI 활용 소프트웨어 개발 및 응용","[일반고신기술] Claude AI활용 웹&AI Agent 풀스택개발자 양성과정(프로그래밍기능사 취득)",20,"nc"],["스마트웹&콘텐츠개발","[일반고][스마트혼합]AI를 활용한 스마트웹콘텐츠개발(웹디자인개발기능사/DIAT멀티미디어제작 취득)",30,"ca"]],"s":"both"},{"n":"BBS미용실용전문학교","r":"경기","g":"부천시","a":"경기도 부천시 원미구 부천로2번길 29(심곡동, BBS 미용학원) 1~3층,4층일부,5층","t":"032-657-0096","h":"","q":"경기도 부천시 원미구 부천로2번길 29","c6":[["미용","[일반고특화] 미용사(일반),메이크업자격증 취득 및 양성과정",26,""],["미용","[일반고특화]메이크업,미용사(일반)자격증 취득 및 양성과정",26,""],["미용","[일반고특화]미용사(일반),이용사자격증 취득 및 양성과정",20,""]],"c7":[["미용","[일반고특화]미용사(메이크업.헤어) 자격증 취득 및 양성과정",26,""],["미용","[일반고특화] 미용사(헤어.메이크업) 자격증 취득 및 양성과정",26,""],["미용","미용사(일반). 이용사(바버)자격증 취득 및 양성과정",20,""],["미용","[일반고특화] 미용사(헤어.메이크업) 자격증 취득 및 기초커트 양성과정",25,""]],"on":"(재)BBS실용전문학교","s":"both"},{"n":"뚜레본요리제과제빵바리스타학원","r":"경기","g":"부천시","a":"경기도 부천시 부일로205번길 47 (상동 서진프라자) 501호~503호","t":"032-325-7707","h":"","q":"경기도 부천시 부일로205번길 47","c6":[["제과제빵바리스타","[일반고] 제과제빵기능사&케이크디자이너 자격증취득과 전문 파티셰 양성과정",15,""]],"c7":[],"s":"gone"},{"n":"부천조리직업전문학교","r":"경기","g":"부천시","a":"경기도 부천시 원미구 부일로 460(심곡동, 시네마존) 3층 일부(302호,303호,304호,305호,306호)","t":"032-611-1100","h":"","q":"경기도 부천시 원미구 부일로 460","c6":[["음식서비스","[일반고특화]외식조리",20,""],["음식서비스","[일반고특화]호텔F&B마스터",20,""],["제과제빵바리스타","[일반고특화]제과제빵바리스타",29,""]],"c7":[["제과제빵바리스타","[일반고]제과제빵바리스타A(제빵산업기사&제과기능사&바리스타)",30,"c"],["제과제빵바리스타","[일반고]제과제빵바리스타B(제빵산업기사&제과기능사&바리스타)",20,"c"],["제과제빵바리스타","[일반고]카페디저트과(제빵산업기사&기능사(제과/조주)&바리스타)",20,"c"],["음식서비스","[일반고]외식조리과(한식산업기사&기능사(양식/중식))",20,"a"]],"s":"both"},{"n":"에이스애견미용학원","r":"경기","g":"부천시","a":"경기도 부천시 송내대로73번길 11 (상동 금강리빙스텔) 206호 207호 307호","t":"032-225-0123","h":"","q":"경기도 부천시 송내대로73번길 11","c6":[["애견미용","[일반고특화] 반려견스타일리스트 3급(애견미용사) 자격증 취득 및 양성과정",30,""]],"c7":[["애견미용","[일반고특화] 반려견스타일리스트 3급(애견미용사) 자격증 취득 및 양성과정",30,"c"]],"s":"both"},{"n":"(주)삼성에이엑스아이","r":"경기","g":"성남시","a":"경기도 성남시 수정구 수정로 167 (태평동) 4층 일부, 5층 일부, 6층 일부","t":"031-757-2653","h":"","q":"경기도 성남시 수정구 수정로 167","c6":[["게임콘텐츠제작","[일반고] 게임콘텐츠제작_프로그래밍기능사 취득",25,""],["디지털디자인","[일반고] 디지털디자인&영상광고콘텐츠제작_컴퓨터그래픽기능사",25,""],["음식서비스","[일반고] 한식&양식 조리기능사 자격증 취득 및 조리실무(밑반찬)",20,""]],"c7":[["UI/UX 디자인","[일반고] 디지털디자인&영상광고콘텐츠제작_컴퓨터그래픽기능사",25,"c"],["정보시스템구축(개발·운영)","[일반고] 정보시스템 구축·운영 실무자 과정 & 프로그램기능사",20,"c"],["AI 활용 소프트웨어 개발 및 응용","[일반고] AI 로봇 자율주행 스마트모빌리티 응용SW개발자 양성과정",25,"nc"]],"on":"삼성국민취업아카데미(주)","s":"both"},{"n":"국제직업전문학교","r":"경기","g":"성남시","a":"경기도 성남시 분당구 돌마로 52(구미동, MD프라자) 4층 402호와 5층 503호와 504호 일부 17㎡","t":"031-707-5506","h":"","q":"경기도 성남시 분당구 돌마로 52","c6":[["미용","[일반고] 미용사(일반&메이크업)자격증 취득",20,""]],"c7":[["미용","[일반고] 미용사(일반&메이크업)자격증 취득과정",20,"a"]],"s":"both"},{"n":"다산에듀 성남센터(분당이탱크)","r":"경기","g":"성남시","a":"경기도 성남시 분당구 성남대로 36 (구미동) 계산빌딩 4층, 5층","t":"031-718-5000","h":"","q":"경기도 성남시 분당구 성남대로 36","c6":[["전기시스템제어","[일반고]전기,전자,로봇 제작부터 제어 및 자격취득 (자동화설비기능사 + 전기기능사)",20,""]],"c7":[],"s":"gone"},{"n":"두드림IT교육원","r":"경기","g":"성남시","a":"경기도 성남시 중원구 광명로 4 아트팰리스 5층(고용노동부 우수훈련기관)","t":"031-698-2053","h":"","q":"경기도 성남시 중원구 광명로 4","c6":[["게임콘텐츠제작","[일반고]생성형 AI를 활용한 게임기획/게임그래픽전문가 양성과정(컴퓨터그래픽기능사,GTQ포토샵2급)",24,""],["스마트웹&콘텐츠개발","[일반고]생성형 AI를 활용한 스마트웹콘텐츠(영상)전문가 양성과정(웹디자인개발기능사,GTQ포토샵2급)",24,""],["정보시스템구축(개발·운영)","[일반고]생성형 AI를 활용한 정보보안(모의해킹)전문가 양성과정(정보처리기능사,네트워크관리사2급)",24,""],["BIM(건설정보모델링)","[일반고]생성형 AI를 활용한 BIM 건축설계(Cad, Max, Revit, 인테리어) 양성과정(전산응용건축제도기능사,CAD실무능력평가 2급)",20,""]],"c7":[["게임콘텐츠제작","[일반고]생성형 AI를 활용한 게임기획/게임그래픽전문가 양성과정(컴퓨터그래픽기능사 & GTQ포토샵2급)",20,"c"],["스마트웹&콘텐츠개발","[일반고]생성형 AI를 활용한 스마트웹콘텐츠(영상)전문가 양성과정(웹디자인개발기능사 & GTQ포토샵2급)",24,"c"],["정보시스템구축(개발·운영)","[일반고]생성형 AI를 활용한 정보보안(모의해킹) 전문가양성 (정보기기운용기능사/네트워크관리사2급)",24,"c"],["영상콘텐츠제작","[일반고]생성형 AI를 활용한 광고/영상콘텐츠제작 전문가양성 (컴퓨터그래픽기능사/GTQ포토샵2급)",24,"c"],["BIM(건설정보모델링)","[일반고]생성형 AI를 활용한 BIM 건축설계(Cad/Max/Revit/인테리어) 양성과정(전산응용건축제도기능사/CAD실무능력평가 2급)",20,""]],"s":"both"},{"n":"두드림컴퓨터학원","r":"경기","g":"성남시","a":"경기도 성남시 분당구 돌마로 73 우방코아 빌딩 7층 701호","t":"031-719-3688","h":"","q":"경기도 성남시 분당구 돌마로 73","c6":[["스마트웹&콘텐츠개발","[일반고특화]생성형 AI 활용 스마트웹콘텐츠(스마트웹 영상)개발 전문가 양성과정(웹디자인개발기능사,GTQ 2급)",20,""],["BIM(건설정보모델링)","[일반고특화]생성형AI를 활용한 건축 시각화 및 BIM건축설계 전문가 양성과정(전산응용건축제도기능사,CAD실무능력평가2급)",20,""],["빅데이터 분석 및 UI 전문가","[일반고 신기술]생성형 AI 활용 빅데이터 분석 및 UI 서비스 구현 실무자 양성",20,"n"]],"c7":[["BIM(건설정보모델링)","[일반고특화]생성형AI를 활용한 건축 시각화 및 BIM건축설계 전문가 양성과정(전산응용건축제도기능사&CAD실무능력평가2급)",20,"c"],["스마트웹&콘텐츠개발","[일반고특화]생성형 AI 활용 스마트웹콘텐츠(스마트웹 영상)개발 전문가 양성과정(웹디자인개발기능사&GTQ 2급)",20,"c"],["사물인터넷(홈·산업IoT)","[일반고특화] Physical AI 기반 자율주행(AMR) 및 로봇 IoT 제어 엔지니어 양성(프로그래밍기능사)",24,"c"]],"s":"both"},{"n":"성남 그린컴퓨터아카데미","r":"경기","g":"성남시","a":"경기도 성남시 분당구 구미동 돌마로 46 5층(503호), 3층(305호)","t":"031-712-7447","h":"https://www.greenart.co.kr","q":"경기도 성남시 분당구 구미동 돌마로 46","c6":[["멀티미디어","★[일반고]AI 활용 영상편집제작(유튜브,SNS광고,멀티미디어+GTQ자격증취득)",20,""]],"c7":[],"s":"gone"},{"n":"성남요리학원","r":"경기","g":"성남시","a":"경기도 성남시 분당구 구미동 돌마로 86(엘레강스프라자) 501호,504호,505호,506호,509호 일부","t":"031-753-0136","h":"","q":"경기도 성남시 분당구 구미동 돌마로 86","c6":[["음식서비스","일반고) 셰프양성 및 한식,양식,중식,일식조리기능사 자격증 취득과정",20,""],["제과제빵바리스타","일반고) 바리스타&파티셰 양성 및 커피,제과,제빵기능사 취득과정",16,""],["제과제빵바리스타","일반고) 파티셰&바리스타 양성 및 커피,제과,제빵기능사 취득과정",16,""]],"c7":[["음식서비스","일반고) 셰프양성 및 한식/양식/중식/일식조리기능사 자격증 취득과정",20,"c"],["음식서비스","일반고) 호텔조리 및 한식/양식/중식/일식/파티셰프마스터 자격증 취득과정",20,"c"],["제과제빵바리스타","일반고) 브런치/디저트카페실무자 양성 및 커피/제과/제빵 자격증 취득과정",16,"c"],["제과제빵바리스타","일반고) 바리스타/파티셰 양성 및 커피/제과/제빵기능사 취득과정",16,""]],"s":"both"},{"n":"성남제과제빵커피학원","r":"경기","g":"성남시","a":"경기도 성남시 분당구 구미동 돌마로 86(엘레강스프라자) 507,508,509호일부 (구미동, 엘레강스프라자)","t":"031-749-5959","h":"","q":"경기도 성남시 분당구 구미동 돌마로 86","c6":[["제과제빵바리스타","일반고) 파티셰양성 및 제과,제빵,케이크디자이너 자격증 취득과정",20,""],["제과제빵바리스타","일반고) 바리스타&파티셰 양성 및 커피,제과,제빵기능사 취득과정",18,""]],"c7":[["제과제빵바리스타","일반고) 파티셰양성 및 제과/제빵/케이크디자이너 자격증 취득과정",20,"c"],["제과제빵바리스타","일반고) 바리스타/파티셰 양성 및 커피/제과/제빵기능사 취득과정",18,"c"],["제과제빵바리스타","일반고) 브런치카페실무자 양성 및 커피/제빵/양식 자격증 취득과정",14,"c"]],"s":"both"},{"n":"성남제과조리커피직업전문학교","r":"경기","g":"성남시","a":"경기도 성남시 분당구 성남대로926번길 12(야탑동, 금탑프라자) 204~208호,210~212호","t":"031-705-0420","h":"","q":"경기도 성남시 분당구 성남대로926번길 12","c6":[["제과제빵바리스타","(일반고)파티셰(제과,제빵) & 바리스타자격증 취득 및 실무양성과정",24,""],["음식서비스","(일반고)글로벌 셰프(한식,양식,중식,바리스타) 자격증 취득 및 실무양성과정",18,""],["음식서비스","(일반고)셰프(한식,양식,중식,일식) 자격증 취득 및 실무양성과정",24,""],["제과제빵바리스타","(일반고)카페(제과,제빵,바리스타 자격증)  및 브런치 실무 양성과정",18,""]],"c7":[["제과제빵바리스타","(일반고)카페(제과/제빵/바리스타 자격증) 및 브런치 실무양성과정",18,"c"],["제과제빵바리스타","(일반고)파티셰(제과/제빵/케이크) & 바리스타 양성 및 자격증 취득과정",24,""],["제과제빵바리스타","(일반고)베이커리카페 (제과/제빵/바리스타) 자격증 및 펫푸드 실무양성과정",24,""]],"s":"both"},{"n":"(주)동성직업전문학교","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 세지로 271 가동, 나동","t":"031-235-0496","h":"","q":"경기도 수원시 팔달구 세지로 271","c6":[["BIM(건설정보모델링)","[일반고] BIM건축설계 및 전산응용건축제도기능사 취득과정",30,""],["내선전기","[일반고]스마트 전기내선공사 및 전기기능사 취득과정",30,""],["기계설계제작","[일반고]기계설계제작(3D제품디자인) 및 전산응용기계제도기능사 취득과정",20,""],["내선전기","[일반고]스마트 전기기기 제어시스템 및 전기기능사 취득과정",30,""],["멀티미디어","[일반고]멀티미디어 영상콘텐츠제작 및 컴퓨터그래픽기능사 취득과정",24,""],["멀티미디어","[일반고]생성형 AI 융합 영상 제작 및 컴퓨터그래픽기능사 취득과정",24,""],["기계설계제작","[일반고]기계설계제작(AI기반 3D 모델링) 및 전산응용기계제도기능사 취득과정",20,""]],"c7":[["영상콘텐츠제작","[일반고]생성형 AI활용 영상콘텐츠제작 및 컴퓨터그래픽기능사 취득과정",24,"c"],["BIM(건설정보모델링)","[일반고]BIM 건축설계(인테리어) 및 전산응용건축제도기능사 취득과정",30,""],["기계설계제작","[일반고](과정평가형 자격)기계설계산업기사 취득과정",20,""],["기계설계제작","[일반고]기계설계제작(반도체장비) 및 전산응용기계제도기능사 취득과정",20,""],["영상콘텐츠제작","[일반고]SNS 영상콘텐츠제작 및 컴퓨터그래픽기능사 취득과정",24,""]],"s":"both"},{"n":"(주)한국직업전문학교","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 인계로 140 (인계동 시안프라자) 8층,502호,503호","t":"031-233-1906","h":"","q":"경기도 수원시 팔달구 인계로 140","c6":[["음식서비스","(일반고특화) 한식,양식조리기능사 자격증취득 및 조리실무",32,""],["제과제빵바리스타","(일반고특화)제과제빵자격증&바리스타2급 및 베이킹실무",30,""]],"c7":[["음식서비스","(일반고특화)한식.양식자격증취득 및 전문조리실무과정A",32,"c"],["음식서비스","(일반고특화)한식.양식자격증취득 및 전문조리실무과정B",32,"c"]],"s":"both"},{"n":"경기미용직업전문학교","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 매산로 46 (매산로2가) 2,3층","t":"031-258-0990","h":"","q":"경기도 수원시 팔달구 매산로 46","c6":[["미용","[일반고]미용사(메이크업+일반)자격취득",30,""],["미용","[일반고]미용사(일반+메이크업)자격취득",30,""]],"c7":[],"s":"gone"},{"n":"고려IT직업전문학교","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 정조로788번길 11-1 고려IT직업전문학교","t":"070-4820-2341","h":"","q":"경기도 수원시 팔달구 정조로788번길 11-1","c6":[["미용","[일반고]헤어및네일미용사양성과정(미용사(헤어.네일))",27,""],["스마트웹&콘텐츠개발","[일반고]스마트웹콘텐츠개발과 AI영상제작(웹디자인개발기능사, GTQ2급)",26,""],["네트워크운영관리","[일반고]네트워크운영관리 및 해킹 대응 전문가 양성(정보기기운용기능사, 네트워크관리사 2급)",21,""],["미용","[일반고]피부(네일)미용사양성과정(미용사(피부.네일))",22,""],["내선전기","[일반고]전기내선공사전문가양성과정(전기기능사)",30,""]],"c7":[["스마트웹&콘텐츠개발","[일반고]AI를 활용한 스마트웹콘텐츠(영상)전문가 양성(웹디자인개발기능사 & GTQ2급)",24,"c"],["네트워크운영관리","[일반고]네트워크운영관리 및 해킹 대응 전문가 양성(정보기기운용기능사 & 네트워크관리사 2급)",21,"c"],["내선전기","[일반고]전기내선공사전문가양성과정(전기기능사)",26,"a"]],"s":"both"},{"n":"그래머시플라워학원","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 권광로 211 9층 901,904호","t":"031-253-4070","h":"","q":"경기도 수원시 팔달구 권광로 211","c6":[["화훼","[일반고 특화] 국가화훼장식기능사 취득 및 플로리스트 양성과정",20,""]],"c7":[["화훼","[일반고 특화] 화훼장식기능사 자격증 취득 및 플로리스트 양성과정",20,"c"]],"s":"both"},{"n":"라움컬리너리실용전문학교","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 효원로 288(인계동, 대원콤비프라자) 대원콤비프라자 905호, 903호","t":"031-255-8586","h":"","q":"경기도 수원시 팔달구 효원로 288","c6":[["제과제빵바리스타","[일반고특화] 제과제빵, 바리스타 자격취득 및 파티셰 양성과정",20,""],["제과제빵바리스타","[일반고특화] 커피, 제과제빵 자격취득 및 실무자 양성과정",20,""],["음식서비스","[일반고특화] 한식·양식·중식 자격취득 및 실무자 양성과정",16,""],["음식서비스","[일반고특화] 한식·양식·중식 자격취득 및 셰프양성과정",22,""]],"c7":[["제과제빵바리스타","[일반고특화] 커피·제과제빵 자격취득 및 파티셰·바리스타 양성과정",24,""],["제과제빵바리스타","[일반고특화] 제과제빵·바리스타 자격취득 및 파티셰 양성과정",18,""]],"on":"한선생직업전문학교","s":"both"},{"n":"수원뷰티실용전문학교","r":"경기","g":"수원시","a":"경기도 수원시 영통구 영통동 반달로7번길 16(e-폴리스) 3층(301호 제외),202호, 413호","t":"031-202-3851","h":"","q":"경기도 수원시 영통구 영통동 반달로7번길 16","c6":[["미용","[일반고특화]미용사(일반),이용사 자격증 취득 및 기초실무",30,""],["미용","[일반고특화]미용사(메이크업,일반)자격증 취득 및 기초실무",30,""],["미용","[일반고특화]미용사(일반,네일)자격증 취득 및 기초실무",30,""]],"c7":[["미용","[일반고특화]미용사(일반&이용사) 자격증 취득 및 기초실무",30,"c"],["미용","[일반고특화]미용사(메이크업&일반) 자격증 취득 및 기초실무",30,"c"],["미용","[일반고특화]미용사(일반&메이크업) 자격증 취득 및 기초실무",30,"c"]],"s":"both"},{"n":"수원점벤자민애견미용학원","r":"경기","g":"수원시","a":"경기도 수원시 영통구 청명남로28번길 2(영통동, 아이텐텐빌딩) 402호 전체, 405호 전체, 406호 전체","t":"031-273-8710","h":"","q":"경기도 수원시 영통구 청명남로28번길 2","c6":[["애견미용","[일반고]애견미용사양성(반려견스타일리스트3급+반려동물종합관리사)",19,""],["애견미용","[일반고]펫미용디자이너 양성(반려견스타일리스트3급)",19,""]],"c7":[["애견미용","[일반고]펫미용디자이너 양성(반려견스타일리스트 3급)A",20,"c"],["애견미용","[일반고]펫미용디자이너 양성(반려견스타일리스트 3급)B",20,"c"]],"s":"both"},{"n":"수원직업전문학교","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 권광로207번길 13 (2, 4, 5층)","t":"031-221-0123","h":"https://www.hrdone.co.kr","q":"경기도 수원시 팔달구 권광로207번길 13","c6":[["내선전기","일반고_AI를 활용한 스마트전기설비 과정(전기기능사 + 신재생(태양광)기능사 취득)",22,""],["전기시스템제어","일반고_PLC를 활용한 스마트전기제어 과정(전기기능사+신재생(태양광)기능사 취득)",22,""],["멀티미디어","AI를 활용한 멀티미디어 영상콘텐츠제작 과정(컴퓨터그래픽기능사+GTQ2급 취득)",22,""],["스마트의류","일반고_스마트 패션디자인 과정(여성복기능사+샵마스터3급 취득)",22,""]],"c7":[["게임콘텐츠제작","일반고_게임콘텐츠제작 A 과정(컴퓨터그래픽기능사 & GTQ 2급 취득)",22,"c"],["게임콘텐츠제작","일반고_게임콘텐츠제작 B 과정(컴퓨터그래픽기능사 & GTQ 2급 취득)",22,"c"],["영상콘텐츠제작","일반고_멀티미디어 영상콘텐츠제작 과정(컴퓨터그래픽기능사 & GTQ2급 취득)",22,""]],"s":"both"},{"n":"수원탑간호학원","r":"경기","g":"수원시","a":"경기도 수원시 영통구 효원로 393 (매탄동 밀래니엄프라자) 603,604호,503-1호","t":"031-211-2888","h":"","q":"경기도 수원시 영통구 효원로 393","c6":[["간호조무","(일반고)간호조무사 국가자격증 취득반A",40,""],["간호조무","(일반고)간호조무사 국가자격증 취득반B",30,""],["간호조무","(일반고)간호조무사 국가자격증 취득반C",40,""],["간호조무","(일반고)간호조무사 국가자격증 취득반D",30,""]],"c7":[],"s":"gone"},{"n":"수원탑수원역점간호학원","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 덕영대로 899(매산로1가, 세진브론즈빌) 407~411호, 312호","t":"031-211-9001","h":"","q":"경기도 수원시 팔달구 덕영대로 899","c6":[["간호조무","(일반고)간호조무사 국가자격증 취득과정A",30,""],["간호조무","(일반고)간호조무사 국가자격증 취득과정B",30,""],["간호조무","(일반고)간호조무사 국가자격증 취득과정C",30,""]],"c7":[["간호조무","(일반고)간호조무사 국가자격증 취득과정A",40,"c"],["간호조무","(일반고)간호조무사 국가자격증 취득과정D",40,"c"],["간호조무","(일반고)간호조무사 국가자격증 취득과정B",30,""],["간호조무","(일반고)간호조무사 국가자격증 취득과정C",30,""],["간호조무","(일반고)간호조무사 국가자격증 취득과정E",30,""]],"s":"both"},{"n":"에스비에스(SBS)아카데미게임학원","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 효원로 288 (인계동 대원콤비프라자) 6층 603호, 7층 705호 SBS아카데미게임학원","t":"031-546-5948","h":"https://www.sbsgame.com","q":"경기도 수원시 팔달구 효원로 288","c6":[],"c7":[["게임콘텐츠제작","[일반고] 생성형 AI 활용 2D 3D 게임그래픽 디자이너 양성과정(게임그래픽전문가)",20,"c"]],"s":"new"},{"n":"연세IT미래교육원","r":"경기","g":"수원시","a":"경기도 수원시 장안구 정조로 940-1(영화동, 연세교육빌딩) 3~8층 [장안문캠퍼스] / [별관] 경기도 수원시 팔달구 덕영대로 905, 아이메카빌딩 205~206호, 연세IT미래교육원[수원역캠퍼스]","t":"031-242-1187","h":"https://ysedu.or.kr","q":"경기도 수원시 장안구 정조로 940-1","c6":[["게임콘텐츠제작","[일반고] AI 활용 게임그래픽(2D, 3D) 디자이너(컴퓨터그래픽기능사)",25,""],["멀티미디어","[일반고]AI를 활용한 쉬운 유튜브 영상편집 및 디자인 콘텐츠 제작(컴퓨터그래픽기능사)",25,""]],"c7":[["정보시스템구축(개발·운영)","[일반고] AI 기반 데이터센터 보안 및 해킹 대응 엔지니어 양성(네트워크관리사2급)",25,""]],"s":"both"},{"n":"전통외식조리직업전문학교","r":"경기","g":"수원시","a":"경기도 수원시 장안구 영화동 팔달로 269(북문빌딩) 3층 일부","t":"031-258-2141","h":"","q":"경기도 수원시 장안구 영화동 팔달로 269","c6":[["음식서비스","(일반고) 양식, 한식조리기능사 및 카페브런치와 이태리요리실무과정",10,""],["음식서비스","(일반고)과정평가형 한식조리기능사와 양식조리기능사 및 브런치실무과정",18,""]],"c7":[],"s":"gone"},{"n":"한솔요리커피바리스타제과제빵학원","r":"경기","g":"수원시","a":"경기도 수원시 팔달구 덕영대로 899 2층 212,213호, 4층 412~415호","t":"031-307-2500","h":"https://www.hscook.com","q":"경기도 수원시 팔달구 덕영대로 899","c6":[["제과제빵바리스타","[일반고특화]제과제빵 자격증취득 및 파티셰 마스터",15,""],["음식서비스","[일반고특화]호텔셰프 양성과정(한식·양식·일식 조리기능사)",17,""]],"c7":[["제과제빵바리스타","[일반고특화]제과제빵 자격증취득 및 파티시에 마스터",15,"c"],["음식서비스","[일반고특화]호텔셰프 양성과정(한식·양식·일식 조리기능사)",17,""]],"s":"both"},{"n":"(재)한국직업능력교육원(구.열린직업전문학교)","r":"경기","g":"시흥시","a":"경기도 시흥시 정왕동 마유로418번길 18(정왕프라자) 4층","t":"031-319-2222","h":"https://www.ktechedu.com","q":"경기도 시흥시 정왕동 마유로418번길 18","c6":[["멀티미디어","[일반고]멀티미디어 스마트앱 & 영상 및 그래픽 콘텐츠제작(컴퓨터그래픽기능사)",25,""],["실내건축시공","[일반고]실내건축 인테리어 시공 실무자 양성(건축목공+건축도장기능사)",25,""],["내선전기","[일반고]스마트 전기내선공사 실무자 양성(전기기능사) A",30,""],["내선전기","[일반고]스마트 전기내선공사 실무자 양성(전기기능사) B",25,""]],"c7":[["영상콘텐츠제작","[일반고]생성형 AI 기반 디지털 영상콘텐츠&SNS 광고 크리에이티브 제작(컴퓨터그래픽기능사&GTQ)",27,"c"],["내선전기","[일반고]스마트 전기내선공사 실무자 양성(전기기능사) A",30,""],["내선전기","[일반고]스마트 전기내선공사 실무자 양성(전기기능사) B",25,""],["실내건축시공","[일반고]실내건축 인테리어 시공 실무자 양성(건축목공·건축도장기능사)",25,""],["제품 3D 설계","[일반고]생성형 AI 기반 스마트 3차원 CAD 설계 & 제품모델링(전산응용기계제도기능사&캐드실무능력평가)",25,""]],"s":"both"},{"n":"라인컴퓨터아트학원","r":"경기","g":"안산시","a":"경기도 안산시 단원구 고잔2길 45 (고잔동 코스모프라자) 6층 601호","t":"031-365-5008","h":"","q":"경기도 안산시 단원구 고잔2길 45","c6":[["BIM(건설정보모델링)","[일반고] 3D 건축 설계 디자인(3ds Max, 스케치업 VR, CAD, Revit)",20,""]],"c7":[["BIM(건설정보모델링)","[일반고] BIM 기반 트윈모션 활용 3D 메타버스 건축설계(전산응용건축제도기능사 취득)",20,"ca"]],"s":"both"},{"n":"한국호텔관광실용전문학교","r":"경기","g":"안산시","a":"경기도 안산시 단원구 중앙대로 937","t":"031-402-2199","h":"http://kht.ac.kr","q":"경기도 안산시 단원구 중앙대로 937","c6":[["제과제빵바리스타","[일반고]커피 바리스타 및 제빵기능사(카페디저트)",30,""],["제과제빵바리스타","[일반고] 제과제빵기능사 및 디저트실무",30,""],["음식서비스","[일반고] 양식, 한식 조리기능사 및 유러피안 푸드 실무",30,""]],"c7":[["음식서비스","[일반고] 양식·한식 조리기능사 및 호텔조리",30,"a"],["제과제빵바리스타","[일반고] 제과제빵기능사 및 쇼콜라티에 실무",30,"a"]],"s":"both"},{"n":"주식회사 안양에르모소뷰티직업전문학교","r":"경기","g":"안양시","a":"경기도 안양시 만안구 병목안로 2 (안양동 PROJECT 240 TOWER) 9층","t":"031-441-7795","h":"","q":"경기도 안양시 만안구 병목안로 2","c6":[],"c7":[["미용","일반고특화 헤어미용 및 메이크업자격증 취득과정[스마트혼합]",20,"ca"]],"s":"new"},{"n":"서정대학교","r":"경기","g":"양주시","a":"경기도 양주시 서정로 27 (은현면 서정대학) 서정대학교","t":"031-860-5236","h":"https://www.seojeong.ac.kr","q":"경기도 양주시 서정로 27","c6":[["시각디자인","[일반고] 컴퓨터그래픽스 기능사 & 시각디자이너 양성과정",25,""]],"c7":[],"s":"gone"},{"n":"광교간호학원","r":"경기","g":"용인시","a":"경기도 용인시 수지구 광교중앙로 308 (상현동) 803호","t":"031-213-7535","h":"","q":"경기도 용인시 수지구 광교중앙로 308","c6":[],"c7":[["간호조무","(일반고)간호조무사 국가자격증 취득반A",30,""],["간호조무","(일반고)간호조무사 국가자격증 취득반B",30,""]],"s":"new"},{"n":"두드림컴퓨터아카데미","r":"경기","g":"용인시","a":"경기도 용인시 기흥구 신구로12번길 32 (신갈동) 씨케이솔루션빌딩 3층","t":"031-281-3688","h":"","q":"경기도 용인시 기흥구 신구로12번길 32","c6":[["정보시스템구축(개발·운영)","[일반고특화] 생성형AI활용 정보보안(모의해킹) 전문가양성 (정보처리기능사,네트워크관리사2급)",24,""],["스마트웹&콘텐츠개발","[일반고특화] 생성형AI활용 스마트웹(영상)콘텐츠개발 전문가양성 (웹디자인개발기능사,GTQ포토샵2급)",24,""],["게임콘텐츠제작","[일반고특화] 생성형AI활용 게임기획/그래픽 전문가양성 (컴퓨터그래픽기능사,GTQ포토샵2급)",20,""]],"c7":[["게임콘텐츠제작","[일반고특화] 생성형AI활용 게임기획/그래픽 전문가양성 (컴퓨터그래픽기능사/GTQ포토샵2급)",20,"c"],["정보시스템구축(개발·운영)","[일반고특화] 생성형AI활용 정보보안(모의해킹) 전문가양성 (정보기기운용기능사/네트워크관리사2급)",24,"c"],["UI/UX 디자인","[일반고특화] 생성형AI활용 웹디자인/영상콘텐츠 전문가양성 (컴퓨터그래픽기능사/GTQ포토샵2급)",20,"c"],["영상콘텐츠제작","[일반고특화] 생성형AI활용 광고영상콘텐츠제작 전문가양성 (컴퓨터그래픽기능사/GTQ포토샵2급)",24,"c"],["클라우드운영관리","[일반고특화(신기술)] AI 클라우드 시스템 운용 및 정보보안·모의해킹 전문가양성과정",24,"nc"],["스마트웹&콘텐츠개발","[일반고특화] 생성형AI활용 스마트웹(영상)콘텐츠개발 전문가양성 (웹디자인개발기능사/GTQ포토샵2급)",24,"ca"]],"s":"both"},{"n":"엔비뷰티아카데미","r":"경기","g":"용인시","a":"경기도 용인시 기흥구 중부대로 579 강남대프라자 501,502","t":"031-898-3993","h":"","q":"경기도 용인시 기흥구 중부대로 579","c6":[],"c7":[["미용","[일반고] 헤어 및 네일 국가자격증 취득과정",15,"ca"]],"s":"new"},{"n":"한쿡외식문화학원(요리,제과제빵,바리스타,조리)","r":"경기","g":"용인시","a":"경기도 용인시 기흥구 중부대로 579 강남대프라자 803,804,805,806,807호","t":"031-8005-8246","h":"","q":"경기도 용인시 기흥구 중부대로 579","c6":[["음식서비스","[일반고특화]호텔셰프양성&한식+양식+중식조리기능사취득과정",20,""],["제과제빵바리스타","[일반고특화]제과,제빵기능사+커피바리스타(1,2급)자격증취득&케익디자이너양성과정",18,""]],"c7":[["음식서비스","[일반고특화]호텔셰프양성한식양식중식조리기능사취득과정",20,""],["음식서비스","[일반고특화]외식조리전문가양성한식양식조리기능사바리스타1급2급취득과정",20,""],["제과제빵바리스타","[일반고특화]커피바리스타1급2급자격증취득제과제빵기능사케익디자이너양성과정",18,"ca"]],"s":"both"},{"n":"KD아카데미컴퓨터학원","r":"경기","g":"의정부시","a":"경기도 의정부시 신흥로258번길 25 (의정부동 해태프라자) 201호, 701호","t":"031-846-5888","h":"https://www.ezenac.co.kr","q":"경기도 의정부시 신흥로258번길 25","c6":[["스마트웹&콘텐츠개발","[일반고]스마트웹콘텐츠 UI/UX디자인 & 유튜브영상편집(웹디자인개발기능사)",30,""],["멀티미디어","[일반고]멀티미디어 웹&광고영상콘텐츠(유튜브) 제작(웹디자인개발기능사)",30,""]],"c7":[["스마트웹&콘텐츠개발","[일반고] AI & 웹디자인 & 영상편집(웹개발기능사)",30,"ca"],["영상콘텐츠제작","[일반고] AI 기반 영상콘텐츠제작·모션그래픽 & 웹콘텐츠 제작 과정(컴퓨터그래픽기능사)",20,"ca"]],"on":"이젠컴퓨터아트학원","s":"both"},{"n":"경기미래직업전문학교","r":"경기","g":"의정부시","a":"경기도 의정부시 신흥로258번길 35 3층, 4층","t":"031-857-0777","h":"http://ggacademy.kr","q":"경기도 의정부시 신흥로258번길 35","c6":[["음식서비스","[일반고]호텔셰프 양성 및 조리기능사 취득(한식,양식)",20,""],["제과제빵바리스타","[일반고]바리스타 & 파티쉐 양성(제과,제빵기능사 취득)",20,""],["음식서비스","[일반고]영셰프 양성 및 조리기능사 취득(한식,양식)",20,""],["제과제빵바리스타","[일반고]커피 바리스타 & 파티쉐 양성(제과,제빵기능사 취득)",20,""],["제과제빵바리스타","[일반고]카페 바리스타 & 파티쉐 양성(제과,제빵기능사 취득)",20,""]],"c7":[["음식서비스","[일반고] 한식·양식·중식·일식 자격증 취득 및 브런치 실무 양성과정 A",20,"c"],["제과제빵바리스타","[일반고] 바리스타(2급·1급) 및 제과·제빵기능사 취득과정 A",20,""],["제과제빵바리스타","[일반고] 바리스타(2급·1급) 및 제과·제빵기능사 취득과정 B",20,""]],"s":"both"},{"n":"베스트의정부애견미용학원","r":"경기","g":"의정부시","a":"경기도 의정부시 신흥로232번길 5-8 (의정부동) 3층(의정부동)","t":"031-821-2066","h":"","q":"경기도 의정부시 신흥로232번길 5-8","c6":[["애견미용","[일반고] 반려견스타일리스트3급자격증+초급애견미용사양성과정",20,""]],"c7":[["애견미용","[일반고] 반려견스타일리스트3급자격증&초급애견미용사양성과정",20,"a"]],"s":"both"},{"n":"베이커탑제과커피직업전문학교","r":"경기","g":"의정부시","a":"경기도 의정부시 시민로 81 서부타워 1001~3호","t":"031-826-5113","h":"","q":"경기도 의정부시 시민로 81","c6":[["제과제빵바리스타","일반고)바리스타, 제과제빵사 자격취득 및 실무양성과정A",18,""],["제과제빵바리스타","일반고)바리스타, 제과제빵사 자격취득 및 실무양성과정B",18,""],["제과제빵바리스타","일반고)제과제빵사 자격취득 및 실무양성과정",12,""]],"c7":[["제과제빵바리스타","일반고)바리스타&제과제빵사 자격취득 및 실무양성과정A",18,"c"],["제과제빵바리스타","일반고)바리스타&제과제빵사 자격취득 및 실무양성과정B",18,"c"],["제과제빵바리스타","일반고)제과제빵사 자격취득 및 실무양성과정",12,"c"]],"s":"both"},{"n":"신한글로벌인재교육원","r":"경기","g":"의정부시","a":"경기도 의정부시 호암로 143-1 의송빌딩 1층, 2층, 3층, 4층일부, 5층","t":"031-878-2253","h":"","q":"경기도 의정부시 호암로 143-1","c6":[["미용","[일반고특화] 미용사 (헤어+메이크업) 국가자격증 취득과정",12,""]],"c7":[["영상촬영드론조종","[일반고특화] 드론조종 및 영상촬영편집 (드론측량포함)",12,"c"],["미용","[일반고특화] 헤어와 메이크업 국가자격증 취득과정",16,"ca"]],"s":"both"},{"n":"프렌치제과제빵바리스타학원","r":"경기","g":"파주시","a":"경기도 파주시 경의로 1042 5층 502호,503호","t":"031-918-6008","h":"","q":"경기도 파주시 경의로 1042","c6":[],"c7":[["제과제빵바리스타","[일반고] 제과제빵&케익데코레이션 자격증 취득과정 및 현장실무 양성 과정",18,"ca"]],"s":"new"},{"n":"(주)강림직업전문학교","r":"경기","g":"평택시","a":"경기도 평택시 통복로 36 (통복동) 강림직업전문학교","t":"031-652-0666","h":"","q":"경기도 평택시 통복로 36","c6":[["음식서비스","[일반고특화]한식&양식조리(한식조리기능사,양식조리기능사)",24,""],["제과제빵바리스타","[일반고특화]제과제빵&바리스타(제과&제빵기능사,바리스타2급)",18,""],["제과제빵바리스타","[일반고특화]바리스타&제과제빵(제과&제빵기능사,바리스타2급)",18,""],["디지털디자인","[일반고특화]유튜브영상편집 및 웹퍼블리싱&UX/UI 반응형 웹디자인 과정 [웹디자인개발기능사, GTQ, GTQi]",20,""],["내선전기","[일반고특화]전기내선공사 실무자 양성 및 전기기능사 취득",20,""],["디지털디자인","[일반고특화]유튜브영상편집 및 디지털디자인[컴퓨터그래픽기능사, GTQ, GTQi]",20,""]],"c7":[["UI/UX 디자인","[일반고특화] 유튜브영상편집 및 디지털디자인(컴퓨터그래픽기능사·GTQ·GTQi)",20,"c"],["UI/UX 디자인","[일반고특화] AI를 활용한 유튜브영상편집 및 디지털디자인(컴퓨터그래픽기능사·GTQ·GTQi)",20,"c"],["내선전기","[일반고특화] 전기내선공사 실무자 양성 및 전기기능사 취득",20,""],["음식서비스","[일반고특화] 한식&양식조리(한식조리기능사·양식조리기능사)",24,"a"],["제과제빵바리스타","[일반고특화] 바리스타&제과제빵(제과&제빵기능사·바리스타2급)",18,"a"]],"s":"both"},{"n":"(주)평택직업전문학교","r":"경기","g":"평택시","a":"경기도 평택시 평택1로 16 (평택동) 3층,4층 일부(평택동, 영일빌딩)","t":"031-655-2229","h":"","q":"경기도 평택시 평택1로 16","c6":[["멀티미디어","[일반고]AI로 기획하고 콘텐츠로 말하는 미디어 크리에이터 양성&컴퓨터그래픽기능사 취득",20,""]],"c7":[],"s":"gone"},{"n":"강승희요리실용전문학교 주식회사","r":"경기","g":"화성시","a":"경기도 화성시 동탄문화센터로 61 (반송동 아시아 프라자) 208호, 209호, 602호, 603호 (별관)경기도 화성시 동탄오산로 86-11, 302호, 303호, 304호","t":"031-613-2033","h":"","q":"경기도 화성시 동탄문화센터로 61","c6":[["음식서비스","[일반고]한식, 양식 조리기능사 취득 및 호텔조리 실무",23,""],["음식서비스","[일반고]호텔조리사 양성 및 한식,양식 조리기능사 취득",20,""],["음식서비스","[일반고]조리기능사(한식, 양식) 및 커피바리스타(1,2급) 취득",16,""],["제과제빵바리스타","[일반고]파티쉐 양성 및 제과제빵 자격증 취득 과정",20,""]],"c7":[],"s":"gone"},{"n":"강승희제과제빵커피학원","r":"경기","g":"화성시","a":"경기도 화성시 동탄문화센터로 61 (반송동 아시아 프라자) 201호, 210호, 202호","t":"031-613-3234","h":"","q":"경기도 화성시 동탄문화센터로 61","c6":[["제과제빵바리스타","[일반고]제과제빵 자격증 취득 및 커피바리스타양성(2급,1급)",18,""]],"c7":[],"s":"gone"},{"n":"미아카데미학원","r":"경기","g":"화성시","a":"경기도 화성시 떡전골로 72-3 (병점동) 리치프라자 5층 503호","t":"031-234-2340","h":"","q":"경기도 화성시 떡전골로 72-3","c6":[["미용","일반고 특화 미용사(일반, 네일, 메이크업) 국가자격증과정",20,""],["미용","일반고 특화 미용사(일반, 네일) 국가자격증과정",20,""]],"c7":[],"s":"gone"},{"n":"벨라루시애견미용학원","r":"경기","g":"화성시","a":"경기도 화성시 동탄구 동탄순환대로 725 202호, 206호, 207호","t":"031-373-0725","h":"","q":"경기도 화성시 동탄구 동탄순환대로 725","c6":[],"c7":[["애견미용","[일반고특화] 반려견스타일리스트 3급(애견미용사) 자격증취득 및 양성과정",20,"ca"]],"s":"new"},{"n":"월드호텔외식직업전문학교","r":"경기","g":"화성시","a":"경기도 화성시 병점구 경기대로 1025-5(병점동, 병점제일타운) 203,204호","t":"031-226-7247","h":"","q":"경기도 화성시 병점구 경기대로 1025-5","c6":[["음식서비스","(일반고특화)글로벌쉐프양성및자격취득과정(한식,양식,중식)",12,""],["제과제빵바리스타","(일반고특화)바리스타1급,2급,제과,제빵기능사자격증취득및실무과정",12,""]],"c7":[["음식서비스","(일반고특화)글로벌쉐프양성및자격취득과정(한식 양식 중식)",12,""],["제과제빵바리스타","(일반고특화)바리스타1급.2급.제과.제빵기능사자격증취득및실무과정",12,""]],"s":"both"},{"n":"화성뷰티직업전문학원","r":"경기","g":"화성시","a":"경기도 화성시 병점구 경기대로 1038 YJ빌딩 3층 301호","t":"031-267-3550","h":"","q":"경기도 화성시 병점구 경기대로 1038","c6":[["미용","(일반고)네일및헤어전문가양성과정(네일+헤어자격증취득)",25,""],["미용","(일반고)헤어및메이크업전문가양성과정(헤어+메이크업자격증취득)",20,""]],"c7":[["미용","(일반고)헤어및메이크업전문가양성과정(헤어 및 메이크업자격증취득)",20,"c"],["미용","(일반고특화_과정평가형)헤어및네일 전문가 양성과정",20,"c"]],"s":"both"},{"n":"인천서구SBS아카데미미용학원","r":"인천","g":"검단구","a":"인천광역시 검단구 완정로 18 (마전동 한윤메디칼) 3층 301호, 302호","t":"032-569-0317","h":"https://www.sbsgame.com","q":"인천광역시 검단구 완정로 18","c6":[["미용","[일반고] 미용사(일반)+미용사(메이크업) 자격증 취득 과정",28,""]],"c7":[["미용","[일반고] 미용사(일반)&미용사(메이크업) 자격증 취득 과정",28,"a"]],"s":"both"},{"n":"(주)상록호텔조리직업전문학교","r":"인천","g":"계양구","a":"인천광역시 계양구 계양대로 188 (계산동 대덕노바체) 208호,301호,302호,303호,304호,308호,309호,310호","t":"032-544-9600","h":"","q":"인천광역시 계양구 계양대로 188","c6":[["음식서비스","[일반고] 한식_양식_중식조리기능사 취득 및 실무자 양성과정",24,""],["음식서비스","[일반고] 양식_한식_중식조리기능사 취득 및 실무자 양성과정",24,""],["제과제빵바리스타","[일반고] 제빵산업기사_제빵_제과기능사 자격증 취득 및 실무자 양성과정",28,""],["제과제빵바리스타","[일반고] 제빵_제과기능사_커피바리스타자격증 취득 및 실무자 양성과정",20,""],["제과제빵바리스타","[일반고] 제빵_제과기능사_케이크디자이너 자격증 취득 및 실무자 양성과정",28,""]],"c7":[["음식서비스","[일반고] 한식_양식_중식조리기능사 취득 및 실무자 양성과정",24,"ca"],["제과제빵바리스타","[일반고] 제빵_제과기능사_케이크디자이너 자격증 취득 및 실무자 양성과정",28,"ca"]],"s":"both"},{"n":"인하직업전문학교(계산캠퍼스)","r":"인천","g":"계양구","a":"인천광역시 계양구 계양대로 214(계산동, 에이스타운) 5층 504~508호","t":"032-555-1655","h":"","q":"인천광역시 계양구 계양대로 214","c6":[["미용","(일반고특화) 미용사(헤어+메이크업) 양성과정",20,""],["미용","(일반고특화) 미용사+이용사 양성과정",20,""]],"c7":[["미용","[일반고] 미용사(헤어/메이크업) 양성과정",20,"c"]],"s":"both"},{"n":"(주)에이셰프직업전문학교","r":"인천","g":"남동구","a":"인천광역시 남동구 논고개로123번길 17 (논현동) 5층 일부, 10층 일부","t":"032-422-5372","h":"","q":"인천광역시 남동구 논고개로123번길 17","c6":[["제과제빵바리스타","[일반고]제빵,제과기능사 자격증취득 및 파티시에 양성과정",21,""],["음식서비스","[일반고]양식&한식조리기능사 자격증취득 및 조리사 양성과정",16,""]],"c7":[["음식서비스","[일반고]양식&한식조리기능사 자격증취득 및 셰프 양성과정",18,""],["제과제빵바리스타","[일반고]제빵_제과기능사 자격증취득 및 파티시에 양성과정",20,"a"]],"s":"both"},{"n":"인천직업능력교육원","r":"인천","g":"남동구","a":"인천광역시 남동구 인주대로 596 (구월동 기한빌딩) 9층 일부, 10층","t":"032-424-8585","h":"https://ici.ac.kr","q":"인천광역시 남동구 인주대로 596","c6":[["게임콘텐츠제작","(일반고)게임그래픽&영상 디자인(컴퓨터그래픽기능사)양성과정",30,""],["게임콘텐츠제작","(일반고)게임프로그래밍개발자(정보처리기능사)양성과정",25,""],["디지털디자인","(일반고) 웹&영상콘텐츠제작(웹디자인기능사)과정",20,""]],"c7":[["게임콘텐츠제작","(일반고)AI게임그래픽&영상디자인(컴퓨터그래픽기능사)양성과정",25,"c"],["물류관리","(일반고)운송관리(물류관리사/무역영어/ERP/전산회계/컴퓨터활용)실무과정",25,"c"],["게임콘텐츠제작","(일반고)게임프로그래밍개발자(프로그래밍기능사)양성과정",20,""]],"s":"both"},{"n":"중앙직업전문학교","r":"인천","g":"남동구","a":"인천광역시 남동구 인주대로 596 3~4층","t":"032-456-8000","h":"https://www.jac.ac.kr","q":"인천광역시 남동구 인주대로 596","c6":[["미용","일반고_미용사(헤어&메이크업) 취득 및 실무자 양성",30,""],["게임콘텐츠제작","일반고_게임콘텐츠제작 및 컴퓨터그래픽기능사 취득",30,""],["사물인터넷(홈·산업IoT)","일반고_IoT 소프트웨어 개발자 양성_프로그래밍기능사 취득",30,""],["시각디자인","일반고_콘텐츠디자인&캐릭터창작 및 원화제작_컴퓨터그래픽기능사 취득",30,""],["제품디자인","일반고_3D 디자인 모델러 양성(3D프린터운용기능사 취득)",30,""],["제품디자인","일반고_3D프린팅&제품디자이너 양성(3D프린터운용기능사 취득)",30,""]],"c7":[["사물인터넷(홈·산업IoT)","일반고_AI 활용 IoT 소프트웨어 개발자 양성(프로그래밍기능사)",30,"c"],["시각디자인","일반고_AI 활용 시각영상제작 캐릭터디자인(컴퓨터그래픽기능사&GTQ)",30,"c"],["영상콘텐츠제작","일반고_AI 활용 영상콘텐츠실무자 양성(컴퓨터그래픽기능사&GTQ)",30,"c"],["제품 3D 설계","일반고_AI 활용 3D모델러·디지털콘텐츠 전문가 양성(3D프린터운용기능사&GTQ)",30,"c"],["게임콘텐츠제작","일반고_AI 활용 게임콘텐츠제작(컴퓨터그래픽기능사&GTQ)",30,"c"],["스마트웹&콘텐츠개발","일반고_AI 활용 스마트웹콘텐츠&영상제작(웹디자인개발기능사&GTQ)",30,"c"],["미용","일반고_K_뷰티전문가 양성 및 미용사(헤어&메이크업) 취득",30,""],["미용","일반고_K_뷰티전문가 양성 및 미용사(메이크업&네일) 취득",30,""]],"s":"both"},{"n":"(재)한국직업능력개발원","r":"인천","g":"미추홀구","a":"인천광역시 미추홀구 경인로 433 (주안동 석바위VIP클리닉) 9층, 11층","t":"032-872-8402","h":"","q":"인천광역시 미추홀구 경인로 433","c6":[["내선전기","(일반고) 전기내선공사 실무 및 전기기능사 취득과정",20,""],["특수용접","(일반고) 특수용접 실무 및 피복아크용접기능사 취득 과정",20,""],["전기시스템제어","(일반고) 전기시스템제어 실무 및 전기기능사 취득 과정",20,""]],"c7":[["전기자동화제어","(일반고) 전기시스템제어 실무 및 전기기능사 취득 과정",20,"c"]],"s":"both"},{"n":"쌍용직업전문학교","r":"인천","g":"미추홀구","a":"인천광역시 미추홀구 석바위로53번길 8 (주안동 정문학원 종합반) 2층, 3층일부(주안동)","t":"032-446-8607","h":"http://www.syhrd.kr","q":"인천광역시 미추홀구 석바위로53번길 8","c6":[["자동차정비(섀시·엔진·장치)","[일반고](과정평가형)자동차정비산업기사 취득과정_A",30,""],["내선전기","[일반고]전기내선공사 실무 및 전기기능사 취득과정",20,""],["자동차정비(섀시·엔진·장치)","[일반고](과정평가형)자동차정비산업기사 취득과정_B",30,""]],"c7":[["내선전기","[일반고]내선전기공사 실무 및 전기기능사 취득과정",20,"c"],["자동차정비(섀시·엔진·장치)","[일반고](과정평가형)자동차정비산업기사 취득과정_A",30,"c"],["자동차정비(섀시·엔진·장치)","[일반고](과정평가형)자동차정비산업기사 취득과정_B",30,"c"]],"s":"both"},{"n":"인천직업전문학교","r":"인천","g":"미추홀구","a":"인천광역시 미추홀구 주안로 89 (주안동 오피스텔 디에이 리베로) 2층 전체","t":"032-772-1199","h":"http://iti1998.com","q":"인천광역시 미추홀구 주안로 89","c6":[["미용","[일반고]미용사(헤어+네일) 취득 with 헤어실무",20,""],["미용","[일반고]미용사(헤어+메이크업) 취득 with 속눈썹실무",20,""],["미용","[일반고]미용사(네일+피부) 취득 with 젤아트실무",20,""],["디지털디자인","[일반고]AI활용_숏폼영상편집_웹디자인개발기능사&GTQ 취득",20,""],["미용","[일반고] 미용사(피부+메이크업)취득 with 피부실무",20,""],["시각디자인","[일반고]AI활용_시각&캐릭터디자인_컴퓨터그래픽기능사&GTQ 취득",20,""],["제품디자인","[일반고]AI활용_제품디자인_전산응용기계제도기능사&GTQ 취득",20,""]],"c7":[["UI/UX 디자인","[일반고]AI활용(숏폼영상_SNS콘텐츠) & 웹디자인개발기능사 & GTQ",20,""],["제품 3D 설계","[일반고]AI활용_3D제품디자인 & 기계설계(전산응용기계제도기능사) & GTQ",20,""],["시각디자인","[일반고]AI활용(시각&캐릭터디자인) & 컴퓨터그래픽기능사 & GTQ",20,"a"]],"s":"both"},{"n":"인하직업전문학교","r":"인천","g":"미추홀구","a":"인천광역시 미추홀구 석정로 228 (도화동) (B1층일부,2층,3층,4층일부) / (별관) 인천시 미추홀구 주안로 84 (2층,3층)","t":"032-888-1655","h":"","q":"인천광역시 미추홀구 석정로 228","c6":[["미용","(일반고특화) 미용사(헤어+네일) 양성과정",20,""],["미용","(일반고특화) 미용사(헤어+메이크업) 양성과정",24,""]],"c7":[["미용","[일반고] 미용사(헤어/메이크업) 양성과정",24,"c"],["미용","[일반고] 미용사(피부/메이크업) 양성과정",20,"c"],["미용","[일반고] 미용사(헤어/네일) 양성과정",20,""]],"s":"both"},{"n":"SBS아카데미게임학원","r":"인천","g":"부평구","a":"인천광역시 부평구 시장로 7 15층","t":"032-437-9627","h":"https://www.sbsgame.com","q":"인천광역시 부평구 시장로 7","c6":[["게임콘텐츠제작","(일반고) AI융합형 게임프로그래밍 실무자 양성과정 (정보처리기능사)",20,""]],"c7":[],"s":"gone"},{"n":"인천경문실용전문학교","r":"인천","g":"부평구","a":"인천광역시 부평구 부평대로 283(청천동, 부평우림라이온스밸리) A동 B102호 B201호 B208호","t":"032-512-0808","h":"https://www.kit.re.kr","q":"인천광역시 부평구 부평대로 283","c6":[["멀티미디어","[일반고]멀티미디어콘텐츠제작자 양성A(멀티미디어콘텐츠제작전문가+GTQ 취득)",30,""],["애견미용","[일반고]반려견스타일리스트 자격 취득 및 실무자 양성 과정A",30,""],["음식서비스","[일반고]브런치요리 및 양식·한식 조리기능사 취득 과정",30,""],["관광서비스","[일반고]호텔연회 실무자 양성 및 국내여행안내사 자격 취득A",24,""],["스마트의류","[일반고]스마트의류디자인(여성복기능사+샵마스터취득)",30,""],["실내건축시공","[일반고]실내건축설계 및 시공B(전산응용건축제도기능사+GTQ 취득)",30,""],["실내건축시공","[일반고]실내건축설계 및 시공A(전산응용건축제도기능사+GTQ 취득)",30,""],["멀티미디어","[일반고]멀티미디어콘텐츠제작자 양성B(멀티미디어콘텐츠제작전문가+GTQ 취득)",30,""],["관광서비스","[일반고]호텔연회 실무자 양성 및 국내여행안내사 자격 취득B",24,""],["애견미용","[일반고]반려견스타일리스트 자격 취득 및 실무자 양성 과정B",30,""]],"c7":[["실내건축시공","[일반고]실내건축설계 및 시공B(실내건축기능사·도배기능사 자격 취득)",30,"c"],["실내건축시공","[일반고]실내건축설계 및 시공A(실내건축기능사·도배기능사 자격 취득)",30,"c"],["애견미용","[일반고]반려견스타일리스트 자격 취득 및 실무자 양성A",30,"c"],["영상콘텐츠제작","[일반고]영상콘텐츠 제작자 양성A(멀티미디어콘텐츠제작전문가·GTQ 자격 취득)",30,"c"],["영상콘텐츠제작","[일반고]영상콘텐츠 제작자 양성B(멀티미디어콘텐츠제작전문가·GTQ 자격 취득)",30,"c"],["관광서비스","[일반고]호텔연회 실무자 양성 및 국내여행안내사 자격 취득A",30,""],["관광서비스","[일반고]호텔연회 실무자 양성 및 국내여행안내사 자격 취득B",30,""],["스마트의류","[일반고]스마트의류디자인(여성복기능사·샵마스터3급취득)",30,""],["시각디자인","[일반고]컴퓨터그래픽기능사·GTQ 자격 취득 및 시각디자인 실무자 양성과정",30,""],["제과제빵바리스타","[일반고]제과제빵기능사 자격 취득 및 실무자 양성",30,""],["음식서비스","[일반고]글로벌 셰프 양성과정(양식·한식·중식 조리기능사 자격 취득)",30,"ca"]],"s":"both"},{"n":"인천실용전문학교","r":"인천","g":"부평구","a":"인천광역시 부평구 경원대로 1366 스테이션타워6층","t":"032-506-1900","h":"","q":"인천광역시 부평구 경원대로 1366","c6":[["미용","[일반고]미용사(헤어&네일아트)자격증 취득 과정",15,""],["미용","[일반고]미용사(헤어&메이크업)자격증 취득 과정",20,""],["제과제빵바리스타","[일반고]커피바리스타&조주기능사(바텐더) 자격증 취득 과정",18,""]],"c7":[["미용","[일반고]헤어&네일아트 자격증 취득 및 젤아트실무",20,"ca"]],"s":"both"},{"n":"인하항공직업전문학교","r":"인천","g":"부평구","a":"인천광역시 부평구 마장로 50 (십정동) 1층~9층","t":"032-518-0071","h":"https://inhaaviation.co.kr","q":"인천광역시 부평구 마장로 50","c6":[["항공기정비","[일반고특화]과정평가형 항공산업기사 자격증 취득과정A",30,""],["항공기정비","[일반고특화]과정평가형 항공산업기사 자격증 취득과정B",30,""],["항공기정비","[일반고특화]항공기정비기능사 자격증 취득과정C",30,""],["항공기정비","[일반고특화]항공기정비기능사 자격증 취득과정D",30,""],["항공기정비","[일반고특화]항공기정비기능사 자격증 취득과정E",30,""]],"c7":[["항공기정비","[일반고특화]과정평가형 항공산업기사 자격증 취득과정A",30,""],["항공기정비","[일반고특화]과정평가형 항공산업기사 자격증 취득과정B",30,""]],"s":"both"},{"n":"최강간호학원","r":"인천","g":"부평구","a":"인천광역시 부평구 경원대로 1387 (부평동) 1층일부, 3층","t":"032-502-5599","h":"","q":"인천광역시 부평구 경원대로 1387","c6":[],"c7":[["간호조무","[일반고] 간호조무사 국가자격증 취득과정 (간호실기 특화)",32,""],["간호조무","[일반고] 간호조무사 국가자격증 취득과정 (치과간호 특화)",32,""]],"s":"new"},{"n":"한솔요리커피바리스타제과제빵학원","r":"인천","g":"부평구","a":"인천광역시 부평구 경원대로 1395 14층","t":"032-295-2575","h":"https://www.hscook.com","q":"인천광역시 부평구 경원대로 1395","c6":[["음식서비스","[일반고]외식조리 전문가 양성(한식양식중식자격증 취득)",16,""],["제과제빵바리스타","[일반고]제과제빵기능사 및 디저트 실무과정",15,""],["제과제빵바리스타","[일반고]제과제빵기능사 및 바리스타1+2급취득과정",12,""]],"c7":[],"s":"gone"},{"n":"로이문화예술실용전문학교","r":"인천","g":"서해구","a":"인천광역시 서해구 장도로 260(청라동, 청라 더 슬로우빌리지) 힐링테마센터(제1동), 친환경6차산업교육센터(제2동 101호~104호)","t":"032-509-9933","h":"http://loy-edu.or.kr","q":"인천광역시 서해구 장도로 260","c6":[["화훼","(일반고 특화) 화훼장식기능사·수공예 지도사 취득 및 웨딩플로리스트 양성",28,""],["음식서비스","(일반고특화) 브런치 요리 및 한식 양식 기능사 취득 과정",30,""],["제과제빵바리스타","(일반고 특화) 커피바리스타·조주기능사 자격 취득 및 식음료 실무자 양성 B",25,""],["음식서비스","(일반고 특화) 브런치 요리·양식조리기능사 및 한식조리산업기사 과정평가형 취득 과정",24,""],["제과제빵바리스타","(일반고 특화) 제과기능사 · 커피바리스타 자격증 취득 및 실무자 양성",25,""],["제과제빵바리스타","(일반고 특화) 케익데코레이션 및 제과제빵기능사 취득 과정 A",24,""],["화훼","(일반고 특화) 화훼장식기능사·수공예 지도사 및 플랜테리어 실무자 양성",28,""],["화훼","(일반고 특화) 화훼장식기능사·수공예 지도사 및 플라워 샵 실무 양성",28,""],["음식서비스","(일반고 특화) 브런치 요리 및 양식·중식기능사 취득 과정",30,""]],"c7":[["애견미용","(일반고 특화) 반려견스타일리스트 자격 취득 및 실무자 양성",30,"c"],["음식서비스","(일반고 특화) 브런치 요리 및 한식 중식 기능사 자격 취득 과정 A",30,""],["음식서비스","(일반고 특화) 브런치 요리 및 한식 중식 기능사 자격 취득 과정 B",30,""],["음식서비스","(일반고 특화) 양식·한식·중식기능사 자격 취득 및 실무자 양성 과정",30,""],["제과제빵바리스타","(일반고 특화) 제과기능사·커피바리스타 자격증 취득 및 실무자 양성",30,""],["제과제빵바리스타","(일반고 특화) 커피바리스타·조주기능사 자격 취득 및 식음료 실무자 양성 A",30,""],["제과제빵바리스타","(일반고 특화) 제과제빵기능사 취득 및 베이커리 실무자 양성 과정",30,""],["제과제빵바리스타","(일반고 특화) 케익데코레이션 및 제과제빵기능사 취득 과정",30,""],["화훼","(일반고 특화) 화훼장식기능사·프리져브드 플라워 지도사 자격 취득 및 웨딩플로리스트 양성",30,""]],"s":"both"},{"n":"연희직업전문학교(주)","r":"인천","g":"서해구","a":"인천광역시 서해구 서곶로 284 (심곡동 새터빌딩) 4층, 5층","t":"032-562-4886","h":"https://yhacademy.kr","q":"인천광역시 서해구 서곶로 284","c6":[["디지털컨버전스","[일반고] 생성 AI 융합 콘텐츠(웹툰/영상애니메이션) 제작 프롬프트 엔지니어링(챗GPT, 미드저니, 런웨이) 및 GTQ 2급, GTQi 2급 자격증",25,""],["멀티미디어","[일반고]생성형 AI를 활용한 영상&디자인 콘텐츠 제작 및 컴퓨터그래픽기능사, GTQ 2급, GTQi 2급 자격증",25,""]],"c7":[["영상콘텐츠제작","[일반고] AI를 활용한 영상&디자인 콘텐츠 제작 및 컴퓨터그래픽기능사 · GTQ 2급 · GTQi 2급 자격증",25,"ca"]],"s":"both"},{"n":"대한요리제과제빵학원","r":"강원","g":"동해시","a":"강원도 동해시 천곡동 (천곡동) 1078-14번지 삼성빌딩 3층 가호","t":"033-535-0028","h":"","q":"강원도 동해시 천곡동 (천곡동) 1078-14번지 삼성빌딩 3층 가호","c6":[["제과제빵바리스타","[일반고]제과제빵기능사 취득과정 (디저트,케이크 실무반)",15,""]],"c7":[],"s":"gone"},{"n":"삼척요리제과제빵직업전문학교","r":"강원","g":"삼척시","a":"강원도 삼척시 척주로 9 (남양동 대한타운) 3층","t":"033-574-8864","h":"","q":"강원도 삼척시 척주로 9","c6":[["제과제빵바리스타","[일반고]제과제빵기능사, 바리스타 자격취득 및 실무양성과정",18,""]],"c7":[["제과제빵바리스타","[일반고]제과제빵기능사 바리스타 자격취득 및 실무양성과정",16,""]],"s":"both"},{"n":"동양요리직업전문학교","r":"강원","g":"원주시","a":"강원도 원주시 남원로 528-15 (단구동) 5층","t":"033-732-7450","h":"","q":"강원도 원주시 남원로 528-15","c6":[["음식서비스","[일반고특화] 한식,양식조리기능사취득(필기+실기)전통요리실무과정",20,""]],"c7":[],"s":"gone"},{"n":"미래직업전문학교","r":"강원","g":"원주시","a":"강원도 원주시 천사로 174 (일산동 원주신협 ) 2층, 3층","t":"033-742-4044","h":"","q":"강원도 원주시 천사로 174","c6":[],"c7":[["미용","[일반고특화]미용사 이용사 자격취득과정",20,"c"]],"s":"new"},{"n":"스타토리뷰티아카데미미용학원","r":"강원","g":"원주시","a":"강원특별자치도 원주시 무실동 능라동길 51(시네시티타워) 8층,  812~816호","t":"033-746-2079","h":"","q":"강원특별자치도 원주시 무실동 능라동길 51","c6":[["미용","[일반고특화] 헤어미용 실무 및 미용사(일반), 미용사(네일) 자격 취득과정",20,""],["미용","[일반고특화] 미용 실무(헤어.네일.메이크업) 및 미용사(일반), 미용사(네일) 자격취득과정",20,""]],"c7":[["미용","[일반고특화] 헤어미용 실무 및 미용사(일반) 미용사(네일) 자격 취득과정",20,""]],"s":"both"},{"n":"김희진 요리제과제빵바리스타 학원","r":"강원","g":"춘천시","a":"강원도 춘천시 경춘로 2364 (온의동 강남병원) 강남병원 7층 김희진요리학원","t":"033-252-8607","h":"","q":"강원도 춘천시 경춘로 2364","c6":[["음식서비스","(일반고특화) 한식&양식조리기능사 자격증취득 및 실무양성",20,""],["제과제빵바리스타","(일반고특화) 제빵&제과기능사 자격증취득 및 실무양성",20,""]],"c7":[["음식서비스","(일반고) 한식&양식조리기능사 자격증취득 및 실무양성",20,""],["제과제빵바리스타","(일반고) 제빵&제과기능사 자격증취득 및 실무양성",20,""]],"s":"both"},{"n":"태백미용학원","r":"강원","g":"태백시","a":"강원특별자치도 태백시 황지동 황지로 77 2층","t":"033-553-7369","h":"","q":"강원특별자치도 태백시 황지동 황지로 77","c6":[],"c7":[["미용","일반고) 미용사(일반/피부)기능사 취득 과정 일반고 특화과정2",10,"ca"]],"s":"new"},{"n":"태백요리제과제빵커피직업전문학교","r":"강원","g":"태백시","a":"강원도 태백시 만남길 8 (황지동) 1~2층","t":"033-553-8202","h":"","q":"강원도 태백시 만남길 8","c6":[["음식서비스","[일반고]한식,양식,중식 조리기능사 자격취득과정",12,""]],"c7":[["음식서비스","[일반고]한식.양식.중식 조리기능사 자격취득과정",12,"c"]],"s":"both"},{"n":"전문건설공제조합기술교육원","r":"충북","g":"음성군","a":"충청북도 음성군 금왕읍 금일로 492-62","t":"043-879-2333","h":"","q":"충청북도 음성군 금왕읍 금일로 492-62","c6":[["실내건축시공","[일반고특화] 실내건축 실무양성 및 건축목공기능사 취득과정",30,""]],"c7":[["실내건축시공","[일반고특화] 실내건축 실무양성 및 건축목공기능사 취득과정",30,"c"]],"s":"both"},{"n":"굿모닝뷰티아카데미학원","r":"충북","g":"청주시","a":"충청북도 청주시 상당구 교동로3번길 45 (북문로2가) (2,3,4,5,6층)","t":"043-256-4287","h":"","q":"충청북도 청주시 상당구 교동로3번길 45","c6":[["미용","[일반고특화]미용사(일반)&미용사(네일)자격증취득과정",16,""]],"c7":[["미용","[일반고특화]미용사(일반)&미용사(네일)자격증취득과정",30,"c"]],"s":"both"},{"n":"충북요리제과제빵전문학원","r":"충북","g":"청주시","a":"충청북도 청주시 서원구 사직대로 126 (사창동) 2, 3, 4, 5층","t":"043-273-6500","h":"","q":"충청북도 청주시 서원구 사직대로 126","c6":[["음식서비스","[일반고특화] 외식조리 실무자 양성과정(바리스타 기초 포함)",14,""]],"c7":[["제과제빵바리스타","[일반고특화] 제과제빵기능사 케이크디자이너 커피바리스타 실무 양성과정",18,"c"],["음식서비스","[일반고특화] 한식 양식조리기능사 자격취득과정 및 조리실무자 양성과정",16,""]],"s":"both"},{"n":"해피애견미용학원","r":"충북","g":"청주시","a":"충청북도 청주시 흥덕구 풍산로 43 (가경동) 2층 및 흥덕구 풍산로48번길6, 301호.302호","t":"043-903-3389","h":"","q":"충청북도 청주시 흥덕구 풍산로 43 (가경동) 2층 및 흥덕구 풍산로48번길6","c6":[["애견미용","(일반고특화)반려견스타일리스트3급(애견미용사)자격증 취득 및 양성과정",18,""]],"c7":[],"s":"gone"},{"n":"누아로즈미용간호학원","r":"충남","g":"아산시","a":"충청남도 아산시 삼동로86번길 25-5 (권곡동) 2층,3층","t":"041-544-8250","h":"","q":"충청남도 아산시 삼동로86번길 25-5","c6":[["미용","일반고 특화 미용사 일반 & 네일 자격증 취득과정",20,""]],"c7":[["미용","일반고 특화 헤어 미용 & 네일 자격증 취득과정",20,"ca"]],"s":"both"},{"n":"(주)세일직업전문학교","r":"충남","g":"천안시","a":"충청남도 천안시 서북구 성정두정로 12 (성정동 두정메트로존) 5층 (주)세일직업전문학교","t":"041-523-7611","h":"","q":"충청남도 천안시 서북구 성정두정로 12","c6":[["음식서비스","[일반고]외식조리쉐프양성과정 (한식.양식 조리기능사 자격취득)",20,""],["제과제빵바리스타","[일반고]제과제빵기능사 취득 및 파티쉐양성과정",18,""]],"c7":[["음식서비스","[일반고]외식조리쉐프양성과정 (한식.양식 조리기능사 자격취득)",20,""],["제과제빵바리스타","[일반고]제과제빵기능사 취득 및 파티쉐양성과정",18,""]],"s":"both"},{"n":"(주)혜인산업교육원 충남직업전문학교","r":"충남","g":"천안시","a":"충청남도 천안시 서북구 쌍용대로 194(성정동, 유영빌딩) 2층 일부, 5층, 6층 충남직업전문학교","t":"041-592-2100","h":"","q":"충청남도 천안시 서북구 쌍용대로 194","c6":[["BIM(건설정보모델링)","(일반고 특화)BIM건축설계(전산응용건축제도기능사) B",20,""],["실내건축시공","(일반고 특화)실내건축실무(목공+도장+전산응용건축제도기능사)",20,""]],"c7":[["BIM(건설정보모델링)","(일반고 특화)BIM건축설계(전산응용건축제도기능사)",20,""],["실내건축시공","(일반고 특화)실내건축시공(목공_도장)",20,""]],"s":"both"},{"n":"SBS아카데미AIX학원","r":"충남","g":"천안시","a":"충청남도 천안시 서북구 불당22대로 92 708호-712호","t":"041-900-9042","h":"https://www.sbsgame.com","q":"충청남도 천안시 서북구 불당22대로 92","c6":[],"c7":[["BIM(건설정보모델링)","[일반고]BIM건축설계 실무자 양성 및 전산응용건축제도기능사 취득과정",20,"c"]],"s":"new"},{"n":"SBS아카데미게임학원","r":"충남","g":"천안시","a":"충청남도 천안시 서북구 불당22대로 92 7층 707호","t":"041-900-9959","h":"https://www.sbsgame.com","q":"충청남도 천안시 서북구 불당22대로 92","c6":[["게임콘텐츠제작","[일반고] 생성형 AI를 활용한 게임그래픽 디자이너 양성과정(게임그래픽전문가)",20,""]],"c7":[["게임콘텐츠제작","[일반고] 생성형 AI를 활용한 게임그래픽 디자이너 양성과정(게임그래픽전문가)",20,"c"]],"s":"both"},{"n":"나레스트천안미용학원","r":"충남","g":"천안시","a":"충청남도 천안시 서북구 봉정로 321 2층 201호~205호, 208호","t":"041-551-7551","h":"","q":"충청남도 천안시 서북구 봉정로 321","c6":[["미용","[일반고 특화]검정형 헤어 및 과정평가형 네일 자격증 취득과정",20,""],["미용","[일반고 특화]과정평가형 헤어 및 검정형 메이크업 자격증 취득과정",20,""],["미용","[일반고 특화]과정평가형 헤어 및 검정형 네일 자격증 취득과정",20,""]],"c7":[["미용","[일반고 특화]헤어 및 이용사 자격증 취득과정",20,""],["미용","[일반고 특화]헤어 및 네일 자격증 취득과정",20,""]],"s":"both"},{"n":"주식회사 에르모소뷰티직업전문학교 천안점","r":"충남","g":"천안시","a":"충청남도 천안시 동남구 대흥로 339 (신부동 천광빌딩) 2층","t":"041-552-5580","h":"","q":"충청남도 천안시 동남구 대흥로 339","c6":[["미용","일반고특화 헤어미용 및 메이크업자격증 취득과정[스마트혼합훈련]",20,""]],"c7":[],"s":"gone"},{"n":"주식회사 충청직업학교","r":"충남","g":"천안시","a":"충청남도 천안시 동남구 대흥로 145(사직동, 충청빌딩) 1층~7층","t":"041-557-0064","h":"","q":"충청남도 천안시 동남구 대흥로 145","c6":[["내선전기","[일반고]전기설비사 양성 및 전기, 승강기기능사 취득",20,""],["내선전기","[일반고]전기설비사 양성 및 전기, 태양광기능사 취득",20,""]],"c7":[["미용","[일반고]미용사(헤어 및 네일) 기능사 취득",20,"c"],["내선전기","[일반고]전기 및 승강기 기능사 취득",25,""],["태양광설비","[일반고]신재생에너지발전설비 및 전기 기능사 취득",20,""]],"on":"동천안희망직업전문학교","s":"both"},{"n":"천안중앙직업전문학교","r":"충남","g":"천안시","a":"충청남도 천안시 동남구 문화로 16 (대흥동) 2층일부,3층,4층","t":"041-565-3770","h":"","q":"충청남도 천안시 동남구 문화로 16","c6":[["미용","(일반고특화)헤어&메이크업과정평가형자격취득과정",20,""]],"c7":[],"s":"gone"},{"n":"충남제과제빵커피 직업전문학교","r":"충남","g":"천안시","a":"충청남도 천안시 서북구 불당대로 260 (쌍용동 하이렉스파) 503호, 503-1호, 503-3호","t":"041-575-7760","h":"","q":"충청남도 천안시 서북구 불당대로 260","c6":[["제과제빵바리스타","(일반고특화)제과제빵기능사 자격취득 및 케이크,초콜릿,카페바리스타 2급",18,""],["제과제빵바리스타","(일반고특화)제과제빵기능사 자격취득 및 케이크,초콜릿,카페바리스타 2급",18,""]],"c7":[["제과제빵바리스타","(일반고특화)제과제빵기능사 자격취득 및 케이크 초콜릿 카페바리스타 2급 B반",18,"c"],["제과제빵바리스타","(일반고특화)제과제빵기능사 자격취득 및 케이크 초콜릿 카페바리스타 2급 A반",18,"c"]],"s":"both"},{"n":"박종숙뷰티아카데미학원","r":"세종","g":"세종","a":"세종특별자치시  호려울로 29  세종시드니상가 2층 204-1호(보람동)","t":"044-868-3012","h":"","q":"세종특별자치시  호려울로 29","c6":[["미용","[일반고]미용사(헤어&메이크업)자격증 취득 과정",20,""]],"c7":[["미용","[일반고]미용사(일반)헤어. 이용사 국가자격증 취득 과정",17,"c"]],"s":"both"},{"n":"세종제과제빵바리스타학원","r":"세종","g":"세종","a":"세종특별자치시  나성로 133-15 (나성동 애플타워) 607,608호","t":"044-865-8393","h":"","q":"세종특별자치시  나성로 133-15","c6":[["제과제빵바리스타","[일반고특화]바리스타(1,2급)+제과 제빵기능사 자격 취득 및 케이크디자인 양성과정",18,""]],"c7":[["제과제빵바리스타","[일반고특화] 바리스타 1·2급 및 제과·제빵기능사 자격취득·케이크디자인 양성과정",20,"c"]],"s":"both"},{"n":"성심직업전문학교","r":"전북","g":"군산시","a":"전북 군산시 장미동 44번지","t":"063-442-2661","h":"","q":"전북 군산시 장미동 44번지","c6":[],"c7":[["생산정보시스템","[일반고] 제조기업 생산관리를 위한 ERP(생산 물류)정보 실무인재 양성과정(ERP정보관리사 및 전산회계 및 전산세무)",15,"c"]],"s":"new"},{"n":"성심정보직업전문학교","r":"전북","g":"익산시","a":"전라북도 익산시 익산대로 181-1 (창인동2가 창인아파트) 창인상가 1동(1층~3층)","t":"063-851-0471","h":"","q":"전라북도 익산시 익산대로 181-1","c6":[],"c7":[["제품 3D 설계","[일반고] 제품디자인 및 3D프린팅제작",15,""]],"s":"new"},{"n":"애림직업전문학교","r":"전북","g":"익산시","a":"전라북도 익산시 보석로 94 애림직업전문학교","t":"063-855-4438","h":"","q":"전라북도 익산시 보석로 94","c6":[["제과제빵바리스타","[일반고 특화] 제빵&제과 기능사 자격증 취득과정",20,""],["자동차차체정비","[일반고 특화] 자동차 차체수리 기능사 자격증 취득과정",20,""],["자동차정비(섀시·엔진·장치)","[일반고 특화](과정평가형) 자동차정비산업기사 취득과정",20,""]],"c7":[["자동차차체정비","[일반고 특화] 자동차 차체수리 기능사 자격증 취득과정",20,"c"],["제과제빵바리스타","[일반고 특화] 제빵&제과 기능사 자격증 취득 및 카페 디저트 실무과정",20,""],["자동차정비(섀시·엔진·장치)","[일반고 특화] (과정평가형) 자동차 정비 산업기사 취득과정",20,""]],"s":"both"},{"n":"이영자요리학원","r":"전북","g":"익산시","a":"전라북도 익산시 익산대로22길 4 (창인동1가 손약국) 2층","t":"063-851-9200","h":"","q":"전라북도 익산시 익산대로22길 4","c6":[["음식서비스","(일반고특화)한식 및 양식조리기능사 취득 및 고급조리실무",16,""]],"c7":[["음식서비스","(일반고특화)한식 및 양식조리기능사 취득 및 고급조리실무",16,""],["음식서비스","(일반고특화)양식 및 한식조리기능사 취득 및 브런치조리",10,""]],"s":"both"},{"n":"(재단법인)백제직업전문학교","r":"전북","g":"전주시","a":"전라북도 전주시 덕진구 기린대로 330","t":"063-286-6200","h":"","q":"전라북도 전주시 덕진구 기린대로 330","c6":[["BIM(건설정보모델링)","[일반고]BIM건축설계디자인 (전산응용건축제도기능사,GTQ)",15,""],["디지털디자인","[일반고]UX/UI 반응형 웹디자인 [컴퓨터그래픽스운용기능사,GTQ]",15,""]],"c7":[["BIM(건설정보모델링)","[일반고]BIM건축설계디자인 (전산응용건축제도기능사 / GTQ)",15,""]],"s":"both"},{"n":"KBS아트비전미용학원","r":"전북","g":"전주시","a":"전라북도 전주시 덕진구 가리내로 52 1층","t":"063-251-3557","h":"","q":"전라북도 전주시 덕진구 가리내로 52","c6":[["미용","일반계고]헤어자격증&네일자격증&헤어현장실무양성과정",14,""]],"c7":[["미용","일반계고]헤어자격증&네일자격증&헤어샵현장실무자양성과정",20,"c"]],"s":"both"},{"n":"궁전요리제빵미용직업전문학교","r":"전북","g":"전주시","a":"전북특별자치도 전주시 덕진구 덕진동1가 기린대로 499 전주시 완산구 홍산남로 29-7번지 2층","t":"063-232-0098","h":"","q":"전북특별자치도 전주시 덕진구 덕진동1가 기린대로 499","c6":[["미용","(일반고특화)미용사(일반, 네일)자격증 취득 및 실무 양성",20,""],["제과제빵바리스타","(일반고특화) 바리스타1,2급 & 제과,제빵기능사 자격증취득과 실무양성",27,""],["음식서비스","(일반고특화)양식+중식조리기능사 취득 및 호텔조리실무양성",20,""],["음식서비스","(일반고특화) 한식 & 양식조리기능사 취득 및 실무양성",28,""],["음식서비스","(일반고특화)한식,양식,중식조리기능사취득 및 실무양성",30,""]],"c7":[["음식서비스","(일반고특화)한식.양식.중식조리기능사취득 및 실무양성",30,""],["제과제빵바리스타","(일반고특화) 제빵.제과기능사 및 바리스타 2급 자격증취득과 실무양성",20,""],["제과제빵바리스타","(일반고특화) 바리스타(1.2급) & 파티시에(제과.제빵 자격증) 취득 및 실무양성",20,""]],"s":"both"},{"n":"궁전요리제빵커피직업전문학교(효자점)","r":"전북","g":"전주시","a":"전라북도 전주시 완산구 용머리로 57 (효자동1가) 4층,6층,8층","t":"063-282-0098","h":"","q":"전라북도 전주시 완산구 용머리로 57","c6":[["제과제빵바리스타","(일반고)파티쉐 양성(제과,제빵 자격증 취득 및 베이커리실무)",20,""],["제과제빵바리스타","(일반고)베이커리카페 전문가 양성(제과,제빵,바리스타2급 자격증 취득 및 실무)",27,""],["제과제빵바리스타","(일반고)식음료 전문가 양성(바리스타1,2급,조주기능사 자격증 및 실무+핸드드립)",18,""]],"c7":[],"s":"gone"},{"n":"궁전요리제빵커피학원","r":"전북","g":"전주시","a":"전북특별자치도 전주시 완산구 경원동3가 팔달로 198(CTS전북방송) 2층(경원동3가)","t":"063-232-0097","h":"","q":"전북특별자치도 전주시 완산구 경원동3가 팔달로 198","c6":[],"c7":[["음식서비스","(일반고특화) 마스터쉐프양성과정(양식&한식) 기능사 자격증 취득 및 실무양성",20,""],["제과제빵바리스타","(일반고특화) 제빵&제과기능사 및 바리스타 2급 자격증 취득 및 실무양성",20,"a"]],"s":"new"},{"n":"더조은컴퓨터아카데미전주 (주)","r":"전북","g":"전주시","a":"전라북도 전주시 완산구 기린대로 219 (서노송동 리젠트빌딩) 2~4층","t":"063-717-1001","h":"","q":"전라북도 전주시 완산구 기린대로 219","c6":[["디지털디자인","[일반고]디지털디자인&전자출판디자인(웹디자인개발,컴퓨터그래픽기능사)",15,""],["출판기획편집","[일반고]생성형 AI와 영상을 활용한 크로스미디어디자인&컴퓨터그래픽기능사",15,""],["디지털디자인","[일반고]영상을 활용한 스마트콘텐츠구현(웹디자인개발,컴퓨터그래픽기능사)",15,""]],"c7":[["UI/UX 디자인","[일반고]디지털디자인&전자출판디자인(웹디자인개발·컴퓨터그래픽기능사)",15,"c"]],"s":"both"},{"n":"예인뷰티아카데미학원 ","r":"전북","g":"전주시","a":"전라북도 전주시 덕진구 기린대로 488 (덕진동1가) 예인빌딩 3,4,5층","t":"063-276-8255","h":"","q":"전라북도 전주시 덕진구 기린대로 488","c6":[["미용","[일반고] 미용사 헤어&메이크업 국가자격 취득 및 초급 실무자 양성과정",20,""],["미용","[일반고] 미용사 헤어&네일 국가자격 취득 및 초급 실무자 양성과정",20,""],["미용","[일반고] 미용사 네일&메이크업 국가자격 취득 및 초급 실무자 양성과정",16,""]],"c7":[["미용","[일반고] 미용사 일반ㆍ메이크업 국가자격 취득 및 초급 실무자 양성과정",20,"c"],["미용","[일반고] 미용사 일반ㆍ네일 국가자격 취득 및 초급 실무자 양성과정",20,"c"],["미용","[일반고] 미용사 네일ㆍ메이크업 국가자격 취득 및 초급 실무자 양성과정",20,""],["미용","[일반고] 미용사 일반ㆍ메이크업 국가자격 취득 및 헤어실무자 양성과정",16,""]],"s":"both"},{"n":"이룸뷰티미용학원","r":"전북","g":"전주시","a":"전라북도 전주시 덕진구 기린대로 479-2 (덕진동1가 춘강빌딩) 4층 일부, 5층","t":"063-255-7010","h":"","q":"전라북도 전주시 덕진구 기린대로 479-2","c6":[["애견미용","[일반고 특화]애견미용사 자격증 취득 및 실무자 양성과정",15,""]],"c7":[["애견미용","[일반고 특화]애견미용사 자격증 취득 및 실무자 양성과정",15,"c"]],"s":"both"},{"n":"이젠컴퓨터아트서비스학원","r":"전북","g":"전주시","a":"전북특별자치도 전주시 덕진구 백제대로 572 동하빌딩 2,4층","t":"063-276-2381","h":"","q":"전북특별자치도 전주시 덕진구 백제대로 572","c6":[["디지털디자인","(일반고 특화)생성형 AI활용 디지털디자인, 영상광고콘텐츠제작 및 컴퓨터그래픽기능사 취득",20,""]],"c7":[["UI/UX 디자인","(일반고)생성형 AI활용 UI/UX디자인·영상광고콘텐츠제작 및 컴퓨터그래픽기능사 취득",20,""],["출판기획편집","(일반고) 생성형 AI 활용 디지털 출판·광고·영상콘텐츠 제작 및 컴퓨터그래픽기능사 취득",20,""]],"s":"both"},{"n":"전주요리제과제빵학원","r":"전북","g":"전주시","a":"전북특별자치도 전주시 완산구 용머리로 62 (효자동1가 전북은행안행교지점) 4층전부, 5층일부","t":"063-284-6262","h":"","q":"전북특별자치도 전주시 완산구 용머리로 62","c6":[["음식서비스","★일반고특화★(2026)호텔조리과(한식,양식,중식)양성과정",16,""]],"c7":[["음식서비스","★일반고특화★(2027)호텔조리과(한식양식중식)양성과정",16,""],["제과제빵바리스타","★일반고특화★(2027)호텔베이킹과(제과제빵커피)양성과정",16,""]],"s":"both"},{"n":"세이뷰티아카데미학원","r":"전남","g":"나주시","a":"전라남도 나주시 상야4길 10 (빛가람동) 213호, 218호","t":"061-333-8006","h":"","q":"전라남도 나주시 상야4길 10","c6":[["미용","헤어  & 피부 자격증취득과정 및 기초실무",10,""]],"c7":[],"s":"gone"},{"n":"목포국제직업전문학교","r":"전남","g":"목포시","a":"전남광주통합특별시 목포시 옥암로 94 (옥암동) 2층, 3층","t":"061-281-4114","h":"","q":"전남광주통합특별시 목포시 옥암로 94","c6":[["음식서비스","(일반고)외식조리실무 양성 및 한식,양식,중식자격증 취득과정",20,""],["미용","(일반고)미용사(일반)&미용사(네일)자격취득과정",20,""],["제과제빵바리스타","(일반고)바리스타&제과제빵기능사 자격취득 및 양성과정",18,""],["내선전기","(일반고) 전기내선 및 전기기능사 자격취득",20,""],["멀티미디어","(일반고)멀티미디어 Youtube 영상편집과 컴퓨터그래픽기능사 취득과정",20,""]],"c7":[["음식서비스","[일반고]글로벌쉐프 양성 및 한식·양식·중식조리기능사 자격증취득 과정",20,"c"],["제과제빵바리스타","[일반고]베이커리카페(바리스타·제과제빵) 자격증 취득 및 실무양성과정",18,""],["내선전기","[일반고]전기내선 및 전기기능사 자격취득",20,"a"]],"s":"both"},{"n":"청담더뷰티미용학원","r":"전남","g":"목포시","a":"전남광주통합특별시 목포시 비파로 37 (상동) 2층 4층","t":"061-283-1771","h":"","q":"전남광주통합특별시 목포시 비파로 37","c6":[],"c7":[["미용","(일반고) 미용사 일반 & 네일국가자격증 취득과정",20,"c"]],"s":"new"},{"n":"동부직업전문학교","r":"전남","g":"순천시","a":"전남광주통합특별시 순천시 기적의도서관1길 21 (조례동 동부직업전문학교) 2층~6층","t":"061-721-6611","h":"","q":"전남광주통합특별시 순천시 기적의도서관1길 21","c6":[["내선전기","[일반고]전기기능사+육상무선통신사 자격증취득",25,""]],"c7":[["내선전기","[일반고]전기기능사/육상무선통신사 자격증취득",25,""]],"s":"both"},{"n":"세종미용예술직업전문학원","r":"전남","g":"순천시","a":"전남광주통합특별시 순천시 황금2길 11-5 2층, 3층","t":"061-755-8322","h":"","q":"전남광주통합특별시 순천시 황금2길 11-5","c6":[["미용","[일반고특화]미용사 (일반&메이크업) 자격취득과정",20,""]],"c7":[["미용","[일반고특화] 미용사(일반&메이크업) 자격취득과정",20,"c"]],"s":"both"},{"n":"전남직업전문학교주식회사","r":"전남","g":"순천시","a":"전남광주통합특별시 순천시 고지5길 8 (가곡동) 251-1","t":"061-811-3005","h":"","q":"전남광주통합특별시 순천시 고지5길 8","c6":[["제과제빵바리스타","[일반고] 제과제빵기능사 / 커피바리스타 자격증취득 및 실무양성과정",20,""]],"c7":[["제과제빵바리스타","[일반고] 제과제빵기능사 / 커피바리스타 자격증취득 및 실무양성과정",20,""],["음식서비스","[일반고]한식&양식조리 기능사 자격증취득 및 양성과정",20,"a"]],"s":"both"},{"n":"The국제직업전문학교","r":"광주","g":"광산구","a":"전남광주통합특별시 광산구 첨단중앙로 96 LC타워 3층 309호","t":"062-971-1114","h":"","q":"전남광주통합특별시 광산구 첨단중앙로 96","c6":[["BIM(건설정보모델링)","[일반고특화] 건축설계(BIM) 자격취득 및 실무양성(전산응용건축제도기능사, CAD 실무능력평가 2급)",30,""],["생산정보시스템","[일반고특화] ERP생산·회계정보 실무인재 양성과정 (ERP정보관리사 + 전산회계 + 컴활2급)",30,""],["제과제빵바리스타","[일반고특화] 커피 바리스타 & 제과 실무 및 자격취득(바리스타2급+제과기능사+조주기능사)",20,""],["제과제빵바리스타","[일반고특화] 제과제빵 & 커피 바리스타(2급) 실무 및 자격취득과정",20,""],["미용","[일반고특화] 미용사(헤어&메이크업) 실무 및 자격취득과정",20,""],["BIM(건설정보모델링)","[일반고특화] 건축설계(BIM) 자격취득 및 실무양성(도배기능사, 전산응용건축제도기능사)",30,""]],"c7":[["BIM(건설정보모델링)","[일반고] 생성형 AI를 활용한 건축설계(BIM) 전문가 과정 (전산응용건축제도기능사·CAD실무능력평가 2급)",30,"c"],["제과제빵바리스타","[일반고] 바리스타(2급) 및 베이커리(제과·제빵기능사) 전문가 과정",24,"c"],["미용","[일반고] 토탈뷰티(헤어·네일·퍼스널 메이크업) 전문가 과정",24,"ca"]],"s":"both"},{"n":"보니따미용학원","r":"광주","g":"광산구","a":"광주광역시 광산구 임방울대로 785 (쌍암동) 2층일부, 3층일부","t":"062-710-4491","h":"","q":"광주광역시 광산구 임방울대로 785","c6":[["미용","[일반고특화]미용사(일반+네일) 취득 및 젤아트 실무",14,""]],"c7":[],"s":"gone"},{"n":"아시아요리학원","r":"광주","g":"남구","a":"전남광주통합특별시 남구 봉선중앙로 87-1 3층 아시아요리학원","t":"062-673-1977","h":"","q":"전남광주통합특별시 남구 봉선중앙로 87-1","c6":[],"c7":[["음식서비스","[일반고특화]한식양식중식자격취득 및 호텔외식조리사 양성과정",20,""]],"s":"new"},{"n":"(재)호남직업전문학교","r":"광주","g":"동구","a":"전남광주통합특별시 동구 무등로 339 (계림동 호남직업전문학교) 본관, 광주광역시 동구 무등로 337(계림동 호남직업전문학교 별관) 1~3층, 5~6층","t":"062-605-8000","h":"","q":"전남광주통합특별시 동구 무등로 339","c6":[["실내건축시공","[일반고]실내건축실무 및 도장+타일+전산응용건축제도기능사 취득",20,""],["음식서비스","[과정평가형][일반고]한식조리산업기사취득 및 호텔조리실무",15,""]],"c7":[["실내건축시공","[일반고]실내건축 시공 및 도장 타일 전산응용건축제도기능사 자격 취득",20,"ca"],["내선전기","[일반고]스마트 전기제어(프로그램 로직 제어) 전기기능사 및 승강기기능사 취득 과정",20,"ca"]],"s":"both"},{"n":"광주중앙미용학원","r":"광주","g":"동구","a":"광주광역시 동구 금남로 232-4 4~5층","t":"062-225-9888","h":"","q":"광주광역시 동구 금남로 232-4","c6":[["미용","(일반고)헤어+피부 자격증 취득 및 헤어기초실무",12,""],["미용","(일반고)헤어+네일 자격증 취득 및 헤어기초실무",20,""]],"c7":[],"s":"gone"},{"n":"국제직업전문학교","r":"광주","g":"동구","a":"전남광주통합특별시 동구 백서로175번길 8 (서석동) (1-5층)","t":"062-223-6123","h":"","q":"전남광주통합특별시 동구 백서로175번길 8","c6":[["제과제빵바리스타","[일반고특화]식음료전문가(조주기능사,바리스타1,2급)&제과기능사(시그니처디저트)양성과정",24,""],["태양광설비","[일반고특화] 태양광발전시스템 시공 및 시설관리자(전기, 소방) 양성 과정",30,""],["게임콘텐츠제작","[일반고특화]게임 콘텐츠 제작자 양성 및 컴퓨터그래픽기능사 취득 (Unity, 게임 시네마틱 애니메이션 제작)",30,""],["멀티미디어","[일반고특화]멀티미디어 영상콘텐츠 제작(유튜브,틱톡,블렌더) 및 컴퓨터그래픽기능사 취득과정",30,""],["제과제빵바리스타","[일반고특화]바리스타(1.2급)&디저트전문가(제과제빵기능사,초콜릿마스터,케이크실무)양성과정",24,""],["미용","[일반고특화]헤어미용사(일반)&이용사(바버)취득 및 디자이너 헤어실무양성과정",24,""],["미용","[일반고특화]미용사(헤어&메이크업)자격취득 및 베이직에스테틱 양성과정",23,""],["BIM(건설정보모델링)","[일반고특화] BIM 건축 디자이너 양성(공간 제작 실습)_전산응용건축제도기능사 취득과정",30,""],["제과제빵바리스타","[일반고특화]바리스타(2급,로스팅실무)&베이커리(제과제빵,케이크디자이너)양성과정",24,""],["미용","[일반고특화]미용사(헤어&네일)자격취득 및 퍼스널뷰티메이크업양성과정",24,""],["멀티미디어","[일반고특화] 언리얼 기반 OTT 드라마 VFX 3D 아티스트 양성과정(3D 모델링, 영상)",30,"n"]],"c7":[["미용","[일반고특화]미용사(헤어&메이크업)자격취득 및 피부미용 기초실무 양성과정",23,"c"],["미용","[일반고특화]미용사(헤어&네일)자격취득 및 뷰티메이크업 아티스트 양성",24,"c"],["태양광설비","[일반고특화] AI를 활용한 스마트전기설비관리자(태양광발전·전기·소방) 양성 과정",30,"c"],["태양광설비","[일반고특화] 태양광발전시스템 및 AI를 활용한 전기설비·로봇 제어 운영인력 양성과정",30,"c"],["게임콘텐츠제작","[일반고특화] AI활용 게임콘텐츠(캐릭터창작&원화제작)및 컴퓨터그래픽기능사 취득과정",30,"c"],["제과제빵바리스타","[일반고특화]바리스타(1급/2급)&디저트전문가(제과제빵기능사/초콜릿마스터/케이크)양성과정",24,""],["BIM(건설정보모델링)","[일반고특화] AI를 활용한 BIM건축디자이너(3D모델링)양성과정_전산응용건축제도기능사&CAD실무능력평가 2급",30,""]],"s":"both"},{"n":"모다인패션디자인학원","r":"광주","g":"동구","a":"광주광역시 동구 중앙로 182 5층","t":"062-234-5300","h":"","q":"광주광역시 동구 중앙로 182","c6":[["스마트의류","[일반고 특화] 스마트 패션디자인&여성복기능사 과정",15,""]],"c7":[],"s":"gone"},{"n":"중앙미용직업전문학교","r":"광주","g":"동구","a":"광주광역시 동구 금남로 232-4 (금남로2가) 1,2층","t":"062-225-9888","h":"","q":"광주광역시 동구 금남로 232-4","c6":[["미용","(일반고)이용사+헤어 자격증 취득 및 바버실무 양성",20,""]],"c7":[],"s":"gone"},{"n":"(재)건설기술호남교육원","r":"광주","g":"북구","a":"전남광주통합특별시 북구 동운로 90 (동림동) (103호,104호 제외) / 광주광역시 북구 동운로 96(301호, 306호, 신관102호)","t":"062-513-5000","h":"","q":"전남광주통합특별시 북구 동운로 90","c6":[["실내건축시공","[일반고]인테리어 실무자 양성(도배+도장+전산응용건축제도기능사 취득)",30,""]],"c7":[["실내건축시공","(일반고)인테리어실무자 양성(도배&도장&전산응용건축제도기능사 취득)",30,""]],"s":"both"},{"n":"(재)대성직업전문학교","r":"광주","g":"북구","a":"전남광주통합특별시 북구 동운로 96 (동림동 대성직업전문학교) (301호,306호,신관102호 제외)/광주광역시 북구 동운로 90(103호,104호)/광주광역시 북구 동운로 52번길 9","t":"062-513-5000","h":"","q":"전남광주통합특별시 북구 동운로 96","c6":[["내선전기","[일반고]전기+정보통신기능사취득 및 실무자 양성",30,""],["자동차정비(섀시·엔진·장치)","[일반고]자동차정비기능사취득 및 실무자 양성",30,""],["디지털디자인","[일반고]컴퓨터그래픽기능사 취득 및 디지털디자이너&영상콘텐츠제작자 양성",30,""],["음식서비스","[일반고]한식조리산업기사(과정평가형)+양식조리기능사 취득 및 실무자 양성",28,""],["미용","[일반고]미용사(네일+헤어+메이크업) 자격증 취득",30,""],["미용","[일반고]미용사(헤어+피부)자격취득 및 네일아티스트 양성",30,""],["제과제빵바리스타","[일반고]제과제빵바리스타 자격취득 및 파티쉐 양성",30,""],["제과제빵바리스타","[일반고]제빵산업기사(과정평가형)+제과기능사+바리스타 자격증 취득 및 실무자 양성",24,""]],"c7":[["내선전기","(일반고)전기기능사&정보통신기능사 취득 및 실무자 양성",30,"c"],["음식서비스","(일반고)한식조리산업기사(과정평가형)&양식조리기능사 취득 및 실무자 양성",28,"c"],["UI/UX 디자인","(일반고)영상콘텐츠제작자&디지털디자이너(컴퓨터그래픽기능사&GTQ) 양성",30,""],["음식서비스","(일반고)양식&한식조리기능사 취득 및 일식조리사 양성",30,""],["자동차정비(섀시·엔진·장치)","(일반고)자동차정비산업기사(과정평가형) 취득 및 정비실무자 양성",24,""],["자동차정비(섀시·엔진·장치)","(일반고)자동차정비기능사 취득 및 정비&튜닝 실무자 양성",28,""],["시각디자인","(일반고)디지털드로잉&시각디자인 콘텐츠제작자(컴퓨터그래픽기능사&GTQ) 양성",30,""],["제과제빵바리스타","(일반고)제과제빵바리스타 자격취득 및 베이커리카페 실무",30,""]],"s":"both"},{"n":"광주IT(아이티)학원","r":"광주","g":"북구","a":"전남광주통합특별시 북구 호동로 8-10 (중흥동) 1.2.3층","t":"062-266-6063","h":"","q":"전남광주통합특별시 북구 호동로 8-10","c6":[["디지털디자인","[일반고]디지털 크리에이터 통합 마스터과정(웹·시각·영상 디자인& 웹디자인개발+컴퓨터그래픽 기능사 취득)",24,""],["시각디자인","[일반고] 광고 마케팅을 위한 영상+시각+웹디자인 실무 및 자격 취득 과정 (컴퓨터그래픽+웹디자인,GTQ)",24,""]],"c7":[["UI/UX 디자인","[일반고] AI 디지털 크리에이터 통합 마스터과정(웹/시각/영상 디자인& 웹디자인개발/컴퓨터그래픽 기능사 취득)",24,""]],"s":"both"},{"n":"국제인재개발원","r":"광주","g":"북구","a":"전남광주통합특별시 북구 호동로 6-6 1층~5층 (일부 제외)","t":"062-266-6617","h":"","q":"전남광주통합특별시 북구 호동로 6-6","c6":[["내선전기","[일반고] 전기내선공사 실무 및 자격취득과정(전기&승강기기능사)",20,""],["음식서비스","[일반고]외식조리사 실무 및 자격취득(한식,양식,중식&고급디저트실무 )",20,""],["음식서비스","[일반고 과정평가형] 한식조리산업기사 & 외식조리실무양성과정",15,""],["음식서비스","[일반고] 호텔연회조리 실무 및 자격취득(한식, 양식, 중식, 일식)",24,""],["제과제빵바리스타","[일반고] 베이커리&식음료(커피,조주) 실무 및 자격취득(바리스타1급+2급,조주기능사, 제과제빵)",24,""],["제과제빵바리스타","[일반고] 식음료(바리스타1급+2급,조주기능사)& 제과제빵  자격취득 및 실무 과정(트랜드 케이크 & 디저트포함)",18,""],["미용","[일반고] K 뷰티(헤어&메이크업) 아티스트  양성과정",24,""],["미용","[일반고] 뷰티미용(네일&헤어) 스타일리스트 양성과정",20,""],["미용","[일반고] 네일&헤어 아티스트 실전 전문가 양성과정",20,""],["멀티미디어","[일반고] AI활용 크리에이티브 멀티미디어 광고영상콘텐츠제작(컴퓨터그래픽기능사 취득)",24,""],["사물인터넷(홈·산업IoT)","[일반고] 생성형AI 활용 쉽게 구현하는 사물인터넷 개발자 및 프로그래밍기능사 취득과정",20,""],["전기시스템제어","(일반고 신기술) 전기자동제어(PLC)와 IoT를 융합한 스마트 기능인력 양성과정",24,"n"]],"c7":[["미용","[일반고] K 뷰티(네일&헤어) 디자이너 양성과정",20,"c"],["미용","[일반고] K 뷰티(헤어&피부) 아티스트  양성과정",20,"c"],["미용","[일반고] 뷰티 브랜딩(헤어&메이크업&AI기반 마케팅)양성과정",20,"c"],["영상콘텐츠제작","[일반고] 생성형 AI활용 디지털디자인 & 광고영상 콘텐츠제작 및 컴퓨터그래픽기능사 취득",24,"c"],["음식서비스","[일반고] 호텔조리 실무 및 자격취득과정(한식&양식&중식&일식)",20,"c"],["음식서비스","[일반고] 외식조리사 실무 및 자격취득과정(한식&양식&중식&일식)",24,"c"],["내선전기","[일반고] 전기내선공사 기능인력 양성 및 자격취득과정(전기&승강기기능사)",34,"c"],["사물인터넷(홈·산업IoT)","[일반고] AI로 스마트 기기 개발하기! 코딩 실무 및 프로그래밍기능사 자격취득과정",20,"c"],["미용","[일반고] 뷰티 디렉터(헤어&메이크업&AI 뷰티마케팅) 전문가 과정",20,""],["제과제빵바리스타","[일반고] 디저트카페 올인원(All in one) 커피&조주&제과제빵 실무 및 자격취득과정(바리스타 2급&1급&조주&제과제빵기능사)",24,""],["제과제빵바리스타","[일반고] 식음료 전문가 양성(바리스타1급/2급&조주기능사) & 제과제빵사 실무 및 자격취득과정(트랜드 케이크 & 디저트)",18,""],["전기자동화제어","[일반고 신기술] 전기자동제어 시스템 구축 및 빅데이터 기반의 스마트 전력 제어 기능인력 양성과정",34,"n"]],"s":"both"},{"n":"국제전산세무회계학원","r":"광주","g":"북구","a":"전남광주통합특별시 북구 호동로 6 3층","t":"062-266-6065","h":"","q":"전남광주통합특별시 북구 호동로 6","c6":[["생산정보시스템","[일반고] ERP생산정보 및 세무회계실무자 양성과정(ERP정보관리사+전산회계1급+전산회계운용사3급+컴활2급)",20,""],["시각디자인","[일반고] 온라인 마케팅을 위한 영상 & 시각디자인 자격증과정(컴퓨터그래픽+웹디자인기능사,GTQ)",24,""]],"c7":[["생산정보시스템","[일반고] ERP생산정보 및 세무회계사무원 양성과정(ERP정보관리사/전산회계1급/전산회계운용사3급 & 컴활2급)",20,"a"]],"s":"both"},{"n":"한국반려견연합학원","r":"광주","g":"북구","a":"전남광주통합특별시 북구 호동로 13-4 (용봉동) 2,3,4층","t":"062-264-2300","h":"","q":"전남광주통합특별시 북구 호동로 13-4","c6":[["애견미용","[일반고특화] 애견미용 실무 및 자격취득과정 (반려견스타일리스트3급 & 반려동물종합관리사)",20,""]],"c7":[["애견미용","[일반고특화] 애견미용 실무 및 자격취득과정 (반려견스타일리스트3급 & 반려동물종합관리사)",20,""]],"s":"both"},{"n":"호남직업전문학교 첨단","r":"광주","g":"북구","a":"전남광주통합특별시 북구 첨단벤처로 102(대촌동, 호남직업전문학교) 호남직업전문학교 첨단","t":"062-605-8090","h":"","q":"전남광주통합특별시 북구 첨단벤처로 102","c6":[["자동차정비(섀시·엔진·장치)","[일반고][과정평가형]자동차정비산업기사취득 및 자동차정비실무",20,""]],"c7":[["자동차정비(섀시·엔진·장치)","[일반고][과정평가형]자동차정비산업기사 취득실무과정",20,""],["자동차정비(섀시·엔진·장치)","[일반고]자동차정비기능사 취득 및 지게차운전",20,""]],"s":"both"},{"n":"NEW국제직업전문학교","r":"광주","g":"서구","a":"전남광주통합특별시 서구 화정동 죽봉대로 37(대신증권) CNS빌딩 6층, 4층, 5층 일부","t":"062-352-0114","h":"","q":"전남광주통합특별시 서구 화정동 죽봉대로 37","c6":[["제과제빵바리스타","[일반고]커피바리스타1,2급, 제과제빵기능사 취득 및 실무",20,""],["제과제빵바리스타","[일반고]제과제빵기능사, 커피바리스타2급 취득 및 실무",20,""],["미용","[일반고]미용사(헤어,메이크업) 취득 및 이용실무",20,""],["스마트웹&콘텐츠개발","[일반고]UIUX스마트콘텐츠구현 및 영상편집 실무(웹디자인개발기능사)",25,""],["디지털디자인","[일반고]디지털디자인 및 영상편집 실무(컴퓨터그래픽기능사)",25,""],["음식서비스","[일반고]조리사기능사(한식,양식,중식) 취득 및 실무",20,""],["게임콘텐츠제작","[일반고]AI활용 프로젝트형 게임콘텐츠 제작 실무(컴퓨터그래픽기능사 취득)",25,"n"]],"c7":[["영상콘텐츠제작","[일반고]컴퓨터그래픽기능사 취득 및 영상콘텐츠 제작 실무",25,"c"],["미용","[일반고]미용사(일반·메이크업) 취득 및 이용 실무",20,"ca"],["음식서비스","[일반고]조리기능사(한식·양식·중식) 취득 및 실무",20,"ca"],["제과제빵바리스타","[일반고]제과·제빵기능사 바리스타2급 취득 및 실무",20,"ca"],["시각디자인","[일반고]광고마케팅을 위한 시각디자인실무 및 자격취득과정(컴퓨터그래픽기능사)",25,"ca"]],"s":"both"},{"n":"한울직업전문학교","r":"광주","g":"서구","a":"전남광주통합특별시 서구 치평로 124(치평동, 케이원오피스타운) 206호, 207호, 214호","t":"062-362-7797","h":"","q":"전남광주통합특별시 서구 치평로 124","c6":[],"c7":[["스마트웹&콘텐츠개발","[일반고]스마트 웹 콘텐츠 UI/UX 개발 및 웹디자인개발기능사 취득(웹툰 문화콘텐츠 플랫폼과 AI활용)",20,"c"]],"s":"new"},{"n":"문스코직업전문학교","r":"경북","g":"경산시","a":"경상북도 경산시 경안로 246","t":"053-818-0009","h":"","q":"경상북도 경산시 경안로 246","c6":[["미용","[일반고]미용사(일반)&미용사(메이크업) 국가기술자격증 취득과정",20,""]],"c7":[],"s":"gone"},{"n":"KIC직업교육원","r":"경북","g":"구미시","a":"경상북도 구미시 형곡서로 64 (형곡동) 3층 5층","t":"054-458-3317","h":"","q":"경상북도 구미시 형곡서로 64","c6":[["관광서비스","(일반고특화)관광서비스 실무자 양성",16,""]],"c7":[["제과제빵바리스타","(일반고특화)제과제빵기능사 및 커피바리스타2급 자격증 취득과정",16,""]],"s":"both"},{"n":"구미직업능력개발학원","r":"경북","g":"구미시","a":"경상북도 구미시 1공단로7길 86-9 공단동,3층","t":"054-462-3610","h":"","q":"경상북도 구미시 1공단로7길 86-9","c6":[["시각디자인","[일반고]전자출판＆영상콘텐츠 그래픽 디자인(컴퓨터그래픽기능사) 양성 과정",20,""]],"c7":[["생산정보시스템","[일반고] AI 스마트 제조사무 ERP 실무자 양성과정(전산회계운용사3급_컴활2급_ERP정보관리사_AI POT_전산세무2급)",20,"c"],["출판기획편집","[일반고]AI기반 광고영상콘텐츠 전자출판(컴퓨터그래픽기능사_GTQ AI_AI POT)",20,"c"]],"s":"both"},{"n":"구미직업전문학교","r":"경북","g":"구미시","a":"경상북도 구미시 구미중앙로 278","t":"054-456-5566","h":"","q":"경상북도 구미시 구미중앙로 278","c6":[["제과제빵바리스타","[일반고]베이커리파티셰양성 및 제과,제빵기능사,바리스타 자격취득",18,""],["미용","[일반고]뷰티아티스트양성 및 미용사(일반,네일)자격취득",20,""],["음식서비스","[일반고]글로벌 셰프 양성 및 한식,양식,중식 기능사 자격취득",18,""]],"c7":[["미용","(일반고)뷰티아티스트양성 및 미용사(일반.네일)자격취득",20,"c"],["음식서비스","[일반고] 글로벌 셰프 양성 및 한식 양식 중식기능사 자격취득",18,""],["제과제빵바리스타","[일반고]베이커리파티셰 양성 및 제과제빵기능사 바리스타 자격 취득",18,""]],"s":"both"},{"n":"구미펫직업훈련학원","r":"경북","g":"구미시","a":"경상북도 구미시 역전로 38 2, 3층","t":"054-458-6683","h":"","q":"경상북도 구미시 역전로 38","c6":[["애견미용","[일반고 특화]애견미용사 3급 자격증 취득 및 실무자 양성 과정",20,""]],"c7":[["애견미용","[일반고 특화] 애견미용사 3급 자격증 취득 및 실무자 양성과정",20,"c"]],"s":"both"},{"n":"상주미용전문학원","r":"경북","g":"상주시","a":"경상북도 상주시 상서문3길 130-5","t":"054-535-7170","h":"","q":"경상북도 상주시 상서문3길 130-5","c6":[],"c7":[["미용","(일반고) 헤어미용사(일반)& 미용사(네일)국가자격증과정",12,"ca"]],"s":"new"},{"n":"무궁화요리학원","r":"경북","g":"영주시","a":"경상북도 영주시 중앙로 54 (영주동) 무궁화요리학원 3층","t":"054-634-7750","h":"","q":"경상북도 영주시 중앙로 54","c6":[["음식서비스","(일반고)한식양식조리기능사 자격취득",15,""]],"c7":[["음식서비스","(일반고)한식양식조리기능사 자격취득",15,"c"]],"s":"both"},{"n":"비비에스미용예술직업전문학교","r":"경북","g":"포항시","a":"경상북도 포항시 북구 중앙로 273(상원동, 스타타워) 802호, 501호","t":"054-254-1566","h":"","q":"경상북도 포항시 북구 중앙로 273","c6":[["미용","[일반고특화]미용사(일반)과정평가형 & 메이크업 국가자격증 취득 및 양성과정",28,""],["미용","[일반고특화]미용사(일반)과정평가형 & 이용사 국가자격증 취득 및 양성과정",28,""],["미용","[일반고특화]미용사(일반)과정평가형 & 네일 국가자격증 취득 및 양성과정",20,""]],"c7":[["미용","[일반고특화]미용사(일반)과정평가형 & 메이크업 국가자격증 취득 및 양성과정",28,""],["미용","[일반고특화]미용사(일반)과정평가형 & 이용사 국가자격증 취득 및 양성과정",28,""]],"s":"both"},{"n":"한동직업전문학교 주식회사","r":"경북","g":"포항시","a":"경상북도 포항시 북구 희망대로659번길 82 한동직업전문학교","t":"054-277-3118","h":"","q":"경상북도 포항시 북구 희망대로659번길 82","c6":[["내선전기","[일반고] 전기내선공사 및 전기기능사(태양광) 취득과정",20,""]],"c7":[["내선전기","[일반고] 전기내선공사 실무 및 전기(승강기)기능사 취득과정",20,"c"],["특수용접","[일반고](과정평가형 자격)용접산업기사 자격취득과정",20,"c"]],"s":"both"},{"n":"거제요리전문학원","r":"경남","g":"거제시","a":"경남 거제시 고현동 961-21 명성빌딩 6층","t":"055-636-8168","h":"","q":"경남 거제시 고현동 961-21 명성빌딩 6층","c6":[["음식서비스","(일반고 특화)한식,양식,일식조리기능사 자격취득및 조리사 양성과정",20,""]],"c7":[["음식서비스","한식양식일식조리기능사 자격취득및 조리사양성과정",20,""]],"s":"both"},{"n":"(주) 김해직업전문학교","r":"경남","g":"김해시","a":"경상남도 김해시 삼계중앙로 54 (삼계동) 7층·8층 (삼계동, 금우빌딩)","t":"055-337-1777","h":"","q":"경상남도 김해시 삼계중앙로 54","c6":[],"c7":[["스마트의류","(일반고특화)스마트 의류디자인(여성복기능사)",20,"c"]],"s":"new"},{"n":"감미화미용학원","r":"경남","g":"김해시","a":"경상남도 김해시 서상동 가락로 81 401호, 402호(서상동, 아이조이빌딩)","t":"055-336-4242","h":"","q":"경상남도 김해시 서상동 가락로 81","c6":[],"c7":[["미용","[일반고 특화]과정평가형 미용사(헤어&메이크업) 자격 취득",20,"c"],["미용","[일반고특화 ]과정평가형 미용사(헤어&피부) 자격 취득",20,"c"]],"s":"new"},{"n":"국제기술학원 주식회사","r":"경남","g":"김해시","a":"경상남도 김해시 김해대로2553번길 22-11 (어방동) 1층, 2층, 3층 일부","t":"055-311-0660","h":"","q":"경상남도 김해시 김해대로2553번길 22-11","c6":[["자동차정비(섀시·엔진·장치)","일반고 특화 자동차정비 기능사 양성과정",20,""]],"c7":[],"s":"gone"},{"n":"김해영지요리직업전문학교","r":"경남","g":"김해시","a":"경상남도 김해시 가락로 34 (부원동) 3층, 4층","t":"055-321-0447","h":"","q":"경상남도 김해시 가락로 34","c6":[["음식서비스","한식, 양식, 중식조리 자격과정 및 브런치, 한식 생활요리, 중식 실무요리 과정",16,""]],"c7":[["제과제빵바리스타","[일반고]커피바리스타 & 떡제조 기능사 및 카페실무자 양성과정",16,"c"]],"s":"both"},{"n":"김해원선요리제빵바리스타학원","r":"경남","g":"김해시","a":"경상남도 김해시 경원로73번길 1 301호 302호 일부(내동, 성하빌딩)","t":"055-323-1800","h":"","q":"경상남도 김해시 경원로73번길 1","c6":[["제과제빵바리스타","[일반고]제빵.떡제조기능사 및 카페디저트 & 바리스타과정",15,""],["음식서비스","[일반고] 한식.양식조리기능사 및 한식밑반찬&펫푸드애견간식",18,""]],"c7":[["음식서비스","[일반고]한식.양식조리기능사 및 한식밑반찬 & 반려동물수제간식",18,""],["제과제빵바리스타","[일반고] 제빵기능사. 바리스타 1.2급 자격취득 및 카페디저트 실무과정",15,""]],"s":"both"},{"n":"누리드론교육원","r":"경남","g":"김해시","a":"경상남도 김해시 봉황동 가락로7번길 32 101호, 102호, 201호","t":"055-903-5252","h":"","q":"경상남도 김해시 봉황동 가락로7번길 32","c6":[["영상촬영드론조종","[일반고] 초경량비행장치 조종자 자격증취득 및 영상촬영편집 과정 A",12,""],["영상촬영드론조종","[일반고]초경량비행장치 조종자 자격증취득 및 영상촬영편집 과정B",12,""]],"c7":[],"s":"gone"},{"n":"명장김덕규제과제빵바리스타학원","r":"경남","g":"김해시","a":"경상남도 김해시 구지로 20 5층 일부(내동)","t":"055-325-6610","h":"","q":"경상남도 김해시 구지로 20","c6":[],"c7":[["제과제빵바리스타","[일반고] 제과제빵기능사 & 케잌디자이너 자격증 취득 및 실무양성 과정",16,"c"]],"s":"new"},{"n":"예심아카데미뷰티미용학원","r":"경남","g":"김해시","a":"경상남도 김해시 가락로 1 (부원동) 동영빌딩3층","t":"055-323-7270","h":"","q":"경상남도 김해시 가락로 1","c6":[],"c7":[["미용","[일반고]미용사(일반)이용사(바버)자격증취득과정",15,"ca"]],"s":"new"},{"n":"원선나라요리제과제빵학원","r":"경남","g":"김해시","a":"경상남도 김해시 인제로 182 5층 원선나라요리제과제빵학원","t":"055-328-0013","h":"","q":"경상남도 김해시 인제로 182","c6":[["제과제빵바리스타","[일반고특화]제과제빵기능사 및 실무, 케이크데코레이션 2급 자격증 취득과정",20,""]],"c7":[["제과제빵바리스타","[일반고특화]제과제빵기능사 및 실무 & 케이크데코레이션 2급 자격증 취득과정",20,""],["제과제빵바리스타","[일반고특화] 카페 식음료 실무 및 자격취득 과정(바리스타1·2급&조주기능사&카페 음료&AI활용 카페브랜딩 실무)",10,""]],"s":"both"},{"n":"자아연토탈미용학원","r":"경남","g":"김해시","a":"경상남도 김해시 금관대로 1125 (외동 성평그린빌아파트) 506호 606호","t":"055-333-9933","h":"","q":"경상남도 김해시 금관대로 1125","c6":[["미용","[일반고] 미용사자격증(피부+메이크업) 취득과정",20,""]],"c7":[],"s":"gone"},{"n":"처음뷰티미용학원","r":"경남","g":"김해시","a":"경상남도 김해시 가야로 172 (삼계동) 601호, 602호","t":"055-311-7736","h":"","q":"경상남도 김해시 가야로 172","c6":[["미용","[일반고] 미용사 일반, 네일 자격증 취득 및 양성과정",12,""]],"c7":[["미용","[일반고] 미용사 일반.네일 자격증 취득 및 양성과정",16,"c"]],"s":"both"},{"n":"현대평생교육원","r":"경남","g":"김해시","a":"경상남도 김해시 가락로7번길 32 1층 일부, 2층 일부/ 실습장 김해시 한림면 안하리 112-1, 123-1, 115-1(2분의 1)","t":"055-325-6999","h":"","q":"경상남도 김해시 가락로7번길 32","c6":[["실내건축시공","실내건축 리모델링 실무(목공+타일+도장 기능사 자격취득)",20,""]],"c7":[["실내건축시공","[일반고]실내건축 리모델링 실무(목공·타일·도장·방수 기능사 자격취득)",20,"c"]],"s":"both"},{"n":"BBS미용예술직업전문학교","r":"경남","g":"양산시","a":"경상남도 양산시 양산역6길 17 701호","t":"055-389-0092","h":"","q":"경상남도 양산시 양산역6길 17","c6":[["미용","일반고특화]과정평가형 미용사(일반)&미용사(메이크업)취득 및 실무 양성과정",25,""],["미용","일반고특화]미용사(일반)& 과정평가형 미용사(네일) 취득 및 실무 양성과정",25,""],["미용","일반고특화]미용사(일반)&이용사 취득 및 실무 양성과정",10,""]],"c7":[["미용","일반고특화]과정평가형 미용사(일반)&미용사(메이크업)취득 및 실무 양성과정",25,"c"],["미용","일반고특화]미용사(일반)&과정평가형 미용사(네일) 취득 및 실무 양성과정",25,"c"],["미용","일반고특화]과정평가형 미용사(일반)&이용사 취득 및 실무 양성과정",20,"c"],["미용","일반고특화]과정평가형 미용사(일반)&이용사 자격증 취득 및 실무 양성과정",10,"c"]],"s":"both"},{"n":"더펫애견미용학원","r":"경남","g":"양산시","a":"경상남도 양산시 양산역6길 17(중부동, 청림타워) 702호 일부","t":"055-912-2008","h":"","q":"경상남도 양산시 양산역6길 17","c6":[["애견미용","[일반고특화]애견미용사 3급 자격증 취득 및 실무양성과정",20,""]],"c7":[["애견미용","[일반고특화]반려견스타일리스트 3급 자격증 취득 및 애견미용 실무양성과정",20,""],["애견미용","[일반고특화]반려견스타일리스트 3급 자격증 취득 및 실무양성과정(애견미용)",12,""]],"on":"코코애견미용학원","s":"both"},{"n":"양산미래직업학교","r":"경남","g":"양산시","a":"경상남도 양산시 양산역로 105 골든프라자 5층","t":"055-386-3863","h":"","q":"경상남도 양산시 양산역로 105","c6":[],"c7":[["내선전기","[일반고] 스마트 전기내선제어 및 전기기능사 취득",20,"c"]],"s":"new"},{"n":"서울IT교육센터직업전문학교","r":"경남","g":"진주시","a":"경상남도 진주시 가좌길74번길 8 (가좌동 혜람빌딩) 7층,3층,지하","t":"055-753-3677","h":"","q":"경상남도 진주시 가좌길74번길 8","c6":[["디지털컨버전스","일반고_생성형AI활용_사물인터넷융합자바SW전문가양성과정_프로그래밍기능사 취득",30,""]],"c7":[],"s":"gone"},{"n":"세잔직업전문학교","r":"경남","g":"진주시","a":"경상남도 진주시 남강로 688 (장대동) 지상(1층,2층,4층,5층,6층)","t":"055-746-0266","h":"","q":"경상남도 진주시 남강로 688","c6":[["제과제빵바리스타","[일반고특화]바리스타(1,2급)&제과제빵기능사자격증취득과정 A",18,""],["제과제빵바리스타","[일반고특화]바리스타(1,2급)&제과제빵기능사자격증취득과정 B",18,""]],"c7":[["UI/UX 디자인","[일반고]AI를 활용한 쉬운 유튜브 영상제작 및 디지털디자인 전문가 과정(컴퓨터그래픽기능사/GTQ/GTQi)",20,"c"],["제과제빵바리스타","[일반고]바리스타&베이커리 실무인재 양성과정(바리스타1급&2급/제과제빵기능사) A",18,""],["제과제빵바리스타","[일반고]바리스타&베이커리 실무인재 양성과정(바리스타1급&2급/제과제빵기능사) B",18,""]],"s":"both"},{"n":"진주아카데미뷰티미용학원","r":"경남","g":"진주시","a":"경상남도 진주시 진주대로 1035 (동성동) 2층 3층","t":"055-745-9997","h":"","q":"경상남도 진주시 진주대로 1035","c6":[["미용","[일반고] 미용사 일반 + 메이크업 국가자격증 취득과정",20,""]],"c7":[["미용","[일반고] 미용사 일반 & 메이크업 국가자격증 취득과정",20,"ca"]],"s":"both"},{"n":"(재)이찬 경남직업능력개발원","r":"경남","g":"창원시","a":"경상남도 창원시 마산회원구 합포로 274 (양덕동 한진오피스텔) 13~14층","t":"055-298-7777","h":"","q":"경상남도 창원시 마산회원구 합포로 274","c6":[["게임콘텐츠제작","(일반고)게임그래픽디자인 및 영상(유튜브)편집",20,""]],"c7":[],"s":"gone"},{"n":"경남요리제과직업전문학교","r":"경남","g":"창원시","a":"경상남도 창원시 마산회원구 합성서7길 9 (합성동) 2층,3층","t":"055-251-0054","h":"","q":"경상남도 창원시 마산회원구 합성서7길 9","c6":[["음식서비스","[일반고특화] 쉐프 양성과정 (한식+양식+중식조리 자격취득 및 브런치실무)",21,""],["제과제빵바리스타","[일반고특화] 바리스타+베이커리 인재양성 (바리스타1,2급+제과+제빵 자격취득 및 카페 실무)",15,""],["제과제빵바리스타","[일반고특화] 제빵제과+바리스타 인재양성 (제빵+제과+바리스타2급 자격취득 및 베이커리실무)",15,""],["제과제빵바리스타","[일반고특화] 바텐더+바리스타 인재양성 (조주+바리스타2급+제빵+제과 자격취득 및 음료실무)",15,""],["제과제빵바리스타","[일반고특화] 파티쉐+케이크디자이너 양성 (제과+제빵+바리스타2급 자격취득 및 케이크실무)",15,""]],"c7":[["음식서비스","[일반고특화] 외식조리 인재양성 (한식/양식/중식조리 자격취득 및 한식조리실무)",21,"c"],["음식서비스","[일반고특화] 쉐프 인재양성 (양식/한식/중식조리 자격취득 및 양식브런치실무)",21,"c"],["제과제빵바리스타","[일반고특화] 바텐더&바리스타 인재양성 (조주/바리스타2급/제빵/제과 자격취득 및 음료실무)",15,""],["제과제빵바리스타","[일반고특화] 제빵제과&바리스타 인재양성 (제빵/제과/바리스타2급 자격취득 및 베이커리실무)",15,""],["제과제빵바리스타","[일반고특화] 바리스타&베이커리 인재양성 (바리스타1급.2급/제과/제빵 자격취득 및 카페실무)",15,""],["제과제빵바리스타","[일반고특화] 파티쉐&케이크디자이너 양성 (제과/제빵/바리스타2급 자격취득 및 케이크실무)",15,""]],"s":"both"},{"n":"경상제과제빵기술학원","r":"경남","g":"창원시","a":"경상남도 창원시 마산합포구 해운동 63번지 월드프라자 301.302.307호","t":"055-245-4575","h":"","q":"경상남도 창원시 마산합포구 해운동 63번지 월드프라자 301.302.307호","c6":[["제과제빵바리스타","[일반고]제과제빵전문가 양성과정(제과,제빵기능사) 및 케이크 실무",12,""]],"c7":[],"s":"gone"},{"n":"마산제과제빵전문학원","r":"경남","g":"창원시","a":"경상남도 창원시 마산회원구 3·15대로 728 (합성동 마산요리학원) 웅미빌딩 3층 301호","t":"055-292-5456","h":"","q":"경상남도 창원시 마산회원구 3·15대로 728","c6":[["제과제빵바리스타","[일반고 특화] 제과제빵기능사 자격 취득 및 케이크 디자이너 양성과정 A",16,""]],"c7":[["제과제빵바리스타","[일반고 특화] 제과제빵기능사 자격 취득 및 케이크 디자이너 양성과정",18,""],["제과제빵바리스타","[일반고 특화] 제과제빵기능사 자격 취득 및 비엔노와즈르 양성과정",18,""]],"s":"both"},{"n":"미우라인미용직업전문학교","r":"경남","g":"창원시","a":"경상남도 창원시 마산합포구 동서동1길 24 1층일부(신포동2가)","t":"055-243-9089","h":"","q":"경상남도 창원시 마산합포구 동서동1길 24","c6":[["미용","[일반고특화]미용사(네일, 메이크업)자격증 취득 및 실무자 양성",15,""],["미용","[일반고특화]미용사(피부, 메이크업)자격증 취득 및 실무자 양성",10,""]],"c7":[["미용","[일반고]미용사(피부/네일)자격취득 및 왁싱케어컨설턴트 양성과정",10,"c"]],"s":"both"},{"n":"벨라루시애견미용학원","r":"경남","g":"창원시","a":"경상남도 창원시 마산회원구 양덕로 167 2층 일부","t":"055-251-4889","h":"","q":"경상남도 창원시 마산회원구 양덕로 167","c6":[],"c7":[["애견미용","[일반고특화] 반려견스타일리스트 반려동물종합관리사 및 애견미용사 양성과정",20,"c"]],"s":"new"},{"n":"올리브요리제과커피학원","r":"경남","g":"창원시","a":"경상남도 창원시 성산구 원이대로579번길 6 (용호동 명동종합상가) 3층 1호, 2-1호, 3-1호, 3-2호, 4호(용호동, 명동상가)","t":"055-275-1000","h":"","q":"경상남도 창원시 성산구 원이대로579번길 6","c6":[["제과제빵바리스타","제과, 제빵, 바리스타 통합 자격증취득 및 실무 양성을 위한 일반고 특화훈련",18,""]],"c7":[["제과제빵바리스타","[일반고]제과 제빵 바리스타 통합 자격증취득 및 실무 양성과정",18,""],["음식서비스","[일반고]한식 양식 중식 통합 자격증취득 및 조리사 양성과정",20,""]],"s":"both"},{"n":"크리스챤쇼보미용직업전문학교주식회사","r":"경남","g":"창원시","a":"경상남도 창원시 성산구 용지로127번길 13 (1,2,3층 중앙동)","t":"055-262-0010","h":"","q":"경상남도 창원시 성산구 용지로127번길 13","c6":[],"c7":[["미용","[일반고특화]미용사(일반&메이크업)기능사취득 및 실무자양성과정",20,"c"]],"s":"new"},{"n":"한국제과제빵커피학원","r":"경남","g":"창원시","a":"경상남도 창원시 성산구 용지로153번길 10 (용호동 동원빌딩) 402호","t":"055-266-6288","h":"","q":"경상남도 창원시 성산구 용지로153번길 10","c6":[],"c7":[["제과제빵바리스타","[일반고 특화] 글로벌 파티쉐 양성과정(제과&제빵기능사.디저트마스터 자격증취득)",16,"c"]],"s":"new"},{"n":"대한직업전문학교","r":"대구","g":"달서구","a":"대구광역시 달서구 월배로 414 (송현동) 2층,4층(본관) 대구광역시 달서구 월배로 424, 2층,3층,4층,5층(별관)","t":"053-655-0177","h":"","q":"대구광역시 달서구 월배로 414","c6":[["내선전기","[일반고]전기내선공사 기술자 양성 및 전기기능사 자격취득 과정",20,""]],"c7":[],"s":"gone"},{"n":"경북산업직업전문학교","r":"대구","g":"동구","a":"대구광역시 동구 동부로 121 경북산업직업전문학교","t":"053-751-7755","h":"","q":"대구광역시 동구 동부로 121","c6":[["음식서비스","[일반고] 글로벌 쉐프 양성 및 양식, 한식 조리기능사 자격취득 과정",24,""],["미용","[일반고] 뷰티 아티스트 양성 및 미용사(일반, 네일) 자격취득 과정",25,""],["미용","[일반고] 메이크업 아티스트 양성 및 미용사(메이크업, 일반) 자격취득 과정",25,""],["자동차정비(섀시·엔진·장치)","[일반고] 자동차정비실무자 양성 및 자동차정비기능사 자격취득 과정",30,""],["게임콘텐츠제작","[일반고] 3D그래픽 디자이너 양성 및 게임그래픽전문가 자격취득 과정",25,""],["제과제빵바리스타","[일반고] 베이커리 실무자 양성 및 제과, 제빵 기능사 자격취득 과정",26,""],["정보시스템구축(개발·운영)","[일반고] 클라우드 보안시스템 운영 관리자 양성 및 정보기기운용기능사 자격취득 과정",25,""],["디지털컨버전스","[일반고] 생성형 AI와 함께하는 대화형 웹앱서비스 개발자 양성",20,"n"]],"c7":[["게임콘텐츠제작","[일반고] 2D·3D 디자이너 양성 및 게임그래픽전문가 자격취득 과정",25,"c"],["미용","[일반고] 뷰티 아티스트 양성 및 미용사(일반 네일) 자격취득 과정",25,"c"],["음식서비스","[일반고] 글로벌 쉐프 양성 및 양식 한식 조리기능사 자격취득 과정",24,"c"],["제과제빵바리스타","[일반고] 베이커리 실무자 양성 및 제과 제빵 기능사 자격취득 과정",26,"c"],["기계설계제작","[일반고] AI 활용 스마트 기계설계(2D/3D) 및 전산응용기계제도기능사 자격취득 과정",25,"c"],["정보시스템구축(개발·운영)","[일반고] 클라우드 보안시스템 운영관리자 양성 및 정보기기운용기능사 자격취득 과정",25,"c"],["AI 활용 소프트웨어 개발 및 응용","[일반고] AI활용 스마트 서비스 개발자 양성 과정",25,"nc"],["자동차정비(섀시·엔진·장치)","[일반고] 자동차정비실무자 양성 및 자동차정비기능사 자격취득 과정",30,""]],"s":"both"},{"n":"3D프린팅아이티(IT)교육학원","r":"대구","g":"북구","a":"대구광역시 북구 칠곡중앙대로 302 (태전동) 4층","t":"053-716-5256","h":"","q":"대구광역시 북구 칠곡중앙대로 302","c6":[],"c7":[["제품 3D 설계","[일반고특화] 자격증과 함께 배우는 제품 3D 설계 (AutoCAD/Inventor)",20,"c"]],"s":"new"},{"n":"나스(NAS)간호학원","r":"대구","g":"중구","a":"대구광역시 중구 달구벌대로 2109-34 (동성로3가) 4층","t":"053-254-0119","h":"","q":"대구광역시 중구 달구벌대로 2109-34","c6":[],"c7":[["간호조무","[일반고특화]간호조무사 취득과정",30,""]],"s":"new"},{"n":"대구제과제빵커피학원","r":"대구","g":"중구","a":"대구광역시 중구 달구벌대로 2109-18 (덕산동) 3층","t":"053-426-2858","h":"","q":"대구광역시 중구 달구벌대로 2109-18","c6":[["제과제빵바리스타","[일반고특화]제과제빵커피자격증취득 및 케이크&초콜릿실무과정",18,""]],"c7":[],"s":"gone"},{"n":"한국외식제과직업전문학교","r":"대구","g":"중구","a":"대구광역시 중구 동성로5길 26 (삼덕동1가) 동원빌딩 7층","t":"053-257-7723","h":"","q":"대구광역시 중구 동성로5길 26","c6":[],"c7":[["제과제빵바리스타","[일반고특화]식음료&카페디저트전문과정(조주칵테일/바리스타/제과/제빵 자격증)",15,""]],"s":"new"},{"n":"한솔바리스타제과제빵요리아카데미","r":"대구","g":"중구","a":"대구광역시 중구 달구벌대로 2105 덕산빌딩 3층(덕산동, 대구은행 반월당지점)","t":"053-214-5300","h":"","q":"대구광역시 중구 달구벌대로 2105","c6":[["음식서비스","[일반고]외식조리전문가 양성(한식양식중식자격증 취득)",16,""],["제과제빵바리스타","[일반고]제과제빵 자격증취득 및 디저트 실무",15,""]],"c7":[["제과제빵바리스타","[일반고]제과제빵 자격증취득 및 디저트 실무",15,""],["음식서비스","[일반고]외식조리전문가 양성(한식양식중식자격증 취득)",16,"a"]],"on":"한솔바리스타제과제빵요리학원","s":"both"},{"n":"엠제빵커피학원","r":"울산","g":"남구","a":"울산광역시 남구 왕생로62번길 7 (달동) 1,2,3층","t":"052-266-4900","h":"","q":"울산광역시 남구 왕생로62번길 7","c6":[["제과제빵바리스타","[일반고]카페 바리스타 양성 및 자격증 취득과정(바리스타,제과기능사,제빵기능사)",18,""],["제과제빵바리스타","[일반고]파티셰 양성과정(제과.제빵 기능사 + 바리스타 자격증 포함)",12,""]],"c7":[],"s":"gone"},{"n":"울산 우리컴퓨터아카데미","r":"울산","g":"남구","a":"울산광역시 남구 삼산로 15 6층(신정동, 서관.동관)","t":"052-258-3377","h":"","q":"울산광역시 남구 삼산로 15","c6":[["생산정보시스템","[일반고] 제조기업 ERP(생산·회계·물류 2급) 자격 취득 및 스마트 생산정보시스템 실무과정",20,""]],"c7":[],"s":"gone"},{"n":"울산다파컴퓨터디자인학원","r":"울산","g":"남구","a":"울산광역시 남구 삼산중로 56 (삼산동) 10층,11층","t":"052-260-7949","h":"","q":"울산광역시 남구 삼산중로 56","c6":[["멀티미디어","[일반고] 디자인,영상-광고 콘텐츠 제작 (GTQ,GTQi,컴퓨터그래픽기능사,멀티미디어제작전문가)_A",20,""],["시각디자인","[일반고] 디자인,영상-광고 콘텐츠 제작 (GTQ,GTQi,컴퓨터그래픽기능사,멀티미디어제작전문가)_B",20,""]],"c7":[],"s":"gone"},{"n":"울산애견미용학원","r":"울산","g":"남구","a":"울산광역시 남구 달동 달삼로 26 2층,4층 울산애견미용학원","t":"052-266-7333","h":"","q":"울산광역시 남구 달동 달삼로 26","c6":[["애견미용","[일반고특화]애견미용사 양성 및 취업(반려동물스타일리스트3급 자격증 취득)",20,""]],"c7":[["애견미용","[일반고특화]애견미용사 양성 및 취업(반려동물스타일리스트3급 자격증 취득)",20,""]],"s":"both"},{"n":"울산직업전문학교","r":"울산","g":"남구","a":"울산광역시 남구 삼산로 111 (달동) 5층, 6층","t":"052-227-4000","h":"","q":"울산광역시 남구 삼산로 111","c6":[["내선전기","[일반고] 스마트 전기내선공사 및 전기기능사 취득과정",20,""]],"c7":[],"s":"gone"},{"n":"한솔커피바리스타제과제빵요리학원","r":"울산","g":"남구","a":"울산광역시 남구 삼산로 274 4층 401호(삼산동)","t":"052-973-2500","h":"","q":"울산광역시 남구 삼산로 274","c6":[["제과제빵바리스타","[일반고] 제과제빵자격증 취득 및 디저트실무",15,""],["음식서비스","[일반고] 외식조리전문가 양성(한식양식자격증 취득)",21,""]],"c7":[["음식서비스","[일반고] 외식조리전문가양성 (한식양식자격증취득)",20,""],["제과제빵바리스타","[일반고] 제과제빵자격증 취득 및 디저트 실무",15,""]],"s":"both"},{"n":"울산북구알비제과제빵바리스타학원","r":"울산","g":"북구","a":"울산광역시 북구 박상진12로 11 지오타워 605,606호 알비제과제빵바리스타학원","t":"052-281-2105","h":"","q":"울산광역시 북구 박상진12로 11","c6":[],"c7":[["제과제빵바리스타","바리스타 및 제과제빵 전문가 양성과정( 바리스타/제과기능사/제빵기능사)",12,"c"]],"s":"new"},{"n":"울산미용직업전문학교","r":"울산","g":"중구","a":"울산광역시 중구 젊음의2거리 29 4층","t":"052-296-5115","h":"","q":"울산광역시 중구 젊음의2거리 29 4층","c6":[],"c7":[["미용","[일반고특화]미용사(일반)과정평가형과정 및 미용사(네일)국가자격증취득과정",20,"c"]],"s":"new"},{"n":"미래직업전문학교","r":"부산","g":"동구","a":"부산광역시 동구 중앙대로286번길 13 미래직업전문학교","t":"051-463-0003","h":"","q":"부산광역시 동구 중앙대로286번길 13","c6":[["기계설계제작","[일반고특화]기계설계제작(기계설계산업기사 포함)",20,""]],"c7":[["기계설계제작","[일반고]기계설계제작 및 기계설계산업기사 취득(엑셀실무포함)",20,"c"]],"s":"both"},{"n":"동아요리커피직업전문학교","r":"부산","g":"동래구","a":"부산광역시 동래구 중앙대로1325번길 29 (온천동) 지히1층, 6층","t":"051-818-3000","h":"","q":"부산광역시 동래구 중앙대로1325번길 29","c6":[["음식서비스","<일반고특화>한식&양식조리기능사(이론 및 실기)자격증취득 및 실무요리",20,""]],"c7":[],"s":"gone"},{"n":"동성인재개발교육원","r":"부산","g":"부산진구","a":"부산광역시 부산진구 중앙대로 668(부전동, 에이원플라자) 6층 동성인재개발교육원","t":"051-933-3400","h":"","q":"부산광역시 부산진구 중앙대로 668","c6":[["제과제빵바리스타","[일반고]제과제빵 자격증 취득 및 파티쉐 양성",15,""],["스마트웹&콘텐츠개발","[일반고] UI/UX 스마트웹콘텐츠 유튜브(SNS) 영상편집 제작(웹디자인개발기능사, GTQ2급)",14,""]],"c7":[["물류관리","[일반고] 스마트 해상물류 무역관리 실무(물류관리사 · ERP물류정보관리사 2급 취득)",20,"c"],["스마트웹&콘텐츠개발","[일반고] UI/UX 스마트웹콘텐츠 유튜브(SNS) 영상편집 제작(웹디자인개발기능사 · GTQ2급)",14,"c"],["제과제빵바리스타","[일반고] 제과제빵 자격증 취득 및 파티쉐 양성",15,""]],"s":"both"},{"n":"부산예일직업전문학교","r":"부산","g":"부산진구","a":"부산광역시 부산진구 중앙대로 631 9층, 10층","t":"051-467-1912","h":"","q":"부산광역시 부산진구 중앙대로 631","c6":[],"c7":[["게임콘텐츠제작","[일반고]게임그래픽디자인실무(컴퓨터그래픽기능사)",30,"c"]],"s":"new"},{"n":"성심미용예술직업전문학교","r":"부산","g":"부산진구","a":"부산광역시 부산진구 서전로10번길 28(부전동, 오기빌딩) 8층,9층일부","t":"051-804-3355","h":"","q":"부산광역시 부산진구 서전로10번길 28","c6":[["미용","[일반고특화]미용사(헤어&네일)국가자격증 취득 및 실무반",20,""],["미용","[일반고특화]미용사(헤어&메이크업)국가자격증 취득 및 실무반",18,""]],"c7":[["미용","[일반고특화]미용사(헤어&네일)국가자격증 및 실무반",20,"c"],["미용","[일반고특화]미용사(헤어&메이크업)국가자격증 및 실무반",25,""]],"s":"both"},{"n":"위드펫직업전문학원","r":"부산","g":"부산진구","a":"부산광역시 부산진구 중앙대로 901-1 5층","t":"051-853-7787","h":"","q":"부산광역시 부산진구 중앙대로 901-1","c6":[],"c7":[["애견미용","애견미용사 양성 및 취업 (반려견스타일리스트 3급 자격증 취득반)",20,"c"]],"s":"new"},{"n":"이가자뷰티아카데미미용학원","r":"부산","g":"부산진구","a":"부산광역시 부산진구 동천로 73 8층","t":"051-714-3522","h":"","q":"부산광역시 부산진구 동천로 73","c6":[],"c7":[["미용","[일반고특화]미용사(헤어 메이크업)국가자격증 취득 및 현장실무",20,"c"]],"s":"new"},{"n":"한솔요리커피제과제빵학원","r":"부산","g":"부산진구","a":"부산광역시 부산진구 중앙대로 694 (부전동 쥬디스태화) 7층","t":"051-925-8943","h":"https://www.hscook.com","q":"부산광역시 부산진구 중앙대로 694","c6":[["제과제빵바리스타","[일반고특화] 제과,제빵기능사 취득 및 파티쉐양성과정",20,""],["음식서비스","[일반고특화] 한식,양식조리기능사 취득 및 셰프양성과정",20,""]],"c7":[["제과제빵바리스타","[일반고특화] 베이커리카페 실무자 양성과정(제과제빵기능사 및 바리스타 자격 취득)",20,"c"],["음식서비스","[일반고특화] 외식조리 실무자 양성과정(한식·양식조리기능사 취득 및 메뉴개발)",20,""],["제과제빵바리스타","[일반고특화] 바리스타자격취득 및 카페디저트 실무자 양성과정(제과기능사 취득)",20,""]],"s":"both"},{"n":"덕천미래컴퓨터학원","r":"부산","g":"북구","a":"부산광역시 북구 만덕대로 33 (덕천동 삼원빌딩) 5층 일부, 6층 일부","t":"051-341-1600","h":"","q":"부산광역시 북구 만덕대로 33","c6":[],"c7":[["출판기획편집","[일반고]AI 활용 편집디자인 및 전자출판 영상콘텐츠 제작 양성과정(컴퓨터그래픽기능사)",20,"c"],["영상콘텐츠제작","[일반고]AI 활용 디자인 및 영상콘텐츠 제작(컴퓨터그래픽기능사)",20,"ca"]],"s":"new"},{"n":"한국제일요리커피학원","r":"부산","g":"북구","a":"부산광역시 북구 백양대로 1200 (덕천동 정수빌딩) 7층 일부","t":"051-333-2215","h":"","q":"부산광역시 북구 백양대로 1200","c6":[["음식서비스","【일반고】글로벌쉐프(한식·양식조리기능사&베이커리 디저트실무&바리스타 2급)융합인재양성과정",17,""]],"c7":[["음식서비스","【일반고】 글로벌 쉐프 양성 및 한식·양식조리기능사 자격취득",20,""]],"s":"both"},{"n":"미래컴퓨터학원","r":"부산","g":"사상구","a":"부산광역시 사상구 사상로 200 (괘법동 엠시티빌딩) 8층","t":"051-305-7766","h":"","q":"부산광역시 사상구 사상로 200","c6":[],"c7":[["영상콘텐츠제작","(일반고 특화) 생성형 AI 활용 영상 콘텐츠 제작 및 편집",20,"c"],["제품 3D 설계","(일반고 특화) 생성형 AI 활용 제품설계·3D모델링 및 3D프린팅 전문가 양성과정",20,"c"]],"s":"new"},{"n":"부산자동차직업학교","r":"부산","g":"서구","a":"부산광역시 서구 까치고개로245번길 9 (토성동, 부산자동차직업학교)","t":"051-255-3533","h":"","q":"부산광역시 서구 까치고개로245번길 9","c6":[],"c7":[["자동차정비(섀시·엔진·장치)","[일반고]자동차정비산업기사 과정평가형 취득과정",23,"c"]],"s":"new"},{"n":"효성직업전문학교","r":"부산","g":"해운대구","a":"부산광역시 해운대구 해운대로 407 신세계프라자빌딩 7층","t":"051-746-8768","h":"","q":"부산광역시 해운대구 해운대로 407","c6":[["제과제빵바리스타","[일반고]바리스타&제과제빵 자격취득 및 실무자양성",12,""]],"c7":[["시각디자인","[일반고]AI활용 광고콘텐츠제작 및 유튜브크리에이터(컴퓨터그래픽기능사/GTQ2급)",12,"c"],["제과제빵바리스타","[일반고]바리스타&제과제빵 기능사 자격취득 및 실무자양성",12,""],["UI/UX 디자인","[일반고] UI/UX디자인 및 유튜브영상편집(컴퓨터그래픽기능사/GTQ2급)",12,""]],"s":"both"},{"n":"(사)CH부설제주직업전문학원","r":"제주","g":"제주시","a":"제주특별자치도 제주시 서사로 81 2층-3층","t":"064-725-5548","h":"","q":"제주특별자치도 제주시 서사로 81","c6":[["제과제빵바리스타","[일반고]베이커리&바리스타실무 및 자격 취득과정",20,""],["미용","[일반고]헤어미용&네일아트 자격취득 및 실무 과정",22,""]],"c7":[["제과제빵바리스타","[일반고]베이커리&바리스타실무 및 자격 취득과정",20,""]],"s":"both"},{"n":"(주)제주직업전문학교","r":"제주","g":"제주시","a":"제주특별자치도 제주시 서사로 81 가동 지하1층, 2층일부, 4층일부, 나동 전체","t":"064-725-5546","h":"","q":"제주특별자치도 제주시 서사로 81","c6":[],"c7":[["내선전기","[일반고]내선공사 실무 및 전기기능사 취득 과정",20,"ca"]],"s":"new"},{"n":"국제조리직업전문학원","r":"제주","g":"제주시","a":"제주특별자치도 제주시 중앙로 126 (삼도이동) 3층,4층일부","t":"064-725-1007","h":"","q":"제주특별자치도 제주시 중앙로 126","c6":[["음식서비스","A (일반고) 한식 및 양식조리기능사 자격증 취득과정",18,""],["음식서비스","B (일반고) 한식 및 양식조리기능사 자격 취득 + 바리스타 2급 자격 취득과정",15,""]],"c7":[["음식서비스","A (일반고) 한식 및 양식조리기능사 자격증 취득과정",18,"c"]],"s":"both"}];
+  var GV=false;
+  var FC={'미용':'t-red','애견미용':'t-red','제과제빵바리스타':'t-orange','음식서비스':'t-orange','간호조무':'t-green','화훼':'t-green','조경':'t-green'};
+  function fc(f){return FC[f]||(/디자인|멀티미디어|게임|출판|웹|콘텐츠|의류/.test(f)?'t-purple':/정비|공사|전기|기계|용접|자동차|건축|BIM|드론/.test(f)?'t-yellow':/네트워크|정보|사물|디지털컨버전스|AI/.test(f)?'t-blue':'t-gray');}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var st={y:'2027',k:'',r:'',f:'',q:'',n:12,s:GV?'t':''};
+  var SCH=encodeURIComponent('동광고등학교')+',37.4337605,127.1430282';
+  function tcls(m){return m<=40?'tt-g':m<=80?'tt-y':'tt-r';}
+  var list=document.getElementById('instList'),info=document.getElementById('resInfo'),more=document.getElementById('moreBtn');
+  var sel=document.getElementById('selField');
+  function fillFields(){
+    var fields={};INST.forEach(function(d){if(st.y!=='2026')d.c7.forEach(function(c){fields[c[0]]=(fields[c[0]]||0)+1;});if(st.y!=='2027')d.c6.forEach(function(c){fields[c[0]]=(fields[c[0]]||0)+1;});});
+    var cur=sel.value;sel.innerHTML='<option value="">모든 분야</option>';
+    Object.keys(fields).sort(function(a,b){return fields[b]-fields[a];}).forEach(function(f){var o=document.createElement('option');o.value=f;o.textContent=f+' ('+fields[f]+')';sel.appendChild(o);});
+    if(fields[cur])sel.value=cur;else{sel.value='';st.f='';}
+  }
+  function stats(){
+    var c6=0,c7=0,i6=0,i7=0,k={both:0,new:0,gone:0};
+    INST.forEach(function(d){c6+=d.c6.length;c7+=d.c7.length;if(d.c6.length)i6++;if(d.c7.length)i7++;k[d.s]++;});
+    var it=[['2027년 운영 예정',c7+'개 과정',i7+'곳 기관','s7'],['2026년 운영',c6+'개 과정',i6+'곳 기관','s6'],['2027 신규 기관',k.new+'곳','계속 운영 '+k.both+'곳','sn'],['2027 미운영 기관',k.gone+'곳','2026년에만 운영','sg']];
+    document.getElementById('stats').innerHTML=it.map(function(x){return '<div class="stat '+x[3]+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span></div>';}).join('');
+    var rsel=document.getElementById('selRegion');
+    if(rsel){var rc={},order=[];INST.forEach(function(d){if(!rc[d.r]){rc[d.r]=0;order.push(d.r);}rc[d.r]++;});order.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=r+' ('+rc[r]+'곳)';rsel.appendChild(o);});}
+  }
+  var SB={both:['t-green','계속 운영'],new:['t-blue','2027 신규'],gone:['t-red','2027 미운영']};
+  function cl(cs){return cs.map(function(c){var f=c[3]||'';return '<div class="course">'+esc(c[1])+(f.indexOf('n')>=0?'<span class="nt">신기술</span>':'')+(f.indexOf('a')>=0?'<span class="ad">추가 선정</span>':'')+(f.indexOf('c')>=0?'<span class="cd">조건부</span>':'')+' <span class="cap">· '+esc(c[0])+' · 정원 '+c[2]+'명</span></div>';}).join('');}
+  function render(){
+    var q=st.q.trim().toLowerCase(),res=[];
+    INST.forEach(function(d){
+      if(st.r&&d.r!==st.r)return;
+      if(st.k&&d.s!==st.k)return;
+      var a7=st.y==='2026'?[]:d.c7.filter(function(c){return !st.f||c[0]===st.f;});
+      var a6=st.y==='2027'?[]:d.c6.filter(function(c){return !st.f||c[0]===st.f;});
+      if(!a7.length&&!a6.length)return;
+      if(q){var hay=(d.n+' '+(d.on||'')+' '+d.a+' '+d.g+' '+d.r+' '+a7.concat(a6).map(function(c){return c[0]+' '+c[1];}).join(' ')).toLowerCase();if(hay.indexOf(q)<0)return;}
+      res.push([d,a7,a6]);
+    });
+    if(st.s==='t')res.sort(function(a,b){return (a[0].m==null?999:a[0].m)-(b[0].m==null?999:b[0].m);});
+    var n7=0,n6=0;res.forEach(function(x){n7+=x[1].length;n6+=x[2].length;});
+    info.textContent='기관 '+res.length+'곳 · '+(st.y!=='2026'?'2027년 과정 '+n7+'개':'')+(st.y==='all'?' · ':'')+(st.y!=='2027'?'2026년 과정 '+n6+'개':'');
+    list.innerHTML=res.slice(0,st.n).map(function(x){
+      var d=x[0],a7=x[1],a6=x[2],fs={};a7.concat(a6).forEach(function(c){fs[c[0]]=1;});
+      var tel=d.t?'<div class="inst-t">📞 <a href="tel:'+esc(d.t.replace(/[^0-9]/g,''))+'">'+esc(d.t)+'</a></div>':'';
+      var hp=d.h?'<a class="lbtn" href="'+esc(d.h)+'" target="_blank" rel="noopener">🌐 홈페이지</a>':'';
+      var mp='<a class="lbtn map" href="https://map.naver.com/p/search/'+encodeURIComponent(d.a?d.q:(d.r+' '+d.n))+'" target="_blank" rel="noopener">📍 네이버 지도</a>';
+      var rt=(GV&&d.ll)?'<a class="lbtn" href="https://map.kakao.com/link/by/traffic/'+SCH+'/'+encodeURIComponent(d.n.replace(/,/g,' '))+','+d.ll[0]+','+d.ll[1]+'" target="_blank" rel="noopener">🚌 길찾기</a>':'';
+      var tt=(GV&&d.m!=null)?'<span class="tt '+tcls(d.m)+'">🚌 약 '+d.m+'분</span>':'';
+      var sb=SB[d.s];
+      var cmp='<div class="yr"><span class="y6">2026 · '+d.c6.length+'과정</span><span class="ar">→</span><span class="y7">2027 · '+d.c7.length+'과정</span></div>';
+      var det='';
+      if(st.y!=='2026')det+='<details class="tg"><summary>2027년 운영 예정 과정 '+a7.length+'개</summary><div class="tc">'+(a7.length?cl(a7):'<p class="muted">2027년 선정 과정이 없습니다.</p>')+'</div></details>';
+      if(st.y!=='2027')det+='<details class="tg"><summary>2026년 운영 과정 '+a6.length+'개</summary><div class="tc">'+(a6.length?cl(a6):'<p class="muted">2026년에는 운영하지 않았습니다.</p>')+'</div></details>';
+      return '<div class="inst s-'+d.s+'"><div class="inst-h"><div class="inst-n">'+esc(d.n)+(d.on?'<div class="on">2026년 기관명: '+esc(d.on)+'</div>':'')+'</div>'+tt+'</div>'+
+        '<div class="inst-meta"><span class="tag '+sb[0]+'">'+sb[1]+'</span><span class="tag '+(({서울:'t-green',경기:'t-orange',인천:'t-yellow'})[d.r]||'t-gray')+'">'+d.r+'</span>'+(d.g?'<span class="tag t-gray">'+esc(d.g)+'</span>':'')+Object.keys(fs).map(function(f){return '<span class="tag '+fc(f)+'">'+esc(f)+'</span>';}).join('')+'</div>'+cmp+
+        '<div class="inst-a">'+(d.a?esc(d.a):'주소 미기재(2027년 신규 기관) · 지도에서 기관명으로 확인')+'</div>'+tel+det+
+        '<div class="inst-btns">'+hp+rt+mp+'</div></div>';
+    }).join('')||'<p class="muted">조건에 맞는 기관이 없습니다.</p>';
+    more.style.display=res.length>st.n?'block':'none';
+    more.textContent='더 보기 ('+(res.length-st.n)+'곳 남음)';
+  }
+  document.querySelectorAll('#segYear button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#segYear button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');st.y=b.dataset.y;st.n=12;fillFields();render();});});
+  document.getElementById('selStat').addEventListener('change',function(e){st.k=e.target.value;st.n=12;render();});
+  var seg=document.querySelectorAll('#segRegion button');seg.forEach(function(b){b.addEventListener('click',function(){seg.forEach(function(x){x.classList.remove('on');});b.classList.add('on');st.r=b.dataset.r;st.n=12;render();});});
+  var rs=document.getElementById('selRegion');if(rs)rs.addEventListener('change',function(e){st.r=e.target.value;st.n=12;render();});
+  var so=document.getElementById('selSort');if(so)so.addEventListener('change',function(e){st.s=e.target.value;st.n=12;render();});
+  sel.addEventListener('change',function(){st.f=sel.value;st.n=12;render();});
+  document.getElementById('q').addEventListener('input',function(e){st.q=e.target.value;st.n=12;render();});
+  more.addEventListener('click',function(){st.n+=12;render();});
+  stats();fillFields();render();
+
+  // 대상별 탭
+  function showTab(t){document.querySelectorAll('#roleTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('on',p.id==='tp-'+t);});}
+  document.querySelectorAll('#roleTabs button').forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.t);});});
+  document.querySelectorAll('.role-jump a').forEach(function(a){a.addEventListener('click',function(){showTab(a.dataset.role);});});
+
+  // 모바일 사이드바
+  var sb=document.getElementById('sidebar'),ov=document.getElementById('overlay');
+  function close(){sb.classList.remove('open');ov.classList.remove('show');}
+  document.getElementById('menuBtn').addEventListener('click',function(){sb.classList.add('open');ov.classList.add('show');});
+  ov.addEventListener('click',close);
+  sb.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(innerWidth<=1080)close();});});
+
+  // 상단바 경계선 & 목차 하이라이트
+  var tb=document.getElementById('topbar'),links=sb.querySelectorAll('.side-link'),secs=[].map.call(links,function(l){return document.querySelector(l.getAttribute('href'));});
+  addEventListener('scroll',function(){
+    tb.classList.toggle('scrolled',scrollY>10);
+    var idx=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<120)idx=i;});
+    links.forEach(function(l,i){l.classList.toggle('active',i===idx);});
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
